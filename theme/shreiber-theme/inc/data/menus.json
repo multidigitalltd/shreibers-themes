@@ -1,0 +1,702 @@
+{
+	"primary": [
+		{
+			"title": "גברים",
+			"url": "/product-category/men/",
+			"image": "2026/03/Clip-path-group-3.png",
+			"children": [
+				{
+					"title": "גרביים לגברים",
+					"url": "/product-category/men/men-socks/"
+				},
+				{
+					"title": "הלבשה תחתונה לגברים",
+					"url": "/product-category/men/men-underware/",
+					"children": [
+						{
+							"title": "תחתונים לגבר",
+							"url": "/product-category/men/men-underware/men-pentis/"
+						},
+						{
+							"title": "גופיות לגברים",
+							"url": "/product-category/men/men-underware/men-top/"
+						},
+						{
+							"title": "גטקס (גטקעס) לגברים",
+							"url": "/product-category/men/men-underware/men-getx/"
+						}
+					]
+				},
+				{
+					"title": "פיג'מות לגברים",
+					"url": "/product-category/men/men-sleep/"
+				},
+				{
+					"title": "חולצות דרייפיט לגברים",
+					"url": "/product-category/חולצות-דריי-פיט-בריכה-וים/"
+				},
+				{
+					"title": "בגדי ים לגברים",
+					"url": "/product-category/men/בגדי-ים-men/"
+				},
+				{
+					"title": "בגדי שינה",
+					"url": "/product-category/men/men-sleep/",
+					"image": "2019/08/Rectangle-8574-1.webp"
+				},
+				{
+					"title": "גרביים",
+					"url": "/product-category/men/men-socks/",
+					"image": "2019/08/Rectangle-8576-1.png"
+				},
+				{
+					"title": "גופיות",
+					"url": "/product-category/men/men-underware/men-top/",
+					"image": "2019/08/Rectangle-8575-1.png"
+				}
+			]
+		},
+		{
+			"title": "בנים",
+			"url": "/product-category/boys/",
+			"image": "2026/03/Clip-path-group.png",
+			"children": [
+				{
+					"title": "גרביים לילדים / לבנים",
+					"url": "/product-category/boys/socks/"
+				},
+				{
+					"title": "הלבשה תחתונה לילדים",
+					"url": "/product-category/boys/boys-underware/",
+					"children": [
+						{
+							"title": "גופיות לילדים",
+							"url": "/product-category/boys/boys-underware/boys-tops/"
+						},
+						{
+							"title": "תחתונים לילדים",
+							"url": "/product-category/boys/boys-underware/boys-pentis/"
+						},
+						{
+							"title": "גטקס לילדים",
+							"url": "/product-category/boys/boys-underware/boys-getx/"
+						}
+					]
+				},
+				{
+					"title": "ציצית גופיה לילדים",
+					"url": "/product-category/בית-ספר/ציצית-גופיה/"
+				},
+				{
+					"title": "חולצות דרייפיט לילדים",
+					"url": "/product-category/boys/חולצת-דריי-פיט-ים-ולבריכה/"
+				},
+				{
+					"title": "בגדי ים לילדים בנים",
+					"url": "/product-category/boys/boys-swimwear/"
+				},
+				{
+					"title": "פיג'מות לילדים",
+					"url": "/product-category/boys/פיגמות/"
+				},
+				{
+					"title": "בגדי ים",
+					"url": "/product-category/boys/boys-swimwear/",
+					"image": "2019/08/Group-470426.png"
+				},
+				{
+					"title": "תחתונים",
+					"url": "/product-category/boys/boys-underware/boys-pentis/",
+					"image": "2019/08/Group-470427.png"
+				},
+				{
+					"title": "מכנסיים",
+					"url": "/product-category/boys/boys-underware/boys-getx/",
+					"image": "2019/08/Group-470428-1.png"
+				}
+			]
+		},
+		{
+			"title": "נשים",
+			"url": "/product-category/women/",
+			"image": "2026/03/Group.png",
+			"children": [
+				{
+					"title": "גרביים לנשים",
+					"url": "/product-category/women/women-socks/",
+					"children": [
+						{
+							"title": "גרבי ברך לנשים",
+							"url": "/product-category/women/women-socks/women-kneesocks/"
+						},
+						{
+							"title": "גרבי ירך לנשים",
+							"url": "/product-category/women/women-socks/women-yanks/"
+						},
+						{
+							"title": "גרביונים לנשים",
+							"url": "/product-category/women/women-socks/women-tights/"
+						},
+						{
+							"title": "גרביים קצרות / קרסוליות לנשים",
+							"url": "/product-category/women/women-socks/women-shortsocks/"
+						}
+					]
+				},
+				{
+					"title": "הלבשה תחתונה לנשים (לבני נשים)",
+					"url": "/product-category/women/women-underware/",
+					"children": [
+						{
+							"title": "תחתונים לנשים",
+							"url": "/product-category/women/women-underware/women-panty/"
+						},
+						{
+							"title": "גוזיות לנשים",
+							"url": "/product-category/women/women-underware/women-gooseberries/"
+						},
+						{
+							"title": "גופיות לנשים",
+							"url": "/product-category/women/women-underware/women-top/"
+						}
+					]
+				},
+				{
+					"title": "חולצות טי שירט נשים",
+					"url": "/product-category/women/טישרט-נשים/"
+				},
+				{
+					"title": "חולצות בסיס לנשים",
+					"url": "/product-category/women/חולצות-בסיס-women/"
+				},
+				{
+					"title": "חולצות דרייפט לנשים",
+					"url": "/product-category/women/חולצות-דרייפט-לנשים/"
+				},
+				{
+					"title": "פיג'מות לנשים (כותונות לילה)",
+					"url": "/product-category/women/women-sleep/"
+				},
+				{
+					"title": "בגדי ים צנועים לנשים דתיות",
+					"url": "/product-category/women/women-swimwear/"
+				},
+				{
+					"title": "כובע ים לנשים",
+					"url": "/product-category/women/כובע-ים/"
+				},
+				{
+					"title": "מטפחות ראש לנשים",
+					"url": "/product-category/women/מטפחות/",
+					"children": [
+						{
+							"title": "מטפחות ראש (כיסוי ראש דק) מכותנה דקה",
+							"url": "/product-category/women/מטפחות/כותנה-דק/"
+						},
+						{
+							"title": "מטפחות ראש מרובעות לנשים דתיות מכותנה עבה",
+							"url": "/product-category/women/מטפחות/כותנה-עבה/"
+						},
+						{
+							"title": "סרט מונע החלקה למטפחת",
+							"url": "/product-category/women/מטפחות/סרט-מונע-החלקה/"
+						}
+					]
+				},
+				{
+					"title": "טייצים לנשים",
+					"url": "/product-category/women/טייץ/"
+				},
+				{
+					"title": "סריגים",
+					"url": "/product-category/women/סריגים/"
+				},
+				{
+					"title": "חולצות בסיס",
+					"url": "/product-category/women/חולצות-בסיס-women/",
+					"image": "2019/08/Rectangle-8478-2.png"
+				},
+				{
+					"title": "בגדי ים",
+					"url": "/product-category/women/women-swimwear/",
+					"image": "2019/08/Rectangle-8476.png"
+				},
+				{
+					"title": "גרביונים",
+					"url": "/product-category/women/women-socks/women-tights/",
+					"image": "2019/08/Rectangle-8477.png"
+				}
+			]
+		},
+		{
+			"title": "בנות",
+			"url": "/product-category/girls/",
+			"image": "2026/03/Group-1.png",
+			"children": [
+				{
+					"title": "גרביים לבנות ילדות",
+					"url": "/product-category/girls/girls-socks/",
+					"children": [
+						{
+							"title": "גרבי ירך / גרביוני ירך לבנות",
+							"url": "/product-category/girls/girls-socks/girls-yanks/"
+						},
+						{
+							"title": "גרביונים לילדות / לבנות",
+							"url": "/product-category/girls/girls-socks/girls-tights/"
+						},
+						{
+							"title": "גרבי ברך לילדות / לבנות",
+							"url": "/product-category/girls/girls-socks/girls-kneesocks/"
+						},
+						{
+							"title": "גרביים קצרות לילדות / לבנות",
+							"url": "/product-category/girls/girls-socks/girls-shortsocks/"
+						}
+					]
+				},
+				{
+					"title": "הלבשה תחתונה לילדות, לבנות ולנערות",
+					"url": "/product-category/girls/girls-underware/",
+					"children": [
+						{
+							"title": "גופיות לילדות, לבנות ולנערות",
+							"url": "/product-category/girls/girls-underware/girls-top/"
+						},
+						{
+							"title": "גוזיות לבנות",
+							"url": "/product-category/girls/girls-underware/girls-gooseberries/"
+						},
+						{
+							"title": "תחתונים לילדות / לבנות / לנערות",
+							"url": "/product-category/girls/girls-underware/girls-pantis/"
+						}
+					]
+				},
+				{
+					"title": "חולצות בסיס לילדות / לבנות",
+					"url": "/product-category/girls/חולצות-בסיס/"
+				},
+				{
+					"title": "חולצות דרייפיט לבנות",
+					"url": "/product-category/girls/חולצות-דרייפיט-לבנות/"
+				},
+				{
+					"title": "טייץ (טייצים) לילדות / לבנות",
+					"url": "/product-category/girls/טייץ-girls/"
+				},
+				{
+					"title": "כותונת לילה (פיג'מות) צנועות לילדות",
+					"url": "/product-category/girls/כותנות-לילה/"
+				},
+				{
+					"title": "בגדי ים צנועים לילדות / לנערות",
+					"url": "/product-category/girls/בגדי-ים/"
+				},
+				{
+					"title": "אביזרי שיער לילדות ולתינוקות",
+					"url": "/product-category/girls/אביזרי-שיער/"
+				},
+				{
+					"title": "כותנות לילה",
+					"url": "/product-category/girls/כותנות-לילה/",
+					"image": "2019/08/Rectangle-8478-4.png"
+				},
+				{
+					"title": "גרביים",
+					"url": "/product-category/girls/girls-socks/girls-shortsocks/",
+					"image": "2019/08/Rectangle-8477-5.png"
+				},
+				{
+					"title": "חולצות בסיס",
+					"url": "/product-category/girls/חולצות-בסיס/",
+					"image": "2019/08/Rectangle-8476-3.png"
+				}
+			]
+		},
+		{
+			"title": "תינוקות",
+			"url": "/product-category/babys/",
+			"image": "2026/03/Clip-path-group-2.png",
+			"children": [
+				{
+					"title": "גופיות לתינוקות",
+					"url": "/product-category/babys/גופיות/"
+				},
+				{
+					"title": "חיתולי טטרה",
+					"url": "/product-category/babys/חיתולי-טטרה/"
+				},
+				{
+					"title": "אביזרי שיער לילדות ולתינוקות",
+					"url": "/product-category/girls/אביזרי-שיער/"
+				},
+				{
+					"title": "בגד ים לתינוקות",
+					"url": "/product-category/babys/בגדי-ים-תינוקות/"
+				},
+				{
+					"title": "טייץ לתינוקות",
+					"url": "/product-category/babys/טייץ-לתינוקות/"
+				},
+				{
+					"title": "גרביונים לתינוקות 0-3",
+					"url": "/product-category/babys/גרביונים/"
+				},
+				{
+					"title": "גרביים לתינוקות",
+					"url": "/product-category/babys/גרביים/"
+				},
+				{
+					"title": "מארזי מתנה",
+					"url": "/product-category/babys/מארזי-מתנה/"
+				},
+				{
+					"title": "טייץ",
+					"url": "/product-category/babys/טייץ-לתינוקות/",
+					"image": "2019/08/Group-470421.png"
+				},
+				{
+					"title": "גרבי תינוקות",
+					"url": "/product-category/babys/גרביונים/",
+					"image": "2019/08/Group-470422-1.png"
+				},
+				{
+					"title": "חיתולים",
+					"url": "/product-category/babys/חיתולי-טטרה/",
+					"image": "2019/08/Group-470423.png"
+				}
+			]
+		},
+		{
+			"title": "תלבושת בית ספר",
+			"url": "/product-category/בית-ספר/",
+			"image": "2026/03/Clip-path-group-4.png",
+			"panel_title": "בית הספר",
+			"children": [
+				{
+					"title": "חולצות בית ספר",
+					"url": "/product-category/בית-ספר/חולצות/"
+				},
+				{
+					"title": "חולצות ראש חודש לבנות",
+					"url": "/product-category/בית-ספר/חולצות-ראש-חודש/"
+				},
+				{
+					"title": "ליבית צווארון מכופתר לבן",
+					"url": "/product-category/בית-ספר/ליבית-צווארון-מכופתר-לבן/"
+				},
+				{
+					"title": "סריגי בית ספר",
+					"url": "/product-category/girls/סוודרים/"
+				},
+				{
+					"title": "חצאיות תלבושת בית ספר לילדות",
+					"url": "/product-category/בית-ספר/חצאיות/"
+				},
+				{
+					"title": "מפית אוכל לילדים לבית ספר",
+					"url": "/product-category/בית-ספר/מפית-מגבת-לתלמיד/"
+				},
+				{
+					"title": "חצאיות תיכון",
+					"url": "/product-category/חצאיות-תיכון/"
+				},
+				{
+					"title": "חולצות ראש חודש",
+					"url": "/product-category/בית-ספר/חולצות-ראש-חודש/",
+					"image": "2019/08/Rectangle-8478-1.png"
+				},
+				{
+					"title": "חצאיות בית ספר",
+					"url": "/product-category/בית-ספר/חצאיות/",
+					"image": "2019/08/Rectangle-8477-1.png"
+				},
+				{
+					"title": "חולצות תלבושת",
+					"url": "/product-category/בית-ספר/חולצות/",
+					"image": "2019/08/Rectangle-8476-1.png"
+				}
+			]
+		},
+		{
+			"title": "HOME",
+			"url": "/product-category/מגבות-2/",
+			"image": "2026/02/לוגו-וטקסטורות-01-1-1.png",
+			"panel_title": "מגבות",
+			"children": [
+				{
+					"title": "מגבות איכותיות",
+					"url": "/product-category/מגבות/"
+				},
+				{
+					"title": "חלוקי מגבת",
+					"url": "/product-category/חלוקי-מגבת/"
+				},
+				{
+					"title": "מגבות מטבח",
+					"url": "/product/מגבת-מטבח-איכותית-במגוון-צבעים/"
+				},
+				{
+					"title": "מצעים",
+					"url": "/product-category/מצעים/"
+				},
+				{
+					"title": "חלוקי מגבת",
+					"url": "/product-category/חלוקי-מגבת/",
+					"image": "2019/08/Group-470430-3.png"
+				},
+				{
+					"title": "מצעים",
+					"url": "/product-category/מצעים/",
+					"image": "2026/04/WhatsApp-Image-2026-04-28-at-12.31.51.jpeg"
+				},
+				{
+					"title": "מגבות איכותיות",
+					"url": "/product-category/מגבות/",
+					"image": "2019/08/Group-470430-2.png"
+				}
+			]
+		},
+		{
+			"title": "מותגים",
+			"url": "/product-category/מותגים/",
+			"image": "2019/08/אדום-04-1.png",
+			"children": [
+				{
+					"title": "טומי הילפיגר – TOMMY HILFIGER חולצות נשים",
+					"url": "/product-category/tommy-hilfiger/"
+				},
+				{
+					"title": "אקססוריז",
+					"url": "/product-category/אקססוריז/"
+				},
+				{
+					"title": "סריג TOMMY HILFIGER",
+					"url": "/product-category/מותגים/סריג-tommy-hilfiger/"
+				},
+				{
+					"title": "טומי הילפיגר",
+					"url": "/product-category/tommy-hilfiger/",
+					"image": "2019/08/Group-470429-2.png"
+				},
+				{
+					"title": "טומי הילפיגר",
+					"url": "/product-category/tommy-hilfiger/",
+					"image": "2019/08/Rectangle-8477-3.webp"
+				},
+				{
+					"title": "טומי הילפיגר",
+					"url": "/product-category/tommy-hilfiger/",
+					"image": "2019/08/Group-470430.png"
+				}
+			]
+		}
+	],
+	"footer": [
+		{
+			"title": "כללי",
+			"url": "",
+			"children": [
+				{
+					"title": "אודות",
+					"url": "/אודות/"
+				},
+				{
+					"title": "המגזין",
+					"url": "/blog/"
+				},
+				{
+					"title": "מדיניות משלוחים",
+					"url": "/מדיניות-רכישה/"
+				},
+				{
+					"title": "תקנון אתר",
+					"url": "/תקנון-אתר/"
+				},
+				{
+					"title": "מדיניות פרטיות",
+					"url": "/מדיניות-פרטיות/"
+				},
+				{
+					"title": "סניפי סקול",
+					"url": "/סניפי-סקול/"
+				},
+				{
+					"title": "הצהרת נגישות",
+					"url": "/הצהרת-נגישות/"
+				},
+				{
+					"title": "מדיניות החלפות והחזרות",
+					"url": "/refund_returns/"
+				},
+				{
+					"title": "ביטול עסקה",
+					"url": "/ביטול-עסקה/"
+				},
+				{
+					"title": "הצטרפות למועדון",
+					"url": "/simplyclub/"
+				},
+				{
+					"title": "תקנון מועדון לקוחות",
+					"url": "/term-member-club/"
+				},
+				{
+					"title": "מחיקה מהמועדון",
+					"url": "https://member.app.simplyclub.co.il/DeleteAccount?bid=IbbkaBr%2bkD9ctGNamEUXqA%3d%3d"
+				},
+				{
+					"title": "צור קשר",
+					"url": "/צור-קשר/"
+				}
+			]
+		},
+		{
+			"title": "נשים",
+			"url": "",
+			"children": [
+				{
+					"title": "גרביים לנשים",
+					"url": "/product-category/women/women-socks/"
+				},
+				{
+					"title": "הלבשה תחתונה לנשים",
+					"url": "/product-category/women/women-underware/"
+				},
+				{
+					"title": "חולצות לנשים",
+					"url": "/product-category/women/חולצות-בסיס-women/"
+				},
+				{
+					"title": "פיג'מות לנשים",
+					"url": "/product-category/women/women-sleep/"
+				},
+				{
+					"title": "בגדי ים צנועים",
+					"url": "/product-category/women/women-swimwear/"
+				},
+				{
+					"title": "מטפחות ראש לנשים",
+					"url": "/product-category/women/מטפחות/כותנה-דק/"
+				}
+			]
+		},
+		{
+			"title": "בנות",
+			"url": "",
+			"children": [
+				{
+					"title": "גרביים לבנות",
+					"url": "/product-category/girls/girls-socks/"
+				},
+				{
+					"title": "הלבשה תחתונה לבנות",
+					"url": "/product-category/girls/girls-underware/"
+				},
+				{
+					"title": "חולצות בסיס",
+					"url": "/product-category/girls/חולצות-בסיס/"
+				},
+				{
+					"title": "טייצים לבנות ולילדות",
+					"url": "/product-category/girls/טייץ-girls/"
+				},
+				{
+					"title": "כותונות לילדות",
+					"url": "/product-category/girls/כותנות-לילה/"
+				},
+				{
+					"title": "בגדי ים צנועים לילדות",
+					"url": "/product-category/girls/בגדי-ים/"
+				},
+				{
+					"title": "אביזרי שיער",
+					"url": "/product-category/girls/אביזרי-שיער/"
+				}
+			]
+		},
+		{
+			"title": "גברים",
+			"url": "",
+			"children": [
+				{
+					"title": "גרביים לגברים",
+					"url": "/product-category/men/men-socks/"
+				},
+				{
+					"title": "הלבשה תחתונה לגברים",
+					"url": "/product-category/men/men-underware/"
+				},
+				{
+					"title": "פיג'מות לגברים",
+					"url": "/product-category/men/men-sleep/"
+				},
+				{
+					"title": "חולצות דרייפט לגברים",
+					"url": "/product-category/חולצות-דריי-פיט-בריכה-וים/"
+				},
+				{
+					"title": "בגדי ים לגברים",
+					"url": "/product-category/men/בגדי-ים-men/"
+				}
+			]
+		},
+		{
+			"title": "בנים",
+			"url": "",
+			"children": [
+				{
+					"title": "גרביים לילדים",
+					"url": "/product-category/boys/socks/"
+				},
+				{
+					"title": "ציצית גופיה לילדים",
+					"url": "/product-category/בית-ספר/ציצית-גופיה/"
+				},
+				{
+					"title": "בגדי ים לילדים",
+					"url": "/product-category/boys/boys-swimwear/"
+				},
+				{
+					"title": "פיג'מות לילדים",
+					"url": "/product-category/boys/פיגמות/"
+				}
+			]
+		},
+		{
+			"title": "תינוקות",
+			"url": "",
+			"children": [
+				{
+					"title": "גופיות לתינוקות",
+					"url": "/product-category/babys/גופיות/"
+				},
+				{
+					"title": "חיתולי טטרה",
+					"url": "/product-category/babys/חיתולי-טטרה/"
+				},
+				{
+					"title": "אביזרי שיער לילדות ולתינוקות",
+					"url": "/product-category/girls/אביזרי-שיער/"
+				},
+				{
+					"title": "בגד ים לתינוקות",
+					"url": "/product-category/babys/בגדי-ים-תינוקות/"
+				},
+				{
+					"title": "טייץ לתינוקות",
+					"url": "/product-category/babys/טייץ-לתינוקות/"
+				},
+				{
+					"title": "גרביונים לתינוקות 0-3",
+					"url": "/product-category/babys/גרביונים/"
+				},
+				{
+					"title": "גרביים לתינוקות",
+					"url": "/product-category/babys/גרביים/"
+				}
+			]
+		}
+	]
+}

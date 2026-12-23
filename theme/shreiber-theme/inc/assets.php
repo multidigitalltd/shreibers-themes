@@ -60,13 +60,19 @@ function shreiber_fonts(): array {
 			'family'  => 'Almoni Tzar',
 			'weight'  => 400,
 			'url'     => $base . 'almoni-tzar-regular-aaa.woff2',
+			'preload' => false,
+		),
+		array(
+			'family'  => 'Almoni Tzar',
+			'weight'  => 500,
+			'url'     => $base . 'almoni-tzar-medium-aaa.woff2',
 			'preload' => true,
 		),
 		array(
 			'family'  => 'Almoni Tzar',
 			'weight'  => 700,
 			'url'     => $base . 'almoni-tzar-bold-aaa.woff2',
-			'preload' => false,
+			'preload' => true,
 		),
 		array(
 			'family'  => 'Ploni',
@@ -133,3 +139,12 @@ function shreiber_enqueue(): void {
 	wp_add_inline_style( 'shreiber-base', shreiber_font_face_css() );
 }
 add_action( 'wp_enqueue_scripts', 'shreiber_enqueue' );
+
+/**
+ * Mark the page as scripted before it paints, so the mobile menu starts closed. Without
+ * JavaScript the menu stays open and usable.
+ */
+function shreiber_js_class(): void {
+	wp_print_inline_script_tag( 'document.documentElement.classList.add("js")' );
+}
+add_action( 'wp_head', 'shreiber_js_class', 0 );

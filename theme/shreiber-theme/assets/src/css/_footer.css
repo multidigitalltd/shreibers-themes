@@ -1,0 +1,44 @@
+.site-footer { margin-top: 60px; background: var(--green) url("../../img/footer-pattern.webp") no-repeat left 131px; color: var(--white); }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer__inner { display: grid; grid-template-columns: 1fr 324px; gap: 45px 80px; align-items: start; padding-block: 35px; }
+.site-footer .logo { grid-column: 1 / -1; width: 224px; }
+.footer-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 24px; font: 400 21px/24px var(--font-display); }
+/* Four full columns; the fifth and sixth groups share the last column. */
+@media (min-width: 768px) {
+  .footer-nav { grid-template-rows: auto 1fr; }
+  .footer-nav__group:nth-child(-n + 4) { grid-row: 1 / span 2; }
+  .footer-nav__group:nth-child(5) { grid-area: 1 / 5; }
+  .footer-nav__group:nth-child(6) { grid-area: 2 / 5; }
+}
+.footer-nav__title { display: inline-block; min-width: 54px; margin: 0; border-bottom: 2px solid var(--lime); color: var(--white); font-size: 24px; line-height: 30px; }
+.footer-nav__list { margin: 10px 0 14px; padding: 0; list-style: none; }
+.footer-nav__link { display: block; padding: 7px 0; }
+
+.contact-form { padding: 35px 25px; border: 1px solid var(--white); border-radius: 25px; background: var(--green); font: 400 22px/1.4 var(--font-display); }
+.contact-form__title { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 0 18px; color: var(--white); font-weight: 400; font-size: 38px; }
+.contact-form__input { display: block; width: 100%; margin-bottom: 10px; padding: 8px 14px; border: 1px solid var(--white); border-radius: 25px; background: var(--white); color: var(--black); font: inherit; resize: vertical; }
+[dir="rtl"] .contact-form__input { text-align: right; }
+.contact-form__input::placeholder { color: #3b3b3b; opacity: 1; }
+.contact-form__consent { margin: 16px 0; }
+.contact-form__consent input { width: 18px; height: 18px; vertical-align: middle; accent-color: var(--lime); }
+.contact-form__consent a { color: var(--lime); text-decoration: underline; }
+.contact-form__submit { width: 100%; padding: 12px; border: 0; border-radius: 100px; background: var(--lime); color: var(--black); font: 700 27px/1.4 var(--font-display); cursor: pointer; }
+.contact-form__submit:disabled { opacity: .7; cursor: wait; }
+.contact-form__status { margin: 10px 0 0; text-align: center; }
+.contact-form__status:empty { display: none; }
+.site-footer :focus-visible { outline-color: var(--white); box-shadow: none; }
+.credit { background: var(--white); padding: 10px; text-align: center; }
+.credit a { display: inline-block; }
+.credit img { display: block; }
+
+@media (max-width: 1180px) {
+  .site-footer { background-image: none; }
+  .site-footer__inner { grid-template-columns: 1fr; }
+  .contact-form { width: 100%; max-width: 460px; margin-inline: auto; }
+}
+@media (max-width: 767px) {
+  .site-footer { background: var(--green) url("../../img/footer-pattern-mobile.webp") no-repeat 0 calc(100% - 73px) / 100% auto; }
+  .site-footer .logo { margin-inline: auto; width: 186px; }
+  .footer-nav { grid-template-columns: 1fr 1fr; }
+}
