@@ -66,3 +66,7 @@ function shreiber_own_templates(): void {
 	}
 }
 add_action( 'template_redirect', 'shreiber_own_templates', 999 );
+
+// The old snippet for plus and minus buttons, while it is still active: the theme has its own.
+remove_action( 'woocommerce_before_quantity_input_field', 'display_quantity_minus' );
+remove_action( 'woocommerce_after_quantity_input_field', 'display_quantity_plus' );

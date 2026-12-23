@@ -227,6 +227,17 @@ function shreiber_widget_blocks( array $widget, array &$unknown ): string {
 			$title = $text( 'title_text' );
 			$level = preg_match( '/^h([1-6])$/', '' === $text( 'title_size' ) ? 'h3' : $text( 'title_size' ), $size ) ? max( 3, (int) $size[1] ) : 0;
 			return ( $level ? shreiber_heading_block( $link( $title ), $level ) : shreiber_paragraph_block( $link( $title ) ) ) . shreiber_paragraph_block( $text( 'description_text' ) );
+		case 'flip-box':
+			// Both sides, one under the other: a side seen only by hovering is hidden on a phone.
+			$html = '';
+			foreach ( array( 'a', 'b' ) as $side ) {
+				$title = $text( "title_text_{$side}" );
+				$words = $text( "description_text_{$side}" );
+				$html .= '' === trim( $title ) ? '' : shreiber_heading_block( $title, 3 );
+				$html .= '' === trim( $words ) ? '' : shreiber_paragraph_block( $words );
+			}
+			$words = esc_html( wp_strip_all_tags( $text( 'button_text' ) ) );
+			return $html . ( '' === $words || '' === $url ? '' : shreiber_paragraph_block( $link( $words ) ) );
 		case 'google_maps':
 			$address = $text( 'address' );
 			if ( '' === $address ) {
@@ -309,7 +320,8 @@ function shreiber_elements_blocks( array $elements, array &$unknown, bool $top =
 	}
 	$filled = array_filter( $boxes );
 	// Two or three boxes that stood side by side, and nothing else, stay side by side.
-	if ( ! $stores && count( $boxes ) === count( $elements ) && in_array( count( $filled ), array( 2, 3 ), true ) && ! preg_match( '/<!-- wp:(columns|group)/', $html ) && ! $top ) {
+	// The map of a store is not a column: it closes the card of the store.
+	if ( ! $stores && count( $boxes ) === count( $elements ) && in_array( count( $filled ), array( 2, 3 ), true ) && ! preg_match( '/<!-- wp:(columns|group)/', $html ) && ! str_contains( $html, '<details' ) && ! $top ) {
 		$columns = array_map( static fn( $box ) => trim( shreiber_block( 'column', '<div class="wp-block-column">' . trim( $box ) . '</div>' ) ), $filled );
 		return shreiber_block( 'columns', '<div class="wp-block-columns">' . implode( "\n", $columns ) . '</div>' );
 	}
