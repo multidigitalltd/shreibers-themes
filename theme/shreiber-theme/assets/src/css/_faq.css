@@ -1,0 +1,22 @@
+.brand-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 24px; }
+.brand-heading h2 { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--black); font-size: 38px; }
+.brand-heading h2::before { content: ""; flex: none; width: 44px; height: 38px; background: url("../../img/mark.svg") center / contain no-repeat; }
+.brand-heading__more { display: inline-flex; align-items: center; gap: 24px; padding: 9px 24px; border: 1px solid var(--black); border-radius: 100px; font: 700 24px/28px var(--font-display); text-decoration: none; white-space: nowrap; }
+.brand-heading__more:hover { background: var(--lime-soft); }
+.faq { margin: 60px 0; }
+.faq__item { border-bottom: 1px solid var(--black); }
+.faq__item summary { display: flex; align-items: center; gap: 14px; padding: 18px; font: 500 25px/1.2 var(--font-display); cursor: pointer; list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__sign { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--black); color: var(--white); }
+.faq__item[open] .faq__sign .icon { transform: rotate(45deg); }
+.faq__answer { padding: 0 68px 18px 18px; }
+.faq__answer p { margin: 0 0 12px; }
+@media (max-width: 767px) {
+  .brand-heading h2 { font-size: 25px; }
+  .brand-heading h2::before { width: 28px; height: 24px; }
+  .brand-heading__more { padding: 6px 14px; gap: 8px; font-size: 18px; }
+  .faq { margin: 40px 0; }
+  .faq__item summary { padding: 12px 8px; font-size: 21px; }
+  .faq__sign { width: 24px; height: 24px; }
+  .faq__answer { padding: 0 46px 12px 8px; }
+}

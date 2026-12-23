@@ -2,8 +2,8 @@
 /**
  * Site settings: the fields of the control panel, their defaults, cleaning and reading.
  *
- * Functions shreiber_header_fields() and shreiber_section_types() are the single definition of every
- * field. The control panel is drawn from them, and saved values are cleaned by them.
+ * Functions shreiber_header_fields(), shreiber_shop_fields() and shreiber_section_types() are the
+ * single definition of every field. The control panel is drawn from them, and saved values are cleaned by them.
  *
  * @package Shreiber
  */
@@ -62,6 +62,72 @@ function shreiber_header_fields(): array {
 			'help'  => __( 'לא מוצגת על המסך. ריק = שם האתר.', 'shreiber-theme' ),
 		),
 	);
+}
+
+/**
+ * Shop settings: catalog, product page and delivery.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function shreiber_shop_fields(): array {
+	return array(
+		'catalog_image'  => array(
+			'type'  => 'image',
+			'label' => __( 'תמונה בראש עמודי הקטגוריות', 'shreiber-theme' ),
+			'help'  => __( 'מוצגת בצד שמאל של הפס הירוק. לקטגוריה עם תמונה משלה תוצג התמונה שלה.', 'shreiber-theme' ),
+		),
+		'everxp'         => array(
+			'type'    => 'checkbox',
+			'label'   => __( 'באנר EverXP אחרי המוצר הרביעי בקטגוריה', 'shreiber-theme' ),
+			'default' => '1',
+		),
+		'hide_pickup'    => array(
+			'type'    => 'checkbox',
+			'label'   => __( 'להסתיר איסוף מסניף כשיש משלוח חינם', 'shreiber-theme' ),
+			'help'    => __( 'בלי הסימון, הלקוח יכול לבחור בין משלוח חינם לאיסוף מסניף.', 'shreiber-theme' ),
+			'default' => '1',
+		),
+		'flashy_element' => array(
+			'type'    => 'text',
+			'label'   => __( 'מספר אלמנט הביקורות של Flashy בעמוד מוצר', 'shreiber-theme' ),
+			'help'    => __( 'ריק = הביקורות לא מוצגות.', 'shreiber-theme' ),
+			'default' => '663',
+		),
+		'product_faq'    => array(
+			'type'    => 'list',
+			'label'   => __( 'שאלות נפוצות בעמוד מוצר', 'shreiber-theme' ),
+			'add'     => __( 'הוספת שאלה', 'shreiber-theme' ),
+			'fields'  => shreiber_faq_fields(),
+			'default' => (array) wp_json_file_decode( SHREIBER_DIR . '/inc/data/faq.json', array( 'associative' => true ) ),
+		),
+	);
+}
+
+/**
+ * Fields of one question and answer.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function shreiber_faq_fields(): array {
+	return array(
+		'title' => array(
+			'type'  => 'text',
+			'label' => __( 'שאלה', 'shreiber-theme' ),
+		),
+		'text'  => array(
+			'type'  => 'html',
+			'label' => __( 'תשובה', 'shreiber-theme' ),
+		),
+	);
+}
+
+/**
+ * Every field kept in the main option.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function shreiber_option_fields(): array {
+	return shreiber_header_fields() + shreiber_shop_fields();
 }
 
 /**
@@ -264,13 +330,28 @@ function shreiber_section_types(): array {
 }
 
 /**
- * One header option value.
+ * One option as saved, or its default.
+ *
+ * @param string $key Option key.
+ * @return mixed
+ */
+function shreiber_option_value( string $key ) {
+	static $fields = null;
+	$saved         = (array) get_option( SHREIBER_OPTIONS, array() );
+	if ( isset( $saved[ $key ] ) ) {
+		return $saved[ $key ];
+	}
+	$fields ??= shreiber_option_fields();
+	return $fields[ $key ]['default'] ?? '';
+}
+
+/**
+ * One text option.
  *
  * @param string $key Option key.
  */
 function shreiber_option( string $key ): string {
-	$saved = (array) get_option( SHREIBER_OPTIONS, array() );
-	return (string) ( $saved[ $key ] ?? shreiber_header_fields()[ $key ]['default'] ?? '' );
+	return (string) shreiber_option_value( $key );
 }
 
 /**
@@ -333,6 +414,10 @@ function shreiber_clean_value( $value, array $field ) {
 			return shreiber_clean_url( $value );
 		case 'datetime':
 			return preg_match( '/^\d{4}-\d\d-\d\dT\d\d:\d\d$/', $value ) && false !== date_create( $value ) ? $value : '';
+		case 'checkbox':
+			return in_array( $value, array( '1', 'true' ), true ) ? '1' : '';
+		case 'html':
+			return wp_kses_post( $value );
 		case 'textarea':
 			return sanitize_textarea_field( $value );
 		default:

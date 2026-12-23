@@ -26,3 +26,17 @@ document.addEventListener('click', (event) => {
   });
   frame.open();
 });
+
+/** Category screen: question rows. */
+document.addEventListener('click', (event) => {
+  const box = event.target.closest('[data-faq]');
+  if (!box) return;
+  const list = box.querySelector('[data-faq-list]');
+  if (event.target.matches('[data-faq-add]')) {
+    list.append(box.querySelector('template').content.cloneNode(true));
+    list.lastElementChild.querySelector('input').focus();
+  } else if (event.target.matches('[data-faq-remove]')) {
+    event.target.closest('.shreiber-faq-row').remove();
+    box.querySelector('[data-faq-add]').focus();
+  }
+});

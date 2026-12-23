@@ -92,6 +92,8 @@ const inputs = {
   datetime: (field, value, set, id) => el('input', { type: 'datetime-local', id, value, oninput: (e) => set(e.target.value) }),
   number: (field, value, set, id) => el('input', { type: 'number', id, value, min: field.min, max: field.max, class: 'small-text', oninput: (e) => set(e.target.value) }),
   textarea: (field, value, set, id) => el('textarea', { id, rows: 3, class: 'large-text', oninput: (e) => set(e.target.value) }, value),
+  html: (field, value, set, id) => inputs.textarea(field, value, set, id),
+  checkbox: (field, value, set, id) => el('input', { type: 'checkbox', id, checked: value === '1', onchange: (e) => set(e.target.checked ? '1' : '') }),
   select: (field, value, set, id) => el('select', { id, onchange: (e) => set(e.target.value) },
     ...Object.entries(field.options).map(([key, label]) => el('option', { value: key, selected: key === value }, label))),
   category: (field, value, set, id) => el('select', { id, onchange: (e) => set(Number(e.target.value)) },
@@ -299,6 +301,7 @@ function home() {
 form.querySelector('[data-app]').replaceChildren(
   el('section', { class: 'shr-card' }, el('h2', {}, __('עמוד הבית', D)), home()),
   el('section', { class: 'shr-card' }, el('h2', {}, __('הידר ופרטי קשר', D)), fieldset(data.headerFields, state.header)),
+  el('section', { class: 'shr-card' }, el('h2', {}, __('קטלוג, מוצר ומשלוחים', D)), fieldset(data.shopFields, state.header)),
 );
 
 form.addEventListener('submit', () => {

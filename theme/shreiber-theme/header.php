@@ -28,10 +28,20 @@ defined( 'ABSPATH' ) || exit;
 	<?php endif; ?>
 	<div class="container masthead">
 		<?php shreiber_logo(); ?>
-		<form class="search" role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<form class="search" role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>"
+			<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+				data-live-search="<?php echo esc_url( rest_url( 'shreiber/v1/search' ) ); ?>"
+				data-category="<?php esc_attr_e( 'קטגוריה:', 'shreiber-theme' ); ?>"
+				data-all="<?php esc_attr_e( 'לכל התוצאות', 'shreiber-theme' ); ?>"
+				data-none="<?php esc_attr_e( 'לא נמצאו מוצרים.', 'shreiber-theme' ); ?>"
+				data-found="<?php esc_attr_e( 'תוצאות. מעבר ביניהן בחץ למטה.', 'shreiber-theme' ); ?>"
+			<?php endif; ?>
+		>
 			<label class="screen-reader-text" for="site-search"><?php esc_html_e( 'חיפוש לפי מוצר', 'shreiber-theme' ); ?></label>
-			<input class="search__input" id="site-search" type="search" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>" placeholder="<?php esc_attr_e( 'חיפוש לפי מוצר', 'shreiber-theme' ); ?>" required>
+			<input class="search__input" id="site-search" type="search" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>" placeholder="<?php esc_attr_e( 'חיפוש לפי מוצר', 'shreiber-theme' ); ?>" autocomplete="off" required>
 			<input type="hidden" name="post_type" value="product">
+			<ul class="live" role="list" data-search-results hidden></ul>
+			<span class="screen-reader-text" role="status" data-search-status></span>
 			<button class="search__submit" type="submit" aria-label="<?php esc_attr_e( 'חיפוש', 'shreiber-theme' ); ?>"><?php shreiber_icon( 'search', 22 ); ?></button>
 		</form>
 		<?php // SimplyClub opens its sign-in popup from #clubcta. Without it the link leads to the club page. ?>

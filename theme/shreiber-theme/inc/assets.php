@@ -18,7 +18,7 @@ function shreiber_bundle(): string {
 		if ( is_product() ) {
 			return 'product';
 		}
-		if ( is_shop() || is_product_taxonomy() ) {
+		if ( is_shop() || is_product_taxonomy() || is_post_type_archive( 'product' ) ) {
 			return 'shop';
 		}
 		if ( is_cart() || is_checkout() || is_account_page() ) {
@@ -102,10 +102,14 @@ function shreiber_preload_fonts(): void {
 add_action( 'wp_head', 'shreiber_preload_fonts', 1 );
 
 /**
- * The @font-face rules, small enough to inline.
+ * The @font-face rules, small enough to inline. The two "Fallback" families are system fonts
+ * stretched to the brand fonts' measures, so the text does not move when the brand fonts arrive.
  */
 function shreiber_font_face_css(): string {
-	$css = '';
+	$bold = 'local("Arial Bold"),local("Roboto Bold"),local("Liberation Sans Bold")';
+	$css  = '@font-face{font-family:"Almoni Fallback";src:local("Arial"),local("Roboto"),local("Liberation Sans");font-weight:400 500;size-adjust:61%;ascent-override:142%;descent-override:52%;line-gap-override:0%}'
+		. '@font-face{font-family:"Almoni Fallback";src:' . $bold . ';font-weight:600 700;size-adjust:63%;ascent-override:138%;descent-override:51%;line-gap-override:0%}'
+		. '@font-face{font-family:"Ploni Fallback";src:' . $bold . ';size-adjust:88%;ascent-override:74%;descent-override:25%;line-gap-override:0%}';
 	foreach ( shreiber_fonts() as $font ) {
 		$css .= sprintf(
 			'@font-face{font-family:"%s";src:url("%s") format("woff2");font-weight:%d;font-display:swap}',

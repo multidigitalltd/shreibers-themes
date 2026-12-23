@@ -39,6 +39,8 @@ function shreiber_clean_sections( array $sections ): array {
  */
 function shreiber_panel_menu(): void {
 	add_menu_page( __( 'שרייבר: לוח בקרה', 'shreiber-theme' ), __( 'שרייבר', 'shreiber-theme' ), SHREIBER_PANEL_CAP, 'shreiber', 'shreiber_panel_page', 'dashicons-store', 3 );
+	// Named again as the first item, or the menu would open the size charts.
+	add_submenu_page( 'shreiber', __( 'שרייבר: לוח בקרה', 'shreiber-theme' ), __( 'לוח בקרה', 'shreiber-theme' ), SHREIBER_PANEL_CAP, 'shreiber', 'shreiber_panel_page', 0 );
 }
 add_action( 'admin_menu', 'shreiber_panel_menu' );
 
@@ -54,7 +56,7 @@ function shreiber_save_panel(): void {
 	$data   = isset( $_POST['data'] ) ? json_decode( wp_unslash( $_POST['data'] ), true ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 	$status = 'error';
 	if ( is_array( $data ) && is_array( $data['header'] ?? null ) && is_array( $data['home'] ?? null ) ) {
-		update_option( SHREIBER_OPTIONS, shreiber_clean_fields( $data['header'], shreiber_header_fields() ) );
+		update_option( SHREIBER_OPTIONS, shreiber_clean_fields( $data['header'], shreiber_option_fields() ) );
 		update_option( SHREIBER_HOME, shreiber_clean_sections( $data['home'] ), false );
 		do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
 		$status = 'saved';
@@ -78,6 +80,40 @@ function shreiber_handle_home_import(): void {
 	exit;
 }
 add_action( 'admin_post_shreiber_import_home', 'shreiber_handle_home_import' );
+
+/**
+ * Import texts or size charts of the previous site from the panel.
+ */
+function shreiber_handle_shop_import(): void {
+	if ( ! current_user_can( SHREIBER_PANEL_CAP ) ) {
+		wp_die( esc_html__( 'אין הרשאה.', 'shreiber-theme' ), 403 );
+	}
+	check_admin_referer( 'shreiber_import_shop' );
+	if ( isset( $_POST['charts'] ) ) {
+		$result  = shreiber_import_charts();
+		$message = sprintf(
+			/* translators: 1: number of charts, 2: number of products. */
+			__( 'נוצרו %1$d טבלאות מידות, ושויכו ל-%2$d מוצרים.', 'shreiber-theme' ),
+			$result['charts'],
+			$result['products']
+		);
+	} else {
+		$result  = shreiber_import_category_texts();
+		$message = sprintf(
+			/* translators: %d: number of categories. */
+			__( 'הטקסטים, השאלות והתמונות נוספו ל-%d קטגוריות.', 'shreiber-theme' ),
+			$result['done']
+		);
+		if ( $result['missing'] ) {
+			$message .= ' ' . __( 'קטגוריות שלא נמצאו:', 'shreiber-theme' ) . ' ' . implode( ', ', $result['missing'] );
+		}
+	}
+	set_transient( 'shreiber_import_message', $message, 5 * MINUTE_IN_SECONDS );
+	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	wp_safe_redirect( admin_url( 'admin.php?page=shreiber&status=shop' ) );
+	exit;
+}
+add_action( 'admin_post_shreiber_import_shop', 'shreiber_handle_shop_import' );
 
 /**
  * Preview URL of every saved image and name of every saved product, by ID.
@@ -149,14 +185,15 @@ function shreiber_panel_assets( string $hook ): void {
 	wp_enqueue_script( 'shreiber-admin-panel', $js['url'], array( 'media-editor', 'jquery-ui-sortable', 'wp-api-fetch', 'wp-i18n' ), $js['ver'], true );
 
 	$header = array();
-	foreach ( shreiber_header_fields() as $key => $field ) {
-		$header[ $key ] = shreiber_option( $key );
+	foreach ( shreiber_option_fields() as $key => $field ) {
+		$header[ $key ] = shreiber_option_value( $key );
 	}
 	$home     = shreiber_home_sections();
 	$media_of = $home;
-	array_push( $media_of, array( 'image' => absint( $header['logo'] ) ) );
+	array_push( $media_of, array( 'image' => absint( $header['logo'] ) ), array( 'image' => absint( $header['catalog_image'] ) ) );
 	$data = array(
 		'headerFields' => shreiber_header_fields(),
+		'shopFields'   => shreiber_shop_fields(),
 		'types'        => shreiber_section_types(),
 		'header'       => $header,
 		'home'         => $home,
@@ -176,9 +213,10 @@ function shreiber_panel_notice(): void {
 	$messages = array(
 		'saved'    => __( 'השינויים נשמרו ומופיעים באתר.', 'shreiber-theme' ),
 		'imported' => __( 'עמוד הבית הקודם יובא. אפשר לערוך אותו כאן.', 'shreiber-theme' ),
+		'shop'     => (string) get_transient( 'shreiber_import_message' ),
 		'error'    => __( 'השמירה נכשלה. כדאי לרענן את העמוד ולנסות שוב.', 'shreiber-theme' ),
 	);
-	if ( ! isset( $messages[ $status ] ) ) {
+	if ( empty( $messages[ $status ] ) ) {
 		return;
 	}
 	$missing = 'imported' === $status ? array_filter( (array) get_transient( 'shreiber_home_missing' ) ) : array();
@@ -219,6 +257,16 @@ function shreiber_panel_page(): void {
 				<span class="shr-bar__state" role="status" data-state></span>
 			</div>
 		</form>
+		<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+			<form class="shr-card shr-tools" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<h2><?php esc_html_e( 'ייבוא מהאתר הקודם', 'shreiber-theme' ); ?></h2>
+				<p><?php esc_html_e( 'הייבוא מוסיף רק מה שחסר. תוכן שכבר קיים או נערך לא משתנה. כדאי לשמור שינויים בלוח לפני הייבוא.', 'shreiber-theme' ); ?></p>
+				<input type="hidden" name="action" value="shreiber_import_shop">
+				<?php wp_nonce_field( 'shreiber_import_shop' ); ?>
+				<button class="button" name="texts" value="1"><?php esc_html_e( 'טקסטים, שאלות ותמונות של הקטגוריות', 'shreiber-theme' ); ?></button>
+				<button class="button" name="charts" value="1"><?php esc_html_e( 'טבלאות מידות מהמוצרים', 'shreiber-theme' ); ?></button>
+			</form>
+		<?php endif; ?>
 	</div>
 	<?php
 }

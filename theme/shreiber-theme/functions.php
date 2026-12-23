@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHREIBER_VERSION', '0.3.0' );
+define( 'SHREIBER_VERSION', '0.4.0' );
 define( 'SHREIBER_DIR', get_template_directory() );
 define( 'SHREIBER_URI', get_template_directory_uri() );
 
@@ -24,14 +24,20 @@ require SHREIBER_DIR . '/inc/home.php';
 require SHREIBER_DIR . '/inc/contact.php';
 require SHREIBER_DIR . '/inc/integrations.php';
 
+if ( class_exists( 'WooCommerce' ) ) {
+	foreach ( array( 'woocommerce', 'category-texts', 'search', 'swatches', 'size-charts', 'catalog', 'product', 'flashy' ) as $shreiber_file ) {
+		require SHREIBER_DIR . "/inc/{$shreiber_file}.php";
+	}
+	if ( is_admin() ) {
+		require SHREIBER_DIR . '/inc/admin/term-fields.php';
+		require SHREIBER_DIR . '/inc/admin/size-charts.php';
+	}
+}
+
 if ( is_admin() ) {
 	require SHREIBER_DIR . '/inc/admin/menu-fields.php';
 	require SHREIBER_DIR . '/inc/admin/menu-import.php';
 	require SHREIBER_DIR . '/inc/admin/home-import.php';
 	require SHREIBER_DIR . '/inc/admin/panel.php';
 	require SHREIBER_DIR . '/inc/admin/support-widget.php';
-}
-
-if ( class_exists( 'WooCommerce' ) ) {
-	require SHREIBER_DIR . '/inc/woocommerce.php';
 }
