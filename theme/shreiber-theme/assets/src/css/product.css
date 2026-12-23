@@ -123,3 +123,5 @@ form.cart:not(.variations_form, .grouped_form), .woocommerce-variation-add-to-ca
 .comment-form-cookies-consent { display: flex; align-items: center; gap: 10px; }
 .comment-form-cookies-consent label { margin: 0; }
 .comment-form .submit { padding: 10px 40px; border: 0; border-radius: 100px; background: var(--green); color: var(--white); font: inherit; cursor: pointer; }
+.gallery__labels { inset: 0 0 auto; height: min(100%, 560px); }
+.deal-note { margin: 0 0 20px; padding: 10px 16px; border-radius: 12px; background: var(--lime-soft); font-size: 18px; }

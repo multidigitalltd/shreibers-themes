@@ -136,7 +136,8 @@ function shreiber_compare_sizes( string $a, string $b ): int {
 function shreiber_facets(): array {
 	global $wpdb;
 	$term = is_product_taxonomy() ? get_queried_object() : null;
-	$key  = 'shreiber_facets_' . md5( ( $term ? $term->term_id : '' ) . '|' . WC_Cache_Helper::get_transient_version( 'product' ) . WC_Cache_Helper::get_transient_version( 'product_query' ) );
+	$deal = is_shop() ? shreiber_current_deal() : null;
+	$key  = 'shreiber_facets_' . md5( ( $term ? $term->term_id : '' ) . '|' . ( $deal ? $deal['id'] : '' ) . '|' . WC_Cache_Helper::get_transient_version( 'product' ) . WC_Cache_Helper::get_transient_version( 'product_query' ) );
 	// Searches are endless, so only category pages are kept.
 	$data = is_search() ? false : get_transient( $key );
 	if ( is_array( $data ) ) {
@@ -157,6 +158,10 @@ function shreiber_facets(): array {
 			'field'    => 'term_id',
 			'terms'    => $term->term_id,
 		);
+	}
+	if ( $deal ) {
+		$found            = shreiber_deal_product_ids( $deal, shreiber_deal_has_choice( $deal ) );
+		$args['post__in'] = $found ? $found : array( 0 );
 	}
 	if ( is_search() ) {
 		$found            = shreiber_search_ids( get_search_query( false ) );
@@ -296,13 +301,18 @@ function shreiber_listing_url(): string {
 		return home_url( '/' );
 	}
 	$link = is_product_taxonomy() ? get_term_link( get_queried_object() ) : wc_get_page_permalink( 'shop' );
-	return is_wp_error( $link ) ? home_url( '/' ) : $link;
+	$deal = is_shop() ? shreiber_current_deal() : null;
+	return is_wp_error( $link ) ? home_url( '/' ) : ( $deal ? shreiber_deal_url( $deal ) : $link );
 }
 
 /**
  * Title of the listing.
  */
 function shreiber_listing_title(): string {
+	$deal = is_shop() && ! is_search() ? shreiber_current_deal() : null;
+	if ( $deal ) {
+		return '' !== $deal['title'] ? $deal['title'] : shreiber_deal_text( $deal );
+	}
 	/* translators: %s: search phrase. */
 	return is_search() ? sprintf( __( 'תוצאות חיפוש: %s', 'shreiber-theme' ), get_search_query( false ) ) : woocommerce_page_title( false );
 }

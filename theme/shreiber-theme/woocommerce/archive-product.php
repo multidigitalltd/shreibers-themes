@@ -55,6 +55,9 @@ if ( $shreiber_term && 1 === $shreiber_page && '' !== $shreiber_term->descriptio
 				<input type="hidden" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>">
 				<input type="hidden" name="post_type" value="product">
 			<?php endif; ?>
+			<?php if ( is_shop() && shreiber_current_deal() ) : ?>
+				<input type="hidden" name="deal" value="<?php echo esc_attr( shreiber_current_deal()['id'] ); ?>">
+			<?php endif; ?>
 			<?php foreach ( $shreiber_groups as $shreiber_group ) : ?>
 				<fieldset class="filters__group">
 					<legend><?php echo esc_html( $shreiber_group['label'] ); ?></legend>

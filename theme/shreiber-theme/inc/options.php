@@ -13,6 +13,9 @@ defined( 'ABSPATH' ) || exit;
 const SHREIBER_OPTIONS = 'shreiber_options';
 const SHREIBER_HOME    = 'shreiber_home';
 
+// Shop managers may use the theme's screens too, not only administrators.
+const SHREIBER_PANEL_CAP = 'manage_woocommerce';
+
 /**
  * Header and contact fields. Defaults come from the site as it was before this theme.
  *
@@ -225,6 +228,7 @@ function shreiber_section_types(): array {
 				'category' => array(
 					'type'  => 'category',
 					'label' => __( 'קטגוריה', 'shreiber-theme' ),
+					'when'  => array( 'source' => array( 'category' ) ),
 				),
 				'count'    => array(
 					'type'    => 'number',
@@ -399,6 +403,10 @@ function shreiber_clean_value( $value, array $field ) {
 		return $clean;
 	}
 
+	if ( in_array( $field['type'], array( 'products', 'categories' ), true ) ) {
+		return array_slice( array_values( array_unique( array_filter( array_map( 'absint', array_filter( (array) $value, 'is_scalar' ) ) ) ) ), 0, 2000 );
+	}
+
 	$value = is_scalar( $value ) ? trim( (string) $value ) : '';
 	switch ( $field['type'] ) {
 		case 'image':
@@ -412,6 +420,11 @@ function shreiber_clean_value( $value, array $field ) {
 			return sanitize_email( $value );
 		case 'url':
 			return shreiber_clean_url( $value );
+		case 'money':
+			return round( min( 1000000, max( 0, (float) str_replace( ',', '.', $value ) ) ), 2 );
+		case 'color':
+			$color = sanitize_hex_color( $value );
+			return $color && 7 === strlen( $color ) ? strtolower( $color ) : $field['default'];
 		case 'datetime':
 			return preg_match( '/^\d{4}-\d\d-\d\dT\d\d:\d\d$/', $value ) && false !== date_create( $value ) ? $value : '';
 		case 'checkbox':

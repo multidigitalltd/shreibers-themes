@@ -10,9 +10,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Shop managers may use the panel too, not only administrators.
-const SHREIBER_PANEL_CAP = 'manage_woocommerce';
-
 /**
  * Clean the list of homepage sections. Sections of an unknown type are dropped.
  *
