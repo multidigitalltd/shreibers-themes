@@ -1,36 +1,374 @@
 <?php
 /**
- * Site options with their default values. The control panel (stage 3) edits them.
+ * Site settings: the fields of the control panel, their defaults, cleaning and reading.
+ *
+ * Functions shreiber_header_fields() and shreiber_section_types() are the single definition of every
+ * field. The control panel is drawn from them, and saved values are cleaned by them.
  *
  * @package Shreiber
  */
 
 defined( 'ABSPATH' ) || exit;
 
+const SHREIBER_OPTIONS = 'shreiber_options';
+const SHREIBER_HOME    = 'shreiber_home';
+
 /**
- * Default option values, taken from the site as it was before this theme.
+ * Header and contact fields. Defaults come from the site as it was before this theme.
  *
- * @return array<string, string>
+ * @return array<string, array<string, mixed>>
  */
-function shreiber_option_defaults(): array {
+function shreiber_header_fields(): array {
 	return array(
-		'topbar_text'       => __( 'משלוח חינם החל מ 399 ₪', 'shreiber-theme' ),
-		'phone'             => '077-9971997',
-		'club_text'         => __( 'התחברות/הרשמה למועדון', 'shreiber-theme' ),
-		'club_url'          => '/simplyclub/',
-		'contact_recipient' => '',
+		'topbar_text'       => array(
+			'type'    => 'text',
+			'label'   => __( 'פס הודעה עליון', 'shreiber-theme' ),
+			'help'    => __( 'ריק = הפס לא מוצג.', 'shreiber-theme' ),
+			'default' => __( 'משלוח חינם החל מ 399 ₪', 'shreiber-theme' ),
+		),
+		'topbar_url'        => array(
+			'type'  => 'url',
+			'label' => __( 'קישור לפס ההודעה', 'shreiber-theme' ),
+		),
+		'logo'              => array(
+			'type'  => 'image',
+			'label' => __( 'לוגו', 'shreiber-theme' ),
+			'help'  => __( 'ריק = הלוגו הקיים של שרייבר.', 'shreiber-theme' ),
+		),
+		'phone'             => array(
+			'type'    => 'text',
+			'label'   => __( 'טלפון', 'shreiber-theme' ),
+			'default' => '077-9971997',
+		),
+		'club_text'         => array(
+			'type'    => 'text',
+			'label'   => __( 'כפתור המועדון', 'shreiber-theme' ),
+			'default' => __( 'התחברות/הרשמה למועדון', 'shreiber-theme' ),
+		),
+		'club_url'          => array(
+			'type'    => 'url',
+			'label'   => __( 'קישור כפתור המועדון', 'shreiber-theme' ),
+			'help'    => __( 'בשימוש רק כשחלון ההתחברות של SimplyClub לא פעיל.', 'shreiber-theme' ),
+			'default' => '/simplyclub/',
+		),
+		'contact_recipient' => array(
+			'type'  => 'email',
+			'label' => __( 'מייל לקבלת פניות מטופס יצירת הקשר', 'shreiber-theme' ),
+			'help'  => __( 'ריק = מייל המנהל של האתר.', 'shreiber-theme' ),
+		),
+		'home_title'        => array(
+			'type'  => 'text',
+			'label' => __( 'כותרת ראשית של עמוד הבית, לגוגל ולקוראי מסך', 'shreiber-theme' ),
+			'help'  => __( 'לא מוצגת על המסך. ריק = שם האתר.', 'shreiber-theme' ),
+		),
 	);
 }
 
 /**
- * One option value.
+ * Homepage section types and their fields.
+ *
+ * @return array<string, array{label: string, fields: array<string, array<string, mixed>>}>
+ */
+function shreiber_section_types(): array {
+	$title = array(
+		'type'  => 'text',
+		'label' => __( 'כותרת', 'shreiber-theme' ),
+	);
+	$url   = array(
+		'type'  => 'url',
+		'label' => __( 'קישור', 'shreiber-theme' ),
+	);
+	$image = array(
+		'type'  => 'image',
+		'label' => __( 'תמונה', 'shreiber-theme' ),
+	);
+	$alt   = array(
+		'type'  => 'text',
+		'label' => __( 'תיאור התמונה', 'shreiber-theme' ),
+		'help'  => __( 'הטקסט שכתוב על התמונה, או מה רואים בה. חשוב לנגישות ולגוגל.', 'shreiber-theme' ),
+	);
+
+	return array(
+		'hero'     => array(
+			'label'  => __( 'באנר ראשי', 'shreiber-theme' ),
+			'fields' => array(
+				'items' => array(
+					'type'   => 'list',
+					'label'  => __( 'באנרים', 'shreiber-theme' ),
+					'add'    => __( 'הוספת באנר', 'shreiber-theme' ),
+					'fields' => array(
+						'image'        => array_merge(
+							$image,
+							array(
+								'label' => __( 'תמונה למחשב', 'shreiber-theme' ),
+								'help'  => __( 'מומלץ 1920×765 פיקסלים.', 'shreiber-theme' ),
+							)
+						),
+						'image_mobile' => array_merge(
+							$image,
+							array(
+								'label' => __( 'תמונה לנייד', 'shreiber-theme' ),
+								'help'  => __( 'לא חובה. מומלץ 800×800 פיקסלים.', 'shreiber-theme' ),
+							)
+						),
+						'alt'          => $alt,
+						'url'          => $url,
+						'from'         => array(
+							'type'  => 'datetime',
+							'label' => __( 'להציג מתאריך', 'shreiber-theme' ),
+						),
+						'to'           => array(
+							'type'  => 'datetime',
+							'label' => __( 'להציג עד תאריך', 'shreiber-theme' ),
+						),
+					),
+				),
+			),
+		),
+		'tiles'    => array(
+			'label'  => __( 'אריחי קטגוריות', 'shreiber-theme' ),
+			'fields' => array(
+				'title' => $title,
+				'items' => array(
+					'type'   => 'list',
+					'label'  => __( 'אריחים', 'shreiber-theme' ),
+					'add'    => __( 'הוספת אריח', 'shreiber-theme' ),
+					'fields' => array(
+						'title'   => $title,
+						'url'     => $url,
+						'image'   => array_merge( $image, array( 'label' => __( 'תמונת מוצר (רקע שקוף)', 'shreiber-theme' ) ) ),
+						'pattern' => array_merge( $image, array( 'label' => __( 'דוגמת רקע', 'shreiber-theme' ) ) ),
+					),
+				),
+			),
+		),
+		'products' => array(
+			'label'  => __( 'מוצרים', 'shreiber-theme' ),
+			'fields' => array(
+				'title'    => $title,
+				'url'      => array_merge( $url, array( 'label' => __( 'קישור לכל המוצרים', 'shreiber-theme' ) ) ),
+				'source'   => array(
+					'type'    => 'select',
+					'label'   => __( 'אילו מוצרים להציג', 'shreiber-theme' ),
+					'options' => array(
+						'category' => __( 'מקטגוריה', 'shreiber-theme' ),
+						'sale'     => __( 'מוצרים במחיר מבצע', 'shreiber-theme' ),
+						'new'      => __( 'המוצרים החדשים ביותר', 'shreiber-theme' ),
+					),
+				),
+				'category' => array(
+					'type'  => 'category',
+					'label' => __( 'קטגוריה', 'shreiber-theme' ),
+				),
+				'count'    => array(
+					'type'    => 'number',
+					'label'   => __( 'כמה מוצרים', 'shreiber-theme' ),
+					'default' => 10,
+					'min'     => 1,
+					'max'     => 20,
+				),
+				'layout'   => array(
+					'type'    => 'select',
+					'label'   => __( 'תצוגה', 'shreiber-theme' ),
+					'options' => array(
+						'row'  => __( 'שורה אחת עם גלילה', 'shreiber-theme' ),
+						'grid' => __( 'כמה שורות', 'shreiber-theme' ),
+					),
+				),
+			),
+		),
+		'feature'  => array(
+			'label'  => __( 'תמונה וטקסט', 'shreiber-theme' ),
+			'fields' => array(
+				'title'   => $title,
+				'text'    => array(
+					'type'  => 'textarea',
+					'label' => __( 'טקסט', 'shreiber-theme' ),
+				),
+				'url'     => $url,
+				'image'   => array_merge( $image, array( 'label' => __( 'תמונה גדולה', 'shreiber-theme' ) ) ),
+				'product' => array_merge( $image, array( 'label' => __( 'תמונת מוצר (רקע שקוף)', 'shreiber-theme' ) ) ),
+				'pattern' => array_merge( $image, array( 'label' => __( 'דוגמת רקע', 'shreiber-theme' ) ) ),
+			),
+		),
+		'lookbook' => array(
+			'label'  => __( 'תמונות עם נקודות מוצר', 'shreiber-theme' ),
+			'fields' => array(
+				'title' => $title,
+				'url'   => $url,
+				'items' => array(
+					'type'   => 'list',
+					'label'  => __( 'תמונות', 'shreiber-theme' ),
+					'add'    => __( 'הוספת תמונה', 'shreiber-theme' ),
+					'fields' => array(
+						'image' => $image,
+						'alt'   => $alt,
+						'spots' => array(
+							'type'  => 'spots',
+							'label' => __( 'נקודות מוצר', 'shreiber-theme' ),
+							'help'  => __( 'לחיצה על התמונה מוסיפה נקודה. אפשר לגרור נקודה למקום אחר.', 'shreiber-theme' ),
+							'image' => 'image',
+						),
+					),
+				),
+			),
+		),
+		'club'     => array(
+			'label'  => __( 'מועדון לקוחות', 'shreiber-theme' ),
+			'fields' => array(
+				'title'  => $title,
+				'text'   => array(
+					'type'  => 'textarea',
+					'label' => __( 'טקסט', 'shreiber-theme' ),
+				),
+				'items'  => array(
+					'type'   => 'list',
+					'label'  => __( 'הטבות', 'shreiber-theme' ),
+					'add'    => __( 'הוספת הטבה', 'shreiber-theme' ),
+					'fields' => array(
+						'value' => array(
+							'type'  => 'text',
+							'label' => __( 'מספר (לדוגמה 3%)', 'shreiber-theme' ),
+						),
+						'title' => array_merge( $title, array( 'label' => __( 'תיאור', 'shreiber-theme' ) ) ),
+					),
+				),
+				'note'   => array(
+					'type'  => 'text',
+					'label' => __( 'שורה מתחת להטבות', 'shreiber-theme' ),
+				),
+				'button' => array(
+					'type'  => 'text',
+					'label' => __( 'טקסט הכפתור', 'shreiber-theme' ),
+				),
+				'url'    => $url,
+			),
+		),
+		'mosaic'   => array(
+			'label'  => __( 'יתרונות ותמונות', 'shreiber-theme' ),
+			'fields' => array(
+				'items' => array(
+					'type'   => 'list',
+					'label'  => __( 'משבצות', 'shreiber-theme' ),
+					'add'    => __( 'הוספת משבצת', 'shreiber-theme' ),
+					'help'   => __( 'משבצת עם תמונה מציגה אותה. משבצת בלי תמונה מציגה את הכותרת על רקע ירוק.', 'shreiber-theme' ),
+					'fields' => array(
+						'title' => $title,
+						'image' => $image,
+						'url'   => $url,
+					),
+				),
+			),
+		),
+	);
+}
+
+/**
+ * One header option value.
  *
  * @param string $key Option key.
  */
 function shreiber_option( string $key ): string {
-	$saved    = (array) get_option( 'shreiber_options', array() );
-	$defaults = shreiber_option_defaults();
-	return (string) ( $saved[ $key ] ?? $defaults[ $key ] ?? '' );
+	$saved = (array) get_option( SHREIBER_OPTIONS, array() );
+	return (string) ( $saved[ $key ] ?? shreiber_header_fields()[ $key ]['default'] ?? '' );
+}
+
+/**
+ * Saved homepage sections, in order.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function shreiber_home_sections(): array {
+	return array_values( array_filter( (array) get_option( SHREIBER_HOME, array() ), 'is_array' ) );
+}
+
+/**
+ * Clean submitted values against their field definitions. Unknown keys are dropped.
+ *
+ * @param array<string, mixed>                $data   Submitted values, unslashed.
+ * @param array<string, array<string, mixed>> $fields Field definitions.
+ * @return array<string, mixed>
+ */
+function shreiber_clean_fields( array $data, array $fields ): array {
+	$clean = array();
+	foreach ( $fields as $key => $field ) {
+		$clean[ $key ] = shreiber_clean_value( $data[ $key ] ?? $field['default'] ?? '', $field );
+	}
+	return $clean;
+}
+
+/**
+ * Clean one value by its field type.
+ *
+ * @param mixed                $value Submitted value.
+ * @param array<string, mixed> $field Field definition.
+ * @return mixed
+ */
+function shreiber_clean_value( $value, array $field ) {
+	if ( in_array( $field['type'], array( 'list', 'spots' ), true ) ) {
+		$rows  = array_slice( array_filter( (array) $value, 'is_array' ), 0, 40 );
+		$clean = array();
+		foreach ( $rows as $row ) {
+			$clean[] = 'list' === $field['type'] ? shreiber_clean_fields( $row, $field['fields'] ) : array(
+				'product' => absint( $row['product'] ?? 0 ),
+				'x'       => round( min( 100, max( 0, (float) ( $row['x'] ?? 0 ) ) ), 1 ),
+				'y'       => round( min( 100, max( 0, (float) ( $row['y'] ?? 0 ) ) ), 1 ),
+			);
+		}
+		return $clean;
+	}
+
+	$value = is_scalar( $value ) ? trim( (string) $value ) : '';
+	switch ( $field['type'] ) {
+		case 'image':
+		case 'category':
+			return absint( $value );
+		case 'number':
+			return min( $field['max'], max( $field['min'], absint( $value ) ) );
+		case 'select':
+			return isset( $field['options'][ $value ] ) ? $value : array_key_first( $field['options'] );
+		case 'email':
+			return sanitize_email( $value );
+		case 'url':
+			return shreiber_clean_url( $value );
+		case 'datetime':
+			return preg_match( '/^\d{4}-\d\d-\d\dT\d\d:\d\d$/', $value ) && false !== date_create( $value ) ? $value : '';
+		case 'textarea':
+			return sanitize_textarea_field( $value );
+		default:
+			return sanitize_text_field( $value );
+	}
+}
+
+/**
+ * Clean a link. Links to this site are stored without the domain, so they stay right on
+ * staging and live, and a link copied from the development site cannot reach customers.
+ *
+ * @param string $url Submitted link.
+ */
+function shreiber_clean_url( string $url ): string {
+	// Text that is not a link, such as a search that was never picked from the list.
+	if ( ! preg_match( '~^(/|#|https?://|tel:|mailto:)~i', $url ) ) {
+		return '';
+	}
+	$url   = esc_url_raw( $url, array( 'http', 'https', 'tel', 'mailto' ) );
+	$parts = wp_parse_url( $url );
+	$own   = array( wp_parse_url( home_url(), PHP_URL_HOST ), 'shop.shreibers.com', 'dev.shreibers.com' );
+	if ( ! $parts || ! isset( $parts['host'] ) || ! in_array( strtolower( $parts['host'] ), $own, true ) ) {
+		return $url;
+	}
+	return ( $parts['path'] ?? '/' )
+		. ( isset( $parts['query'] ) ? '?' . $parts['query'] : '' )
+		. ( isset( $parts['fragment'] ) ? '#' . $parts['fragment'] : '' );
+}
+
+/**
+ * Full address of a stored link.
+ *
+ * @param string $url Stored link.
+ */
+function shreiber_url( string $url ): string {
+	return str_starts_with( $url, '/' ) && ! str_starts_with( $url, '//' ) ? home_url( $url ) : $url;
 }
 
 /**

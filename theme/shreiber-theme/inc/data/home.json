@@ -1,0 +1,252 @@
+[
+	{
+		"type": "hero",
+		"items": [
+			{
+				"image": "2026/12/WhatsApp-Image-2026-12-15-at-11.19.06.jpeg",
+				"alt": "תלבישו בנוח גם בחורף",
+				"url": "/product-category/girls/סוודרים/"
+			}
+		]
+	},
+	{
+		"type": "tiles",
+		"items": [
+			{
+				"title": "בנים",
+				"url": "/product-category/boys/",
+				"image": "2026/03/image-removebg-preview-1-1.png",
+				"pattern": "2026/03/Clip-path-group.png"
+			},
+			{
+				"title": "נשים",
+				"url": "/product-category/women/",
+				"image": "2026/03/ChatGPT-Image-Jan-8-2026-10_20_45-AM-1-1.png",
+				"pattern": "2026/03/Group.png"
+			},
+			{
+				"title": "בנות",
+				"url": "/product-category/girls/",
+				"image": "2026/03/ChatGPT-Image-Jan-12-2026-04_24_50-PM-1-1-1.png",
+				"pattern": "2026/03/Group-1.png"
+			},
+			{
+				"title": "תינוקות",
+				"url": "/product-category/babys/",
+				"image": "2026/03/ChatGPT-Image-Jan-29-2026-09_20_33-AM-2-1.png",
+				"pattern": "2026/03/Clip-path-group-2.png"
+			},
+			{
+				"title": "גברים",
+				"url": "/product-category/men/",
+				"image": "2026/03/ChatGPT-Image-Jan-29-2026-09_20_33-AM-1-1-1.png",
+				"pattern": "2026/03/Clip-path-group-3.png"
+			},
+			{
+				"title": "בית הספר",
+				"url": "/product-category/בית-ספר/",
+				"image": "2026/03/ChatGPT-Image-Jan-7-2026-12_51_49-PM-1-1.png",
+				"pattern": "2026/03/Clip-path-group-4.png"
+			}
+		]
+	},
+	{
+		"type": "products",
+		"title": "במבצע, זה הרבה יותר נוח",
+		"url": "/product-category/הכי-נוח-במבצע/",
+		"source": "category",
+		"category": "הכי-נוח-במבצע",
+		"count": 10,
+		"layout": "row"
+	},
+	{
+		"type": "feature",
+		"title": "נוח כבר מהבסיס",
+		"text": "חולצות הבסיס הנוחות של שרייבר בגיזרה מושלמת בכל המידות בגווני שחור לבן ושמנת. ומחיר.",
+		"url": "/product/חולצת-בסיס-לילדות-שרוול-3-4/",
+		"image": "2026/03/shutterstock_2390884785-8-1.jpg",
+		"product": "2026/03/Gemini_Generated_Image_mfemoomfemoomfem-removebg-preview-1-1.png",
+		"pattern": "2026/02/לוגו-וטקסטורות-01-1-1.png"
+	},
+	{
+		"type": "lookbook",
+		"title": "בחזרה לבית הספר",
+		"url": "/product-category/בית-ספר/",
+		"items": [
+			{
+				"image": "2026/02/image-2.webp",
+				"alt": "נערה בחולצת תלבושת תכלת וחצאית כחולה",
+				"spots": [
+					{
+						"product": "/product/חולצת-תלבושת-לתיכון-סמינר-כהנה-מאיר/",
+						"x": 57.1,
+						"y": 35.0
+					},
+					{
+						"product": "/product/חצאית-תיכון-לוסטיג/",
+						"x": 33.2,
+						"y": 73.0
+					},
+					{
+						"product": "/product/גרבי-ירך-40-דנייר-ולטו-לנשים/",
+						"x": 51.9,
+						"y": 78.0
+					}
+				]
+			},
+			{
+				"image": "2026/02/Rectangle-8472.webp",
+				"alt": "נערה וילדה בתלבושת בית ספר",
+				"spots": [
+					{
+						"product": "/product/חצאית-תלבושת-לבית-ספר-8-חלקים-גרסי/",
+						"x": 30.7,
+						"y": 72.0
+					},
+					{
+						"product": "/product/גרבי-ירך-20-דנייר-נשים-לייקרה-4-במארז/",
+						"x": 52.2,
+						"y": 78.0
+					}
+				]
+			},
+			{
+				"image": "2026/02/Rectangle-8470.webp",
+				"alt": "ילדה בתלבושת בית ספר עם ילקוט ורוד",
+				"spots": [
+					{
+						"product": "/product/חולצת-ראש-חודש-לבית-ספר-פס-בורדו/",
+						"x": 38.9,
+						"y": 36.0
+					},
+					{
+						"product": "/product/גרבי-ברך-בנות-כותנה-חלק/",
+						"x": 35.9,
+						"y": 77.0
+					}
+				]
+			},
+			{
+				"image": "2026/02/Rectangle-8469.webp",
+				"alt": "ילדה בחולצה תכלת, חצאית כחולה וגרבי ברך",
+				"spots": [
+					{
+						"product": "/product/חולצת-תלבושת-לבית-ספר-תכלת-עם-סוס-אדום/",
+						"x": 58.2,
+						"y": 36.0
+					},
+					{
+						"product": "/product/חצאית-תלבושת-לבית-ספר-חורב/",
+						"x": 38.0,
+						"y": 64.0
+					},
+					{
+						"product": "/product/ברכוני-כותנה-לילדות-עם-פפיון/",
+						"x": 57.5,
+						"y": 78.0
+					}
+				]
+			},
+			{
+				"image": "2026/02/Rectangle-8468.webp",
+				"alt": "גרביון בגוון גוף עם נעליים לבנות",
+				"spots": [
+					{
+						"product": "/product/גרביון-50-דנייר-מרלן-לנשים/",
+						"x": 55.9,
+						"y": 36.0
+					}
+				]
+			},
+			{
+				"image": "2026/02/Rectangle-8471.webp",
+				"alt": "נערה וילדה בחולצות לבנות וחצאיות שחורות",
+				"spots": [
+					{
+						"product": "/product/חולצת-ראש-חודש-לבית-ספר-פס-בורדו/",
+						"x": 64.9,
+						"y": 29.0
+					},
+					{
+						"product": "/product/חולצת-ראש-חודש-לבית-ספר-סוס-אדום/",
+						"x": 29.9,
+						"y": 26.0
+					}
+				]
+			},
+			{
+				"image": "2026/02/Rectangle-8467.webp",
+				"alt": "גרבי ברך לבנות עם פפיון",
+				"spots": [
+					{
+						"product": "/product/ברכוני-כותנה-לילדות-עם-פפיון/",
+						"x": 69.8,
+						"y": 36.0
+					}
+				]
+			}
+		]
+	},
+	{
+		"type": "products",
+		"title": "מוצרי העונה",
+		"url": "/shop/",
+		"source": "category",
+		"category": "home-page",
+		"count": 10,
+		"layout": "grid"
+	},
+	{
+		"type": "club",
+		"title": "הצטרפו למועדון ותהנו מהטבות בלעדיות",
+		"text": "מועדון הלקוחות תקף גם בחנויות School",
+		"items": [
+			{
+				"value": "3%",
+				"title": "צבירת נקודות*"
+			},
+			{
+				"value": "20 ₪",
+				"title": "הנחה ביום ההולדת*"
+			}
+		],
+		"note": "ועוד מגוון הטבות ומבצעים בלעדיים",
+		"button": "להצטרפות",
+		"url": "https://s1c.me/shreiber_form_02"
+	},
+	{
+		"type": "mosaic",
+		"items": [
+			{
+				"title": "משלוח חינם מעל 399 ₪"
+			},
+			{
+				"title": "",
+				"image": "2026/02/Rectangle-8528.webp"
+			},
+			{
+				"title": "שירות לקוחות זמין"
+			},
+			{
+				"title": "",
+				"image": "2026/02/shutterstock_2390884785-15.webp"
+			},
+			{
+				"title": "סניפים בכל הארץ",
+				"url": "/סניפי-סקול/"
+			},
+			{
+				"title": "",
+				"image": "2026/02/DSC01705-1-1.jpg"
+			},
+			{
+				"title": "",
+				"image": "2026/02/Rectangle-8529.png"
+			},
+			{
+				"title": "",
+				"image": "2026/02/shutterstock_2390884785-18.webp"
+			}
+		]
+	}
+]

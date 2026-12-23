@@ -20,6 +20,7 @@ function shreiber_icon( string $name, int $size = 24 ): void {
 		'search' => array( '0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g>' ),
 		'menu'   => array( '0 0 24 24', '<path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M2 5h20M2 12h20M2 19h20"/>' ),
 		'arrow'  => array( '0 0 24 24', '<path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>' ),
+		'back'   => array( '0 0 24 24', '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4m6-6-6 6 6 6"/>' ),
 		'chat'   => array( '0 0 24 24', '<path d="M9 2h9a4 4 0 0 1 4 4v5a4 4 0 0 1-3 3.9V10a5 5 0 0 0-5-5H5.1A4 4 0 0 1 9 2Z"/><path d="M5 7h9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2l-3 3-3-3H5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z"/>' ),
 	);
 	if ( ! isset( $icons[ $name ] ) ) {

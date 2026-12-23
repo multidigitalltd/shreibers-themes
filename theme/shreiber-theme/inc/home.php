@@ -1,0 +1,189 @@
+<?php
+/**
+ * Homepage sections: choosing what to show and printing it.
+ *
+ * @package Shreiber
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Print every enabled section, in the order set in the control panel.
+ */
+function shreiber_render_home(): void {
+	$types    = shreiber_section_types();
+	$sections = array_filter( shreiber_home_sections(), static fn( $section ) => ! empty( $section['enabled'] ) && isset( $types[ $section['type'] ?? '' ] ) );
+	_prime_post_caches( shreiber_section_ids( $sections ) );
+	foreach ( $sections as $section ) {
+		get_template_part( 'template-parts/home/' . $section['type'], null, $section );
+	}
+}
+
+/**
+ * IDs of all images and products the sections use, to load them in one query.
+ *
+ * @param array<int|string, mixed> $data Sections or part of one.
+ * @return int[]
+ */
+function shreiber_section_ids( array $data ): array {
+	$ids = array();
+	foreach ( $data as $key => $value ) {
+		if ( is_array( $value ) ) {
+			$ids = array_merge( $ids, shreiber_section_ids( $value ) );
+		} elseif ( is_int( $value ) && $value && in_array( $key, array( 'image', 'image_mobile', 'pattern', 'product' ), true ) ) {
+			$ids[] = $value;
+		}
+	}
+	return array_unique( $ids );
+}
+
+/**
+ * Time of a banner date field, or null when it is empty.
+ *
+ * @param string $value Date and time in the site's time zone.
+ */
+function shreiber_time( string $value ): ?int {
+	$date = '' === $value ? false : date_create_immutable( $value, wp_timezone() );
+	return $date ? $date->getTimestamp() : null;
+}
+
+/**
+ * Banners that have an image and are inside their dates.
+ *
+ * @param array<int, array<string, mixed>> $banners Banners.
+ * @param int|null                         $now     Time to check, for tests.
+ * @return array<int, array<string, mixed>>
+ */
+function shreiber_active_banners( array $banners, ?int $now = null ): array {
+	$now ??= time();
+	return array_values(
+		array_filter(
+			$banners,
+			static function ( $banner ) use ( $now ) {
+				$from = shreiber_time( $banner['from'] );
+				$to   = shreiber_time( $banner['to'] );
+				return $banner['image'] && ( null === $from || $from <= $now ) && ( null === $to || $to > $now );
+			}
+		)
+	);
+}
+
+/**
+ * Purge the cached homepage at every moment a banner starts or ends.
+ */
+function shreiber_schedule_banner_purges(): void {
+	wp_unschedule_hook( 'shreiber_banner_change' );
+	foreach ( shreiber_home_sections() as $section ) {
+		foreach ( 'hero' === $section['type'] ? $section['items'] : array() as $banner ) {
+			foreach ( array( shreiber_time( $banner['from'] ), shreiber_time( $banner['to'] ) ) as $time ) {
+				if ( $time && $time > time() ) {
+					wp_schedule_single_event( $time + 5, 'shreiber_banner_change', array( $time ) );
+				}
+			}
+		}
+	}
+}
+add_action( 'update_option_' . SHREIBER_HOME, 'shreiber_schedule_banner_purges' );
+add_action( 'add_option_' . SHREIBER_HOME, 'shreiber_schedule_banner_purges' );
+
+/**
+ * Purge the homepage from LiteSpeed Cache.
+ */
+function shreiber_purge_home(): void {
+	do_action( 'litespeed_purge_url', home_url( '/' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+}
+add_action( 'shreiber_banner_change', 'shreiber_purge_home' );
+
+/**
+ * Products of a "products" section.
+ *
+ * @param array<string, mixed> $section Section values.
+ * @return WC_Product[]
+ */
+function shreiber_section_products( array $section ): array {
+	$args = array(
+		'status'     => 'publish',
+		'visibility' => 'catalog',
+		'limit'      => $section['count'],
+		'orderby'    => 'category' === $section['source'] ? 'menu_order' : 'date',
+		'order'      => 'category' === $section['source'] ? 'ASC' : 'DESC',
+	);
+	if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+		$args['stock_status'] = array( 'instock', 'onbackorder' );
+	}
+	if ( 'category' === $section['source'] ) {
+		$term = get_term( $section['category'], 'product_cat' );
+		if ( ! $term instanceof WP_Term ) {
+			return array();
+		}
+		$args['category'] = array( $term->slug );
+	} elseif ( 'sale' === $section['source'] ) {
+		$args['include'] = wc_get_product_ids_on_sale();
+		if ( ! $args['include'] ) {
+			return array();
+		}
+	}
+	$products = wc_get_products( $args );
+	_prime_post_caches( array_filter( array_map( static fn( $product ) => (int) $product->get_image_id(), $products ) ), false );
+	return $products;
+}
+
+/**
+ * Print a section heading, with a round arrow link when the section has a link.
+ *
+ * @param string $title Heading.
+ * @param string $url   Stored link.
+ */
+function shreiber_section_heading( string $title, string $url = '' ): void {
+	if ( '' === $title ) {
+		return;
+	}
+	echo '<h2 class="section-title">';
+	if ( '' !== $url ) {
+		printf( '<a href="%s">%s <span class="section-title__arrow">', esc_url( shreiber_url( $url ) ), esc_html( $title ) );
+		shreiber_icon( 'back', 20 );
+		echo '</span></a>';
+	} else {
+		echo esc_html( $title );
+	}
+	echo '</h2>';
+}
+
+/**
+ * Print a decorative image: its meaning is already in the text beside it.
+ *
+ * @param int    $id         Attachment ID.
+ * @param string $class_name CSS class.
+ * @param string $sizes      The sizes attribute.
+ * @param string $alt        Alternative text, when the image is not decorative.
+ */
+function shreiber_image( int $id, string $class_name, string $sizes, string $alt = '' ): void {
+	if ( $id ) {
+		echo wp_get_attachment_image(
+			$id,
+			'large',
+			false,
+			array(
+				'class'   => $class_name,
+				'alt'     => $alt,
+				'sizes'   => $sizes,
+				'loading' => 'lazy',
+			)
+		);
+	}
+}
+
+/**
+ * Print the previous and next buttons of a carousel. They stay hidden until the script
+ * finds that there is something to scroll.
+ */
+function shreiber_carousel_buttons(): void {
+	foreach ( array(
+		'prev' => __( 'הקודם', 'shreiber-theme' ),
+		'next' => __( 'הבא', 'shreiber-theme' ),
+	) as $direction => $label ) {
+		printf( '<button type="button" class="carousel__button carousel__button--%1$s" data-%1$s aria-label="%2$s" hidden>', esc_attr( $direction ), esc_attr( $label ) );
+		shreiber_icon( 'back', 24 );
+		echo '</button>';
+	}
+}

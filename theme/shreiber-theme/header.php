@@ -18,7 +18,13 @@ defined( 'ABSPATH' ) || exit;
 <a class="skip-link" href="#main"><?php esc_html_e( 'דלג לתוכן', 'shreiber-theme' ); ?></a>
 <header class="site-header">
 	<?php if ( '' !== shreiber_option( 'topbar_text' ) ) : ?>
-		<p class="topbar"><?php echo esc_html( shreiber_option( 'topbar_text' ) ); ?></p>
+		<p class="topbar">
+			<?php if ( '' !== shreiber_option( 'topbar_url' ) ) : ?>
+				<a href="<?php echo esc_url( shreiber_url( shreiber_option( 'topbar_url' ) ) ); ?>"><?php echo esc_html( shreiber_option( 'topbar_text' ) ); ?></a>
+			<?php else : ?>
+				<?php echo esc_html( shreiber_option( 'topbar_text' ) ); ?>
+			<?php endif; ?>
+		</p>
 	<?php endif; ?>
 	<div class="container masthead">
 		<?php shreiber_logo(); ?>
@@ -29,7 +35,7 @@ defined( 'ABSPATH' ) || exit;
 			<button class="search__submit" type="submit" aria-label="<?php esc_attr_e( 'חיפוש', 'shreiber-theme' ); ?>"><?php shreiber_icon( 'search', 22 ); ?></button>
 		</form>
 		<?php // SimplyClub opens its sign-in popup from #clubcta. Without it the link leads to the club page. ?>
-		<a class="club" id="clubcta" href="<?php echo esc_url( home_url( shreiber_option( 'club_url' ) ) ); ?>"><?php echo esc_html( shreiber_option( 'club_text' ) ); ?></a>
+		<a class="club" id="clubcta" href="<?php echo esc_url( shreiber_url( shreiber_option( 'club_url' ) ) ); ?>"><?php echo esc_html( shreiber_option( 'club_text' ) ); ?></a>
 		<div class="masthead__icons">
 			<?php if ( '' !== shreiber_phone_href() ) : ?>
 				<a class="round" href="<?php echo esc_url( shreiber_phone_href(), array( 'tel' ) ); ?>">

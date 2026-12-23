@@ -1,0 +1,14 @@
+.carousel { position: relative; }
+.carousel__button { position: absolute; top: calc(50% - 24px); z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--green); border-radius: 50%; background: var(--white); color: var(--green); cursor: pointer; }
+.carousel__button[hidden] { display: none; }
+.carousel__button:disabled { opacity: .35; cursor: default; }
+.carousel__button--prev { inset-inline-start: 8px; }
+.carousel__button--prev .icon { transform: scaleX(-1); }
+.carousel__button--next { inset-inline-end: 8px; }
+.carousel [data-prev], .carousel [data-next] { top: 122px; }
+.products-row::-webkit-scrollbar, .hero__track::-webkit-scrollbar { display: none; }
+@media (max-width: 767px) {
+  .carousel__button { width: 40px; height: 40px; }
+  /* Product rows are swiped, and the buttons would cover the products. */
+  .carousel [data-prev], .carousel [data-next] { display: none; }
+}

@@ -16,15 +16,6 @@ function shreiber_setup(): void {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 	add_theme_support(
-		'custom-logo',
-		array(
-			'width'       => 310,
-			'height'      => 51,
-			'flex-width'  => true,
-			'flex-height' => true,
-		)
-	);
-	add_theme_support(
 		'woocommerce',
 		array(
 			'thumbnail_image_width' => 400,

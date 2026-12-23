@@ -8,12 +8,12 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Print the site logo: the one set in the Customizer, or the logo that ships with the theme.
+ * Print the site logo: the one set in the control panel, or the logo that ships with the theme.
  *
  * @param bool $light Light version, for dark backgrounds.
  */
 function shreiber_logo( bool $light = false ): void {
-	$custom = $light ? '' : wp_get_attachment_image_url( absint( get_theme_mod( 'custom_logo' ) ), 'full' );
+	$custom = $light ? '' : wp_get_attachment_image_url( absint( shreiber_option( 'logo' ) ), 'full' );
 	printf(
 		'<a class="logo" href="%s" rel="home"><img src="%s" alt="%s" width="310" height="51"%s></a>',
 		esc_url( home_url( '/' ) ),
