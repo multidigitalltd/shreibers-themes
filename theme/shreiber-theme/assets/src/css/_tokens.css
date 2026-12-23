@@ -1,0 +1,12 @@
+:root {
+  --green: #284835;
+  --lime: #93c63f;
+  --lime-soft: #e9f4d9;
+  --black: #000;
+  --white: #fff;
+  --font-display: "Almoni Tzar", Arial, sans-serif;
+  --font-body: "Ploni", Arial, sans-serif;
+  --container: 1300px;
+  --gutter: 20px;
+  --radius: 20px;
+}

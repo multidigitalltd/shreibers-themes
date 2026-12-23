@@ -1,0 +1,2 @@
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 220px), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.products a { text-decoration: none; }
