@@ -14,8 +14,14 @@ function shreiber_render_home(): void {
 	$types    = shreiber_section_types();
 	$sections = array_filter( shreiber_home_sections(), static fn( $section ) => ! empty( $section['enabled'] ) && isset( $types[ $section['type'] ?? '' ] ) );
 	_prime_post_caches( shreiber_section_ids( $sections ) );
+	$first = true;
 	foreach ( $sections as $section ) {
-		get_template_part( 'template-parts/home/' . $section['type'], null, $section );
+		ob_start();
+		get_template_part( 'template-parts/home/' . $section['type'], null, array( 'first' => $first ) + $section );
+		$html = ob_get_clean();
+		// A section with nothing to show, such as a banner whose time has passed, does not count.
+		$first = $first && '' === trim( $html );
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the templates.
 	}
 }
 
@@ -156,8 +162,9 @@ function shreiber_section_heading( string $title, string $url = '' ): void {
  * @param string $class_name CSS class.
  * @param string $sizes      The sizes attribute.
  * @param string $alt        Alternative text, when the image is not decorative.
+ * @param bool   $soon       Whether it shows at the top of the page and is loaded at once.
  */
-function shreiber_image( int $id, string $class_name, string $sizes, string $alt = '' ): void {
+function shreiber_image( int $id, string $class_name, string $sizes, string $alt = '', bool $soon = false ): void {
 	if ( $id ) {
 		echo wp_get_attachment_image(
 			$id,
@@ -167,7 +174,7 @@ function shreiber_image( int $id, string $class_name, string $sizes, string $alt
 				'class'   => $class_name,
 				'alt'     => $alt,
 				'sizes'   => $sizes,
-				'loading' => 'lazy',
+				'loading' => $soon ? 'eager' : 'lazy',
 			)
 		);
 	}

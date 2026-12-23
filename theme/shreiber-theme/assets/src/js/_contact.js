@@ -1,7 +1,5 @@
-/** Contact form: fetch a fresh token, send, and announce the result. */
-const form = document.querySelector('.contact-form');
-
-if (form) {
+/** Forms: fetch a fresh token, send, and announce the result. */
+document.querySelectorAll('.contact-form').forEach((form) => {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const messages = JSON.parse(form.dataset.messages);
@@ -23,4 +21,4 @@ if (form) {
     if (result === 'sent') form.reset();
     button.disabled = false;
   });
-}
+});

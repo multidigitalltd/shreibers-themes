@@ -1,3 +1,25 @@
+import quantity from './_quantity.js';
+
+/** Cart page: buttons around each quantity, and the cart is updated by itself after a change. */
+const steppers = () => quantity('.woocommerce-cart-form .quantity');
+if (document.querySelector('.woocommerce-cart-form')) {
+  steppers();
+  let timer;
+  document.addEventListener('change', (event) => {
+    if (!event.target.matches('.woocommerce-cart-form input.qty')) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const button = document.querySelector('.woocommerce-cart-form [name="update_cart"]');
+      if (button) {
+        button.disabled = false;
+        button.click();
+      }
+    }, 600);
+  });
+  // WooCommerce draws the table again after every update.
+  if (window.jQuery) window.jQuery(document.body).on('updated_wc_div', steppers);
+}
+
 /** Waiting screen while an order is sent, so it is not sent twice or left in the middle. */
 const screen = document.querySelector('[data-waiting]');
 if (screen) {

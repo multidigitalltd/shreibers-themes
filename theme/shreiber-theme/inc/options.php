@@ -64,6 +64,18 @@ function shreiber_header_fields(): array {
 			'label' => __( 'כותרת ראשית של עמוד הבית, לגוגל ולקוראי מסך', 'shreiber-theme' ),
 			'help'  => __( 'לא מוצגת על המסך. ריק = שם האתר.', 'shreiber-theme' ),
 		),
+		'fast_scripts'      => array(
+			'type'    => 'checkbox',
+			'label'   => __( 'טעינה מהירה של jQuery בעמוד הבית, בקטגוריות ובעמודי תוכן', 'shreiber-theme' ),
+			'help'    => __( 'אם תוסף חיצוני מפסיק לעבוד בעמודים אלה, אפשר לבטל.', 'shreiber-theme' ),
+			'default' => '1',
+		),
+		'cookies_text'      => array(
+			'type'    => 'text',
+			'label'   => __( 'הודעת עוגיות', 'shreiber-theme' ),
+			'help'    => __( 'ריק = לא מוצגת. ההודעה מופיעה שוב לכולם כשהנוסח משתנה.', 'shreiber-theme' ),
+			'default' => __( 'האתר משתמש בעוגיות לצורך תפעול, מדידה והתאמת תוכן.', 'shreiber-theme' ),
+		),
 	);
 }
 

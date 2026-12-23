@@ -54,7 +54,7 @@ defined( 'ABSPATH' ) || exit;
 				</a>
 			<?php endif; ?>
 			<?php if ( function_exists( 'wc_get_cart_url' ) ) : ?>
-				<a class="round" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
+				<a class="round" href="<?php echo esc_url( wc_get_cart_url() ); ?>"<?php echo shreiber_has_side_cart() ? ' data-open-cart' : ''; ?>>
 					<?php shreiber_icon( 'cart', 25 ); ?>
 					<span class="screen-reader-text"><?php esc_html_e( 'סל הקניות', 'shreiber-theme' ); ?></span>
 					<span class="round__count" data-cart-count="<?php echo esc_url( rest_url( 'wc/store/v1/cart' ) ); ?>" hidden></span>

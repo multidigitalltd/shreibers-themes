@@ -170,7 +170,7 @@ function shreiber_product_row( array $products ): void {
  * the script fills this section, and it stays hidden when there is nothing to show.
  */
 function shreiber_recent_products(): void {
-	echo '<span data-words data-less="' . esc_attr__( 'הפחתת הכמות', 'shreiber-theme' ) . '" data-more="' . esc_attr__( 'הגדלת הכמות', 'shreiber-theme' ) . '" hidden></span>';
+	shreiber_quantity_words();
 	echo '<section class="product-row" data-recent="' . esc_url( rest_url( 'shreiber/v1/cards' ) ) . '" data-product="' . absint( get_the_ID() ) . '" hidden>';
 	shreiber_brand_heading( __( 'צפית מקודם', 'shreiber-theme' ), wc_get_page_permalink( 'shop' ) );
 	echo '<div data-recent-list></div></section>';

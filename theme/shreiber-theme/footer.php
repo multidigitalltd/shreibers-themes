@@ -22,6 +22,7 @@ defined( 'ABSPATH' ) || exit;
 		</a>
 	</div>
 </footer>
+<?php shreiber_cookie_notice(); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

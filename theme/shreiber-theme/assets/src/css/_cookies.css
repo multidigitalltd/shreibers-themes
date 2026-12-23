@@ -1,0 +1,4 @@
+.cookies { position: fixed; inset-inline: 16px; bottom: 16px; z-index: 900; display: flex; align-items: center; gap: 16px; width: fit-content; max-width: min(620px, 100% - 32px); margin-inline: auto; padding: 14px 20px; border-radius: 16px; background: var(--white); box-shadow: 0 4px 24px rgb(0 0 0 / .25); font-size: 15px; line-height: 1.4; }
+.cookies[hidden] { display: none; }
+.cookies p { margin: 0; }
+.cookies button { flex: none; min-height: 44px; padding: 0 22px; border: 0; border-radius: 100px; background: var(--green); color: var(--white); font: inherit; cursor: pointer; }

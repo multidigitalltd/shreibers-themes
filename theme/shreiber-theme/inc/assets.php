@@ -152,3 +152,16 @@ function shreiber_js_class(): void {
 	wp_print_inline_script_tag( 'document.documentElement.classList.add("js")' );
 }
 add_action( 'wp_head', 'shreiber_js_class', 0 );
+
+/**
+ * Let the page show before jQuery is loaded, on pages where only plugins use it. WordPress keeps
+ * the order, and goes back to loading it first when another script on the page cannot wait.
+ */
+function shreiber_delay_jquery(): void {
+	if ( '1' !== shreiber_option( 'fast_scripts' ) || in_array( shreiber_bundle(), array( 'product', 'checkout' ), true ) ) {
+		return;
+	}
+	wp_script_add_data( 'jquery-core', 'strategy', 'defer' );
+	wp_script_add_data( 'jquery-migrate', 'strategy', 'defer' );
+}
+add_action( 'wp_enqueue_scripts', 'shreiber_delay_jquery', 999 );

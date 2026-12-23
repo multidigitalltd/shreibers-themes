@@ -33,6 +33,7 @@ function refresh() {
 if (badge) {
   refresh();
   window.addEventListener('pageshow', (event) => event.persisted && refresh());
+  document.addEventListener('shreiber:cart', (event) => show(event.detail));
   // WooCommerce announces cart changes through jQuery events.
   if (window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart updated_cart_totals wc_fragments_refreshed', refresh);
 }

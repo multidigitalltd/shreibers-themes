@@ -1,0 +1,45 @@
+.drawer { position: fixed; inset: 0 auto 0 0; width: 430px; max-width: 100vw; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--white); color: var(--black); box-shadow: 0 0 30px rgb(0 0 0 / .25); }
+.drawer[open] { display: flex; flex-direction: column; animation: drawer .22s ease-out; }
+.drawer::backdrop { background: rgb(0 0 0 / .5); }
+@keyframes drawer { from { transform: translateX(-100%); } }
+body:has(.drawer[open]) { overflow: hidden; }
+.drawer[aria-busy="true"] .drawer__content { opacity: .55; }
+.drawer button { cursor: pointer; }
+.drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 1px solid #ddd; }
+.drawer__title { margin: 0; font-size: 28px; }
+.drawer__title:focus { outline: none; }
+.drawer__close, .drawer__remove { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; }
+.drawer__message { margin: 0; padding: 10px 20px; background: var(--lime-soft); }
+.drawer__message.is-error { background: #fdeaea; color: #8a1212; }
+.drawer__message:empty { display: none; }
+.drawer__content { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow-y: auto; }
+.drawer__items { flex: 1 0 auto; margin: 0; padding: 0 20px; list-style: none; }
+.drawer__item { display: grid; grid-template-columns: 84px 1fr 44px; gap: 12px; padding: 14px 0; border-bottom: 1px solid #ddd; }
+.drawer__item img { width: 84px; height: 100px; object-fit: contain; }
+.drawer__name { font-size: 17px; line-height: 1.3; text-decoration: none; }
+.drawer__info dl { display: grid; grid-template-columns: auto 1fr; gap: 0 6px; margin: 4px 0 0; font-size: 14px; }
+.drawer__info dd, .drawer__info dd p { margin: 0; }
+.drawer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.drawer__price del { color: #555; font-weight: 400; }
+.drawer__price ins { text-decoration: none; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--black); border-radius: 100px; }
+.stepper button { width: 38px; height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 20px; }
+.stepper button:disabled { color: #767676; cursor: not-allowed; }
+.stepper__count { min-width: 24px; text-align: center; }
+.drawer__offer { margin: 12px 20px 0; padding: 10px 14px; border-radius: 12px; background: var(--lime-soft); }
+.drawer__foot { position: sticky; bottom: 0; padding: 12px 20px 18px; border-top: 1px solid #ddd; background: var(--white); }
+.drawer__coupon summary { padding: 6px 0; cursor: pointer; }
+.drawer__coupon form { display: flex; gap: 8px; margin: 4px 0 8px; }
+.drawer__coupon input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid #767676; border-radius: 100px; background: var(--white); color: inherit; font: inherit; }
+.drawer__coupon button { padding: 0 20px; border: 0; border-radius: 100px; background: var(--green); color: var(--white); font: inherit; }
+.drawer__totals { margin: 6px 0 12px; }
+.drawer__totals div { display: flex; justify-content: space-between; gap: 12px; }
+.drawer__totals dd { margin: 0; white-space: nowrap; }
+.drawer__totals button { min-height: 24px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; }
+.drawer__sum { margin-top: 4px; font-size: 20px; font-weight: 700; }
+.drawer .btn { display: block; width: 100%; padding: 12px; border: 0; font: 700 22px/1.3 var(--font-display); text-align: center; }
+.drawer__links { display: flex; justify-content: center; gap: 24px; margin-top: 8px; }
+.drawer__links > * { min-height: 32px; padding: 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; }
+.drawer__empty { margin: 60px 20px 20px; font-size: 20px; text-align: center; }
+.drawer .drawer__back { width: auto; margin-inline: auto; padding-inline: 32px; }
+@media (max-width: 480px) { .drawer { width: 92vw; } }

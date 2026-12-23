@@ -1,0 +1,4 @@
+.quantity { display: flex; align-items: center; height: 57px; border: 1px solid var(--black); border-radius: 100px; }
+.quantity .qty { width: 54px; height: 100%; padding: 0; border: 0; background: none; color: var(--black); font: 600 22px var(--font-body); text-align: center; appearance: textfield; }
+.quantity .qty::-webkit-inner-spin-button { appearance: none; }
+.quantity__button { width: 40px; height: 100%; padding: 0; border: 0; background: none; color: var(--black); font: 600 22px var(--font-body); cursor: pointer; }
