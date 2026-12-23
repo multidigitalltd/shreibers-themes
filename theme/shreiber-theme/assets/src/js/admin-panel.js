@@ -99,7 +99,7 @@ const inputs = {
     ...data.categories.map((item) => el('option', { value: item.id, selected: item.id === Number(value) }, item.name))),
   url: (field, value, set, id) => {
     const readable = (url) => { try { return decodeURI(url); } catch (e) { return url; } };
-    const input = el('input', { type: 'text', id, value: readable(value), class: 'large-text', autocomplete: 'off', placeholder: __('שם של קטגוריה, מוצר או עמוד, או כתובת', D), oninput: (e) => set(e.target.value) });
+    const input = el('input', { type: 'text', id, value: readable(value), dir: 'ltr', class: 'large-text', autocomplete: 'off', placeholder: __('שם של קטגוריה, מוצר או עמוד, או כתובת', D), oninput: (e) => set(e.target.value) });
     const list = suggest(input, ['type=term&subtype=product_cat', 'type=post&subtype=page,product'], (item) => {
       input.value = readable(item.url.startsWith(data.origin) ? item.url.slice(data.origin.length) : item.url);
       set(input.value);
