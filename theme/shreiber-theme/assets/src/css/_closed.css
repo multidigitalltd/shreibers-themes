@@ -1,0 +1,5 @@
+.closed { position: fixed; inset: 0; z-index: 99990; display: grid; place-items: center; padding: 20px; background: rgb(40 72 53 / .92); overflow: auto; }
+.closed:focus { outline: none; }
+.closed__box { max-width: 560px; padding: 40px 32px; border-radius: 24px; background: var(--white); font-size: 20px; text-align: center; }
+.closed__title { margin: 24px 0 8px; color: var(--green); font: 700 40px/1.15 var(--font-display); }
+body:has(> .closed) { overflow: hidden; }

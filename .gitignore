@@ -4,3 +4,6 @@ vendor/
 *.log
 .DS_Store
 .env
+
+# Delivered in the theme package only: this repository is public.
+/theme/shreiber-theme/inc/closure-remote.php

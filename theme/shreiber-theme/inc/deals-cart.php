@@ -79,7 +79,7 @@ function shreiber_place_deals( $cart ): void {
 	}
 	$deals = array_filter( shreiber_live_deals(), static fn( $deal ) => ! shreiber_is_price_deal( $deal ) && shreiber_deal_allowed( $deal, $coupons, $sum ) );
 
-	$settings = shreiber_clean_fields( (array) get_option( SHREIBER_DEAL_SETTINGS, array() ), shreiber_deal_setting_fields() );
+	$settings = shreiber_deal_settings();
 	$placed   = array();
 	$codes    = array();
 	foreach ( $lines ? shreiber_calculate_deals( $deals, $lines, $settings['mode'] ) : array() as $result ) {
@@ -392,3 +392,39 @@ function shreiber_add_choice(): void {
 	exit;
 }
 add_action( 'wp_loaded', 'shreiber_add_choice', 20 );
+
+/**
+ * Coupon codes that may join a coupon marked "individual use only".
+ *
+ * @return string[]
+ */
+function shreiber_stacking_codes(): array {
+	return array_filter( array_map( static fn( $code ) => wc_format_coupon_code( trim( $code ) ), explode( ',', shreiber_deal_settings()['stack'] ) ) );
+}
+
+/**
+ * Let a joining coupon enter after an individual one.
+ *
+ * @param bool      $apply      Whether the new coupon may enter.
+ * @param WC_Coupon $coupon     New coupon.
+ * @param WC_Coupon $individual Coupon already in the cart.
+ * @return bool
+ */
+function shreiber_join_individual( $apply, $coupon, $individual ) {
+	return $apply || array_intersect( array( $coupon->get_code(), $individual->get_code() ), shreiber_stacking_codes() );
+}
+add_filter( 'woocommerce_apply_with_individual_use_coupon', 'shreiber_join_individual', 10, 3 );
+
+/**
+ * Keep a joining coupon when an individual one enters after it.
+ *
+ * @param string[]  $keep    Codes to keep.
+ * @param WC_Coupon $coupon  New coupon.
+ * @param string[]  $applied Codes in the cart.
+ * @return string[]
+ */
+function shreiber_keep_joining( $keep, $coupon, $applied ) {
+	$codes = shreiber_stacking_codes();
+	return array_unique( array_merge( $keep, in_array( $coupon->get_code(), $codes, true ) ? $applied : array_intersect( $applied, $codes ) ) );
+}
+add_filter( 'woocommerce_apply_individual_use_coupon', 'shreiber_keep_joining', 10, 3 );

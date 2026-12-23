@@ -338,7 +338,7 @@ function shreiber_deal_common_fields(): array {
  */
 function shreiber_deal_setting_fields(): array {
 	return array(
-		'mode' => array(
+		'mode'  => array(
 			'type'    => 'select',
 			'label'   => __( 'כשפריט מתאים לכמה מבצעים', 'shreiber-theme' ),
 			'options' => array(
@@ -346,7 +346,22 @@ function shreiber_deal_setting_fields(): array {
 				'best'  => __( 'קובע המבצע המשתלם ביותר ללקוח', 'shreiber-theme' ),
 			),
 		),
+		'stack' => array(
+			'type'    => 'text',
+			'label'   => __( 'קופונים שמצטרפים גם לקופון שמוגדר "לשימוש יחיד"', 'shreiber-theme' ),
+			'help'    => __( 'קודים מופרדים בפסיק.', 'shreiber-theme' ),
+			'default' => 'סקר20',
+		),
 	);
+}
+
+/**
+ * Saved general settings.
+ *
+ * @return array<string, mixed>
+ */
+function shreiber_deal_settings(): array {
+	return shreiber_clean_fields( (array) get_option( SHREIBER_DEAL_SETTINGS, array() ), shreiber_deal_setting_fields() );
 }
 
 /**

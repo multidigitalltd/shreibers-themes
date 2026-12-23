@@ -2,6 +2,7 @@
 @import "_header.css";
 @import "_nav.css";
 @import "_footer.css";
+@import "_closed.css";
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font: 600 1rem/1.5 var(--font-body); color: var(--black); background: var(--white); }

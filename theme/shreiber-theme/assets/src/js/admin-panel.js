@@ -23,4 +23,5 @@ start(
   [__('עמוד הבית', D), home()],
   [__('הידר ופרטי קשר', D), fieldset(data.headerFields, state.header)],
   [__('קטלוג, מוצר ומשלוחים', D), fieldset(data.shopFields, state.header)],
+  [__('קופה, עמוד תודה וסגירת שבת', D), fieldset(data.orderFields, state.header)],
 );

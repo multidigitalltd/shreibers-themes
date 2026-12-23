@@ -1,0 +1,10 @@
+.club-renewal { clear: both; width: 100%; }
+.club-renewal__box { margin: 14px 0; padding: 16px 18px; border: 1px solid #dce9c8; border-inline-start: 4px solid #93c63f; border-radius: 8px; background: #f8fced; color: #29231a; font-size: 16px; line-height: 1.6; text-align: start; }
+.club-renewal__box p { margin: 6px 0; }
+.club-renewal__box summary { padding: 6px 0; font-weight: 700; cursor: pointer; }
+.club-renewal__box .club-renewal__button { min-height: 44px; margin: 8px 0; padding: 10px 20px; border: 0; border-radius: 100px; background: #284835; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.club-renewal__button:disabled { opacity: .7; cursor: wait; }
+.club-renewal__box .club-renewal__small { font-size: 14px; }
+.club-renewal__message:empty { display: none; }
+/* SimplyClub's own button does not apply while a renewal is offered. */
+.club-renewal:not(:empty) ~ .sc-cardres > span > button.addmembership { display: none !important; }

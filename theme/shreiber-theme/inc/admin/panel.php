@@ -86,7 +86,13 @@ function shreiber_handle_shop_import(): void {
 		wp_die( esc_html__( 'אין הרשאה.', 'shreiber-theme' ), 403 );
 	}
 	check_admin_referer( 'shreiber_import_shop' );
-	if ( isset( $_POST['charts'] ) ) {
+	if ( isset( $_POST['labels'] ) ) {
+		$message = sprintf(
+			/* translators: %d: number of labels. */
+			__( 'נוספו %d תוויות, והן כבויות. אפשר לערוך את הטקסט והצבע במסך "מבצעים ותוויות" ולהפעיל.', 'shreiber-theme' ),
+			shreiber_import_labels()
+		);
+	} elseif ( isset( $_POST['charts'] ) ) {
 		$result  = shreiber_import_charts();
 		$message = sprintf(
 			/* translators: 1: number of charts, 2: number of products. */
@@ -191,6 +197,7 @@ function shreiber_panel_assets( string $hook ): void {
 	$data = array(
 		'headerFields' => shreiber_header_fields(),
 		'shopFields'   => shreiber_shop_fields(),
+		'orderFields'  => class_exists( 'WooCommerce' ) ? shreiber_checkout_fields() + shreiber_closure_fields() : array(),
 		'types'        => shreiber_section_types(),
 		'header'       => $header,
 		'home'         => $home,
@@ -262,8 +269,15 @@ function shreiber_panel_page(): void {
 				<?php wp_nonce_field( 'shreiber_import_shop' ); ?>
 				<button class="button" name="texts" value="1"><?php esc_html_e( 'טקסטים, שאלות ותמונות של הקטגוריות', 'shreiber-theme' ); ?></button>
 				<button class="button" name="charts" value="1"><?php esc_html_e( 'טבלאות מידות מהמוצרים', 'shreiber-theme' ); ?></button>
+				<button class="button" name="labels" value="1"><?php esc_html_e( 'תוויות של מוצרים', 'shreiber-theme' ); ?></button>
 			</form>
-		<?php endif; ?>
+			<?php
+		endif;
+		/**
+		 * Prints more boxes at the end of the control panel.
+		 */
+		do_action( 'shreiber_panel_end' );
+		?>
 	</div>
 	<?php
 }

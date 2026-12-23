@@ -124,3 +124,46 @@ function shreiber_label_notice(): void {
 	}
 }
 add_action( 'admin_notices', 'shreiber_label_notice' );
+
+/**
+ * Turn the previous site's "sticker" product field into labels. Its values were style names and
+ * not texts, so the labels are added switched off, for someone to word them.
+ *
+ * @return int Number of labels added.
+ */
+function shreiber_import_labels(): int {
+	$labels = shreiber_label_rules();
+	$known  = array_column( $labels, 'id' );
+	$added  = 0;
+	$groups = array();
+	$ids    = get_posts(
+		array(
+			'post_type'   => 'product',
+			'post_status' => 'any',
+			'fields'      => 'ids',
+			'numberposts' => -1,
+			'meta_key'    => 'sticker', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One import.
+		)
+	);
+	foreach ( $ids as $id ) {
+		$name = sanitize_text_field( (string) get_post_meta( $id, 'sticker', true ) );
+		if ( '' !== $name ) {
+			$groups[ $name ][] = $id;
+		}
+	}
+	foreach ( $groups as $name => $products ) {
+		$id = 'old-' . substr( md5( $name ), 0, 8 );
+		if ( ! in_array( $id, $known, true ) ) {
+			$labels[] = array(
+				'id'       => $id,
+				'title'    => (string) $name,
+				'products' => $products,
+			);
+			++$added;
+		}
+	}
+	if ( $added ) {
+		update_option( SHREIBER_LABELS, shreiber_clean_labels( $labels ) );
+	}
+	return $added;
+}

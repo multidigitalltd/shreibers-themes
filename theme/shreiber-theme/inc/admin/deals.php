@@ -73,7 +73,7 @@ function shreiber_deals_assets(): void {
 		'settingFields' => shreiber_deal_setting_fields(),
 		'deals'         => $deals,
 		'labels'        => $labels,
-		'settings'      => shreiber_clean_fields( (array) get_option( SHREIBER_DEAL_SETTINGS, array() ), shreiber_deal_setting_fields() ),
+		'settings'      => shreiber_deal_settings(),
 		'categories'    => shreiber_panel_categories(),
 		'media'         => array(
 			'images'   => (object) $images,

@@ -130,7 +130,7 @@ function shreiber_faq_fields(): array {
  * @return array<string, array<string, mixed>>
  */
 function shreiber_option_fields(): array {
-	return shreiber_header_fields() + shreiber_shop_fields();
+	return shreiber_header_fields() + shreiber_shop_fields() + ( class_exists( 'WooCommerce' ) ? shreiber_checkout_fields() + shreiber_closure_fields() : array() );
 }
 
 /**
