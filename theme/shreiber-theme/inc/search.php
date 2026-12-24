@@ -78,19 +78,24 @@ function shreiber_search_ids( string $phrase, int $limit = 500 ): array {
 		$wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT p.ID,
-					MAX( s.sku LIKE %s ) AS by_sku,
-					p.post_title LIKE %s AS by_start,
-					MAX( s.product_id = p.ID AND s.stock_status <> 'outofstock' ) AS in_stock
+					( s.sku LIKE %s OR m.ID IS NOT NULL ) AS by_sku,
+					s.stock_status <> 'outofstock' AS in_stock,
+					p.post_title LIKE %s AS by_start
 				FROM {$wpdb->posts} p
-				INNER JOIN {$wpdb->posts} v ON ( v.ID = p.ID OR ( v.post_parent = p.ID AND v.post_type = 'product_variation' ) )
-				INNER JOIN {$wpdb->prefix}wc_product_meta_lookup s ON s.product_id = v.ID
+				INNER JOIN {$wpdb->prefix}wc_product_meta_lookup s ON s.product_id = p.ID
+				LEFT JOIN (
+					SELECT DISTINCT v.post_parent AS ID
+					FROM {$wpdb->prefix}wc_product_meta_lookup l
+					INNER JOIN {$wpdb->posts} v ON v.ID = l.product_id AND v.post_type = 'product_variation'
+					WHERE l.sku LIKE %s
+				) m ON m.ID = p.ID
 				WHERE p.post_type = 'product' AND p.post_status = 'publish'
-					AND ( ( {$name} ) OR s.sku LIKE %s ) {$not_in}
-				GROUP BY p.ID
-				ORDER BY by_sku DESC, in_stock DESC, by_start DESC, p.post_date DESC
+					AND ( ( {$name} ) OR s.sku LIKE %s OR m.ID IS NOT NULL ) {$not_in}
+				ORDER BY by_sku DESC, in_stock DESC, by_start DESC, p.post_date DESC, p.ID DESC
 				LIMIT %d",
 				$sku,
 				$start,
+				$sku,
 				$sku,
 				$limit
 			)
