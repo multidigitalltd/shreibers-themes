@@ -13,6 +13,26 @@
 .offer__choose { display: grid; place-items: center; box-sizing: border-box; text-decoration: none; }
 
 .payment-note { margin: 0 0 12px; color: #a11b1b; font-weight: 700; }
+/* OfficeGuy's card fields. */
+.woocommerce #payment .og-payment-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; }
+.og-payment-form::before, .og-payment-form::after, .og-payment-form .og-clear, .og-errors:empty { display: none !important; }
+.og-payment-form > .og-errors { grid-column: 1 / -1; margin: 0; }
+.woocommerce #payment .og-payment-form .form-row { display: flex; flex-direction: column; justify-content: space-between; float: none; width: auto; margin: 0; }
+.og-payment-form .og-expiration { display: flex; gap: 8px; }
+.woocommerce #payment .og-payment-form .og-expiration select { flex: 1; min-width: 0; padding-inline: 8px; }
+#payment .payment_method_officeguy p[style*="#ff0000"] { color: #a11b1b !important; }
+#payment .place-order input[type="checkbox"] + label { display: inline !important; }
+
+/* Gifta cards and the offers of the bump plugin. */
+.checkout-side #gifta_coupon { width: 55%; min-height: 48px; padding: 6px 14px !important; border: 1px solid #767676; border-radius: 12px; background: var(--white); font: inherit; }
+.checkout-side #gifta_check { min-height: 48px; padding: 6px 20px; border: 0; border-radius: 100px; color: var(--black) !important; font: inherit; cursor: pointer; }
+.checkout-side .order-upsale-item :is(.order-upsale-description, .order-upsale-price del, .order-upsale-price del .woocommerce-Price-amount) { color: #4a4a4a; }
+.checkout-side .order-upsale-item :is(.order-upsale-price ins, .order-upsale-price ins .woocommerce-Price-amount) { color: #a11b1b; }
+
+/* SimplyClub's sign-in. */
+.woocommerce-checkout .sc-card { width: auto !important; max-width: 100%; margin: 0 0 24px; border-radius: 16px; }
+.woocommerce-checkout .sc-card .clubBtnSty { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 24px; border-radius: 100px; background: var(--black); color: var(--white); text-decoration: none; }
+
 .savings th, .savings td { color: var(--green); font-weight: 700; }
 .waiting { width: 380px; max-width: 90vw; padding: 28px; border: 0; border-radius: 16px; text-align: center; box-shadow: 0 10px 35px rgb(0 0 0 / .2); }
 .waiting::backdrop { background: rgb(0 0 0 / .55); }

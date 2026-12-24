@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHREIBER_VERSION', '0.10.2' );
+define( 'SHREIBER_VERSION', '0.10.3' );
 define( 'SHREIBER_DIR', get_template_directory() );
 define( 'SHREIBER_URI', get_template_directory_uri() );
 

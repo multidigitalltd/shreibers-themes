@@ -138,3 +138,33 @@ function shreiber_cart_background(): void {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'shreiber_cart_background', 20 );
+
+/**
+ * Always show the real cart, checkout and account on their pages.
+ *
+ * Elementor keeps a flat copy of what its editor saw in the page's content: an old cart with the
+ * details of whoever edited it. Without Elementor that copy would be shown instead of the
+ * checkout, so it is never printed.
+ *
+ * @param string $content Content.
+ * @return string
+ */
+function shreiber_live_wc_pages( $content ) {
+	$page = get_post();
+	if ( ! $page || is_admin() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	foreach ( array(
+		'cart'      => 'woocommerce_cart',
+		'checkout'  => 'woocommerce_checkout',
+		'myaccount' => 'woocommerce_my_account',
+	) as $name => $shortcode ) {
+		if ( wc_get_page_id( $name ) === $page->ID ) {
+			$ready = has_shortcode( $page->post_content, $shortcode ) || str_contains( $page->post_content, '<!-- wp:woocommerce/' );
+			return $ready ? $content : "[{$shortcode}]";
+		}
+	}
+	return $content;
+}
+// After Elementor (9) and the paragraphs, and before the shortcodes (11).
+add_filter( 'the_content', 'shreiber_live_wc_pages', 10 );
