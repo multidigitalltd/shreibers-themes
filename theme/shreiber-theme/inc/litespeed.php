@@ -1,0 +1,65 @@
+<?php
+/**
+ * Working with LiteSpeed Cache.
+ *
+ * Its page cache, minifying and delayed scripts stay as they are set. Only the parts that build a
+ * reduced copy of the styles are off: they keep serving the copy made for the previous design,
+ * and this theme's styles are small enough to load whole.
+ *
+ * @package Shreiber
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Switch off the reduced styles (UCSS and CCSS) for this request. The saved settings of the
+ * plugin are not changed.
+ */
+function shreiber_whole_styles(): void {
+	foreach ( array( 'optm-ucss', 'optm-css_async' ) as $option ) {
+		do_action( 'litespeed_conf_force', $option, false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	}
+}
+add_action( 'litespeed_optm', 'shreiber_whole_styles', 1 );
+
+/**
+ * Ask the plugin to leave this theme's styles as they are.
+ *
+ * @param string $tag    Link tag.
+ * @param string $handle Style name.
+ * @return string
+ */
+function shreiber_style_tag( $tag, $handle ) {
+	return str_starts_with( $handle, 'shreiber-' ) ? str_replace( '<link ', '<link data-no-optimize="1" ', $tag ) : $tag;
+}
+add_filter( 'style_loader_tag', 'shreiber_style_tag', 10, 2 );
+
+/**
+ * Run this theme's scripts at once and not after the first touch: the menu, the search and the
+ * cart button have to answer that touch.
+ *
+ * @param array $files Files that are not delayed.
+ * @return array
+ */
+function shreiber_ready_scripts( $files ) {
+	$files   = (array) $files;
+	$files[] = 'shreiber-theme/assets/dist/js/';
+	return $files;
+}
+add_filter( 'litespeed_optimize_js_excludes', 'shreiber_ready_scripts' );
+add_filter( 'litespeed_optm_js_defer_exc', 'shreiber_ready_scripts' );
+add_filter( 'litespeed_optm_gm_js_exc', 'shreiber_ready_scripts' );
+
+/**
+ * Clear the cache once after the theme is activated or updated, so no visitor gets a page that
+ * was saved with the previous design.
+ */
+function shreiber_purge_after_update(): void {
+	if ( SHREIBER_VERSION === get_option( 'shreiber_version' ) ) {
+		return;
+	}
+	update_option( 'shreiber_version', SHREIBER_VERSION, true );
+	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+}
+add_action( 'admin_init', 'shreiber_purge_after_update' );
+add_action( 'after_switch_theme', static fn() => delete_option( 'shreiber_version' ) );

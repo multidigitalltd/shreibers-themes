@@ -83,20 +83,43 @@ function shreiber_import_items( int $menu_id, array $items, int $parent_id, arra
 }
 
 /**
- * Create the menus and assign them. A location that already has a menu is left alone.
+ * Names of the imported menus, by location.
+ *
+ * @return array<string, string>
+ */
+function shreiber_import_names(): array {
+	return array(
+		'primary' => __( 'שרייבר: תפריט ראשי', 'shreiber-theme' ),
+		'footer'  => __( 'שרייבר: תפריט תחתון', 'shreiber-theme' ),
+	);
+}
+
+/**
+ * Whether both menus were imported.
+ */
+function shreiber_menus_imported(): bool {
+	return ! array_filter( shreiber_import_names(), static fn( $name ) => ! wp_get_nav_menu_object( $name ) );
+}
+
+/**
+ * Create the menus and assign them. Runs once for each menu: afterwards the choice of the
+ * site's managers is left alone.
+ *
+ * When the theme is changed WordPress assigns some menu of the previous theme by itself, so a
+ * location that has a menu does not mean that the import was done. That menu is kept in the list.
  *
  * @return string[] Images and links that were not found.
  */
 function shreiber_import_menus(): array {
 	$data      = wp_json_file_decode( SHREIBER_DIR . '/inc/data/menus.json', array( 'associative' => true ) );
-	$names     = array(
-		'primary' => __( 'שרייבר: תפריט ראשי', 'shreiber-theme' ),
-		'footer'  => __( 'שרייבר: תפריט תחתון', 'shreiber-theme' ),
-	);
 	$locations = get_nav_menu_locations();
 	$missing   = array();
-	foreach ( $names as $location => $name ) {
-		if ( ! empty( $locations[ $location ] ) || empty( $data[ $location ] ) ) {
+	foreach ( shreiber_import_names() as $location => $name ) {
+		$ready = wp_get_nav_menu_object( $name );
+		if ( $ready && ! wp_get_nav_menu_object( $locations[ $location ] ?? 0 ) ) {
+			$locations[ $location ] = $ready->term_id;
+		}
+		if ( $ready || empty( $data[ $location ] ) ) {
 			continue;
 		}
 		$menu_id = wp_create_nav_menu( $name );
@@ -142,7 +165,7 @@ function shreiber_menu_import_notice(): void {
 		echo '</div>';
 		return;
 	}
-	if ( has_nav_menu( 'primary' ) && has_nav_menu( 'footer' ) ) {
+	if ( shreiber_menus_imported() ) {
 		return;
 	}
 	?>

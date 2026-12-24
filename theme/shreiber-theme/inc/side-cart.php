@@ -14,7 +14,20 @@ defined( 'ABSPATH' ) || exit;
  * Whether the page has the side cart. The cart and the checkout show the cart itself.
  */
 function shreiber_has_side_cart(): bool {
-	return ! is_cart() && ! is_checkout();
+	return ! is_cart() && ! is_checkout() && ! shreiber_old_side_cart();
+}
+
+/**
+ * Whether a side cart plugin of the previous site is still active. Until it is switched off it
+ * stays in charge, so there are never two.
+ */
+function shreiber_old_side_cart(): bool {
+	foreach ( (array) get_option( 'active_plugins', array() ) as $file ) {
+		if ( in_array( dirname( (string) $file ), array( 'woocommerce-side-cart-premium', 'side-cart-woocommerce' ), true ) ) {
+			return true;
+		}
+	}
+	return false;
 }
 
 /**

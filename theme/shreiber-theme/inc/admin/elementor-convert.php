@@ -427,6 +427,22 @@ function shreiber_restore_page( int $id ): bool {
 }
 
 /**
+ * What happened to a page, for the report.
+ *
+ * @param string $name   Page.
+ * @param array  $result Answer of shreiber_convert_page().
+ */
+function shreiber_convert_line( string $name, array $result ): string {
+	/* translators: %s: page. */
+	$line = sprintf( $result['done'] ? __( '%s: הומר.', 'shreiber-theme' ) : __( '%s: לא הומר, כי לא נמצא בו תוכן מוכר.', 'shreiber-theme' ), $name );
+	if ( $result['unknown'] ) {
+		/* translators: %s: kinds of Elementor widgets. */
+		$line .= ' ' . sprintf( __( 'רכיבים שצריך לבדוק ידנית: %s', 'shreiber-theme' ), implode( ', ', $result['unknown'] ) );
+	}
+	return $line;
+}
+
+/**
  * Convert or restore the chosen pages.
  *
  * Pages may hold scripts, such as the club's form, so only someone who may write them can do it.
@@ -445,14 +461,8 @@ function shreiber_handle_convert(): void {
 			$lines[] = sprintf( shreiber_restore_page( $id ) ? __( '%s: הוחזר ל-Elementor.', 'shreiber-theme' ) : __( '%s: לא הוחזר.', 'shreiber-theme' ), $name );
 			continue;
 		}
-		$result = shreiber_convert_page( $id );
-		/* translators: %s: page. */
-		$line = sprintf( $result['done'] ? __( '%s: הומר.', 'shreiber-theme' ) : __( '%s: לא הומר, כי לא נמצא בו תוכן מוכר.', 'shreiber-theme' ), $name );
-		if ( $result['unknown'] ) {
-			/* translators: %s: kinds of Elementor widgets. */
-			$line .= ' ' . sprintf( __( 'רכיבים שצריך לבדוק ידנית: %s', 'shreiber-theme' ), implode( ', ', $result['unknown'] ) );
-		}
-		$lines[] = $line;
+		$result  = shreiber_convert_page( $id );
+		$lines[] = shreiber_convert_line( $name, $result );
 	}
 	set_transient( 'shreiber_convert_' . get_current_user_id(), $lines, 5 * MINUTE_IN_SECONDS );
 	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.

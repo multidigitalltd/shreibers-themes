@@ -1,3 +1,4 @@
+import withJQuery from './_jquery.js';
 import quantity from './_quantity.js';
 
 /** Cart page: buttons around each quantity, and the cart is updated by itself after a change. */
@@ -17,7 +18,7 @@ if (document.querySelector('.woocommerce-cart-form')) {
     }, 600);
   });
   // WooCommerce draws the table again after every update.
-  if (window.jQuery) window.jQuery(document.body).on('updated_wc_div', steppers);
+  withJQuery(($) => $(document.body).on('updated_wc_div', steppers));
 }
 
 /** Waiting screen while an order is sent, so it is not sent twice or left in the middle. */

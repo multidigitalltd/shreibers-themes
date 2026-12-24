@@ -14,7 +14,7 @@ div.product > .summary { grid-column: 2; grid-row: 1 / span 2; }
 
 .gallery { position: relative; min-width: 0; }
 .gallery__labels { position: absolute; inset: 0 0 auto; z-index: 1; pointer-events: none; }
-.gallery__track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
+.gallery__track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
 .gallery__track::-webkit-scrollbar { display: none; }
 .gallery__track > li { scroll-snap-align: start; }
 .gallery__track a { display: block; outline-offset: -4px; }
@@ -91,7 +91,7 @@ form.cart:not(.variations_form, .grouped_form), .woocommerce-variation-add-to-ca
 .wc-tab th, .wc-tab td { padding: 9px 16px; border: 1px solid #c9c9c9; text-align: start; }
 .wc-tab tr:nth-child(odd) { background: #f5f8f0; }
 .wc-tab td p { margin: 0; }
-.table-scroll { overflow-x: auto; }
+.table-scroll { position: relative; overflow-x: auto; }
 .product-row { min-width: 0; margin: 0 0 60px; }
 .woocommerce-message, .woocommerce-error, .woocommerce-info { margin: 0 0 20px; padding: 14px 20px; border-radius: 12px; background: var(--lime-soft); list-style: none; }
 .woocommerce-error { background: #fdecec; }

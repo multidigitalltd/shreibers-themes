@@ -91,7 +91,7 @@ function shreiber_dev_links(): array {
 function shreiber_move_tasks(): array {
 	$snippets = shreiber_active_snippets();
 	$tasks    = array(
-		__( 'יש תפריט ראשי ותפריט תחתון', 'shreiber-theme' ) => has_nav_menu( 'primary' ) && has_nav_menu( 'footer' ),
+		__( 'יש תפריט ראשי ותפריט תחתון', 'shreiber-theme' ) => has_nav_menu( 'primary' ) && has_nav_menu( 'footer' ) && shreiber_menus_imported(),
 		__( 'עמוד הבית הוגדר', 'shreiber-theme' )          => (bool) shreiber_home_sections(),
 		__( 'כל עמודי Elementor הומרו', 'shreiber-theme' ) => ! shreiber_elementor_pages(),
 		__( 'אין קודים ישנים פעילים', 'shreiber-theme' )   => ! $snippets['replaced'] && ! $snippets['unknown'],
@@ -163,6 +163,14 @@ function shreiber_move_page(): void {
 				<li><?php echo esc_html( $line ); ?></li>
 			<?php endforeach; ?></ul></div>
 		<?php endif; ?>
+
+		<h2><?php esc_html_e( 'ייבוא כל התכנים', 'shreiber-theme' ); ?></h2>
+		<p><?php esc_html_e( 'תפריטים, עמוד הבית, טקסטים ותמונות של הקטגוריות, טבלאות מידות, תוויות, מבצעים וכל עמודי Elementor. מוסיף רק מה שחסר, ולכן אפשר להפעיל שוב. עשוי להימשך כמה דקות.', 'shreiber-theme' ); ?></p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="shreiber_import_all">
+			<?php wp_nonce_field( 'shreiber_import_all' ); ?>
+			<button class="button button-primary button-hero"><?php esc_html_e( 'ייבוא כל התכנים', 'shreiber-theme' ); ?></button>
+		</form>
 
 		<h2><?php esc_html_e( 'מה נשאר לפני העלייה לאוויר', 'shreiber-theme' ); ?></h2>
 		<ul>

@@ -1,6 +1,6 @@
 .products-row, .products-grid { display: grid; gap: 30px 18px; }
 .products-grid { grid-template-columns: repeat(5, 1fr); }
-.products-row { grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 18px) / 5); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -8px !important; padding: 8px !important; scroll-padding-inline: 8px; }
+.products-row { position: relative; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 18px) / 5); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -8px !important; padding: 8px !important; scroll-padding-inline: 8px; }
 .products-row > li { scroll-snap-align: start; }
 .card { position: relative; min-width: 0; text-align: center; }
 .card__media { position: relative; display: block; aspect-ratio: 242 / 292; padding: 16px; border-radius: 16px; background: var(--white); box-shadow: 0 0 8px rgb(0 0 0 / .14); }

@@ -10,7 +10,7 @@
 .site-header + .site-main > .section:first-of-type { margin-top: 20px; }
 
 .hero { position: relative; }
-.hero__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hero__track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .hero__track > li { flex: 0 0 100%; scroll-snap-align: start; }
 .hero__image { display: block; width: 100%; }
 .hero a { display: block; }

@@ -1,3 +1,5 @@
+import withJQuery from './_jquery.js';
+
 /** Product gallery: small images, large view, and the image of the chosen variation. */
 const gallery = document.querySelector('[data-gallery]');
 const track = gallery && gallery.querySelector('[data-gallery-track]');
@@ -58,8 +60,8 @@ if (track && track.children.length) {
     image.src = next.src;
     image.alt = next.alt || original.alt;
   };
-  const cart = window.jQuery && window.jQuery('form.variations_form');
-  if (cart) {
+  withJQuery(($) => {
+    const cart = $('form.variations_form');
     cart.on('found_variation', (event, variation) => {
       const next = variation.image;
       if (!next || !next.src) return;
@@ -73,5 +75,5 @@ if (track && track.children.length) {
       go(0);
     });
     cart.on('reset_image', () => put(original));
-  }
+  });
 }

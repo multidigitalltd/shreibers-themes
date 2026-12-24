@@ -1,3 +1,5 @@
+import withJQuery from './_jquery.js';
+
 /**
  * Size and color buttons. They set WooCommerce's drop-down, and follow it when a choice is
  * cleared or becomes unavailable.
@@ -36,6 +38,6 @@ document.querySelectorAll('form.variations_form').forEach((form) => {
     });
   });
   form.addEventListener('change', (event) => event.target.matches('select') && setTimeout(follow));
-  if (window.jQuery) window.jQuery(form).on('woocommerce_update_variation_values reset_data', () => setTimeout(follow));
+  withJQuery(($) => $(form).on('woocommerce_update_variation_values reset_data', () => setTimeout(follow)));
   setTimeout(follow);
 });
