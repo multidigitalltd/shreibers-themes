@@ -28,10 +28,6 @@ body:has(.drawer[open]) { overflow: hidden; }
 .stepper__count { min-width: 24px; text-align: center; }
 .drawer__offer { margin: 12px 20px 0; padding: 10px 14px; border-radius: 12px; background: var(--lime-soft); }
 .drawer__foot { position: sticky; bottom: 0; padding: 12px 20px 18px; border-top: 1px solid #ddd; background: var(--white); }
-.drawer__coupon summary { padding: 6px 0; cursor: pointer; }
-.drawer__coupon form { display: flex; gap: 8px; margin: 4px 0 8px; }
-.drawer__coupon input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid #767676; border-radius: 100px; background: var(--white); color: inherit; font: inherit; }
-.drawer__coupon button { padding: 0 20px; border: 0; border-radius: 100px; background: var(--green); color: var(--white); font: inherit; }
 .drawer__totals { margin: 6px 0 12px; }
 .drawer__totals div { display: flex; justify-content: space-between; gap: 12px; }
 .drawer__totals dd { margin: 0; white-space: nowrap; }

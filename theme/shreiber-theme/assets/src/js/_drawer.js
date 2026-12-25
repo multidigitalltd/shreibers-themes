@@ -91,11 +91,6 @@ if (drawer) {
       change({ do: 'uncoupon', code: remove.dataset.uncoupon });
     }
   });
-  drawer.addEventListener('submit', (event) => {
-    if (!event.target.matches('[data-coupon]')) return;
-    event.preventDefault();
-    change({ do: 'coupon', code: event.target.elements.code.value });
-  });
 
   // The product form is sent as it is, so WooCommerce and the plugins read the same fields.
   document.addEventListener('submit', async (event) => {

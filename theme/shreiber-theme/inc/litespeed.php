@@ -51,6 +51,19 @@ add_filter( 'litespeed_optm_js_defer_exc', 'shreiber_ready_scripts' );
 add_filter( 'litespeed_optm_gm_js_exc', 'shreiber_ready_scripts' );
 
 /**
+ * Clear every saved page.
+ *
+ * The LiteSpeed server keeps serving the pages it saved even after the plugin is switched off, and
+ * then nothing clears them. In that case the server is asked directly.
+ */
+function shreiber_purge_cache(): void {
+	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	if ( ! defined( 'LSCWP_V' ) && ! headers_sent() ) {
+		header( 'X-LiteSpeed-Purge: *' );
+	}
+}
+
+/**
  * Clear the cache once after the theme is activated or updated, so no visitor gets a page that
  * was saved with the previous design.
  */
@@ -59,7 +72,9 @@ function shreiber_purge_after_update(): void {
 		return;
 	}
 	update_option( 'shreiber_version', SHREIBER_VERSION, true );
-	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	shreiber_purge_cache();
 }
 add_action( 'admin_init', 'shreiber_purge_after_update' );
+// The plugin was switched off: its saved pages would stay.
+add_action( 'deactivated_plugin', static fn( $plugin ) => str_starts_with( (string) $plugin, 'litespeed-cache/' ) ? delete_option( 'shreiber_version' ) : null );
 add_action( 'after_switch_theme', static fn() => delete_option( 'shreiber_version' ) );

@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 const SHREIBER_CHART            = 'shreiber_size_chart';
 const SHREIBER_CHART_CATEGORIES = '_shreiber_chart_categories';
 const SHREIBER_CHART_PRODUCT    = '_shreiber_size_chart';
+const SHREIBER_TABS             = '_shreiber_tabs';
 
 /**
  * Register the library.
@@ -121,6 +122,8 @@ function shreiber_product_chart( int $product_id ): ?WP_Post {
  */
 function shreiber_saved_tabs( int $product_id ): array {
 	$saved = maybe_unserialize( get_post_meta( $product_id, 'yikes_woo_products_tabs', true ) );
+	// The copy made by the import, for when the plugin and its data are deleted.
+	$saved = is_array( $saved ) ? $saved : get_post_meta( $product_id, SHREIBER_TABS, true );
 	$tabs  = array();
 	foreach ( is_array( $saved ) ? $saved : array() as $tab ) {
 		if ( is_array( $tab ) && '' !== trim( (string) ( $tab['title'] ?? '' ) ) && '' !== trim( (string) ( $tab['content'] ?? '' ) ) ) {
@@ -139,7 +142,7 @@ function shreiber_saved_tabs( int $product_id ): array {
  * @param string $title Tab title.
  */
 function shreiber_is_chart_title( string $title ): bool {
-	return str_starts_with( trim( wp_strip_all_tags( $title ) ), 'טבלת מידות' );
+	return 1 === preg_match( '/^טבלת מי?דות/u', trim( wp_strip_all_tags( $title ) ) );
 }
 
 /**

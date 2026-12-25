@@ -58,7 +58,7 @@ function shreiber_closed_to_visitor(): bool {
  */
 function shreiber_set_closed( bool $closed ): void {
 	update_option( SHREIBER_CLOSED, $closed ? '1' : '' );
-	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	shreiber_purge_cache();
 }
 
 /**

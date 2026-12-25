@@ -643,7 +643,7 @@ function shreiber_gift_text( array $deal ): string {
  */
 function shreiber_purge_shop(): void {
 	WC_Cache_Helper::get_transient_version( 'product', true );
-	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	shreiber_purge_cache();
 }
 add_action( 'shreiber_deal_change', 'shreiber_purge_shop' );
 

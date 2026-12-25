@@ -55,7 +55,7 @@ function shreiber_save_panel(): void {
 	if ( is_array( $data ) && is_array( $data['header'] ?? null ) && is_array( $data['home'] ?? null ) ) {
 		update_option( SHREIBER_OPTIONS, shreiber_clean_fields( $data['header'], shreiber_option_fields() ) );
 		update_option( SHREIBER_HOME, shreiber_clean_sections( $data['home'] ), false );
-		do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+		shreiber_purge_cache();
 		$status = 'saved';
 	}
 	wp_safe_redirect( admin_url( 'admin.php?page=shreiber&status=' . $status ) );
@@ -72,7 +72,7 @@ function shreiber_handle_home_import(): void {
 	}
 	check_admin_referer( 'shreiber_import_home' );
 	set_transient( 'shreiber_home_missing', shreiber_import_home(), 5 * MINUTE_IN_SECONDS );
-	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	shreiber_purge_cache();
 	wp_safe_redirect( admin_url( 'admin.php?page=shreiber&status=imported' ) );
 	exit;
 }
@@ -112,7 +112,7 @@ function shreiber_handle_shop_import(): void {
 		}
 	}
 	set_transient( 'shreiber_import_message', $message, 5 * MINUTE_IN_SECONDS );
-	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	shreiber_purge_cache();
 	wp_safe_redirect( admin_url( 'admin.php?page=shreiber&status=shop' ) );
 	exit;
 }

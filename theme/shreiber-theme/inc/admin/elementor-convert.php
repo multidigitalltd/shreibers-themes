@@ -465,7 +465,7 @@ function shreiber_handle_convert(): void {
 		$lines[] = shreiber_convert_line( $name, $result );
 	}
 	set_transient( 'shreiber_convert_' . get_current_user_id(), $lines, 5 * MINUTE_IN_SECONDS );
-	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	shreiber_purge_cache();
 	wp_safe_redirect( admin_url( 'admin.php?page=shreiber-move' ) );
 	exit;
 }

@@ -82,9 +82,7 @@ function shreiber_side_cart_change( string $action ): void {
 	$cart = WC()->cart;
 	$key  = isset( $_POST['key'] ) ? sanitize_key( $_POST['key'] ) : '';
 	$item = $cart->get_cart_item( $key );
-	if ( 'coupon' === $action ) {
-		$cart->apply_coupon( isset( $_POST['code'] ) ? wc_format_coupon_code( wp_unslash( $_POST['code'] ) ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaned by WooCommerce's function.
-	} elseif ( 'uncoupon' === $action ) {
+	if ( 'uncoupon' === $action ) {
 		$cart->remove_coupon( isset( $_POST['code'] ) ? wc_format_coupon_code( wp_unslash( $_POST['code'] ) ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaned by WooCommerce's function.
 	} elseif ( 'quantity' === $action && $item ) {
 		$quantity = isset( $_POST['quantity'] ) ? wc_stock_amount( absint( $_POST['quantity'] ) ) : 0;
@@ -109,7 +107,7 @@ function shreiber_side_cart_change( string $action ): void {
 function shreiber_side_cart_answer(): void {
 	$action = isset( $_POST['do'] ) ? sanitize_key( $_POST['do'] ) : 'show'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked on the next lines.
 	$stale  = false;
-	if ( in_array( $action, array( 'quantity', 'coupon', 'uncoupon' ), true ) ) {
+	if ( in_array( $action, array( 'quantity', 'uncoupon' ), true ) ) {
 		if ( check_ajax_referer( 'woocommerce-cart', 'token', false ) ) {
 			shreiber_side_cart_change( $action );
 		} else {

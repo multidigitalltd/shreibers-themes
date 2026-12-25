@@ -122,6 +122,10 @@ function shreiber_import_charts(): array {
 		)
 	);
 	foreach ( $products as $product_id ) {
+		$other = array_values( array_filter( shreiber_saved_tabs( $product_id ), static fn( $tab ) => ! shreiber_is_chart_title( $tab['title'] ) ) );
+		if ( $other ) {
+			update_post_meta( $product_id, SHREIBER_TABS, wp_slash( $other ) );
+		}
 		if ( get_post_meta( $product_id, SHREIBER_CHART_PRODUCT, true ) ) {
 			continue;
 		}

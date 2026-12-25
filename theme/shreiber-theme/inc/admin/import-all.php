@@ -119,7 +119,7 @@ function shreiber_handle_import_all(): void {
 		wp_safe_redirect( add_query_arg( $args + $next, admin_url( 'admin-post.php' ) ) );
 		exit;
 	}
-	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+	shreiber_purge_cache();
 	wp_safe_redirect( admin_url( 'admin.php?page=shreiber-move' ) );
 	exit;
 }

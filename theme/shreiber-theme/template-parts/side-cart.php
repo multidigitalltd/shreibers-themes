@@ -67,18 +67,7 @@ foreach ( shreiber_cart_deals() as $shreiber_result ) :
 endforeach;
 ?>
 <div class="drawer__foot">
-	<?php if ( wc_coupons_enabled() ) : ?>
-		<details class="drawer__coupon">
-			<summary><?php esc_html_e( 'יש לך קופון?', 'shreiber-theme' ); ?></summary>
-			<form data-coupon>
-				<label class="screen-reader-text" for="drawer-coupon"><?php esc_html_e( 'קוד קופון', 'shreiber-theme' ); ?></label>
-				<input id="drawer-coupon" type="text" name="code" placeholder="<?php esc_attr_e( 'קוד קופון', 'shreiber-theme' ); ?>" autocomplete="off" required>
-				<button type="submit"><?php esc_html_e( 'החלה', 'shreiber-theme' ); ?></button>
-			</form>
-		</details>
-	<?php endif; ?>
 	<dl class="drawer__totals">
-		<div><dt><?php esc_html_e( 'סכום ביניים', 'shreiber-theme' ); ?></dt><dd><?php echo wp_kses_post( $shreiber_cart->get_cart_subtotal() ); ?></dd></div>
 		<?php
 		foreach ( $shreiber_cart->get_coupons() as $shreiber_code => $shreiber_coupon ) :
 			$shreiber_deal = 'shreiber_deal' === $shreiber_coupon->get_discount_type();
