@@ -46,3 +46,18 @@ if (screen && !document.getElementById('bbCheckoutOverlay')) {
   // Returning with the "back" button brings the page as it was left.
   window.addEventListener('pageshow', (event) => { if (event.persisted) hide(); });
 }
+
+/** Pickup from a branch. WooCommerce draws the list again after every update, so the document listens. */
+document.addEventListener('change', (event) => {
+  const select = event.target;
+  // The list of the previous plugin has the same ID, and a script of its own.
+  if (select.id !== 'shipping-pickup-store-select' || !document.getElementById('pickup-info')) return;
+  const name = document.querySelector('[data-pickup-name]');
+  const line = document.querySelector('[data-pickup-time]');
+  name.hidden = !select.value;
+  name.textContent = select.value;
+  const time = select.selectedOptions[0]?.dataset.time || '';
+  line.hidden = !time;
+  line.querySelector('span').textContent = time;
+  if ('priced' in select.dataset) withJQuery(($) => $(document.body).trigger('update_checkout'));
+});

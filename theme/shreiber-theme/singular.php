@@ -11,13 +11,13 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$shreiber_flow = class_exists( 'WooCommerce' ) && shreiber_is_wc_flow();
-	$shreiber_text = ! $shreiber_flow && ! has_shortcode( $post->post_content, 'shreiber_form' ) && ! has_block( 'group' ) && ! has_block( 'columns' ) && ! has_shortcode( $post->post_content, 'products' );
+	$shreiber_text = ! $shreiber_flow && ! has_shortcode( $post->post_content, 'shreiber_form' ) && ! has_shortcode( $post->post_content, 'shreiber_stores' ) && ! has_block( 'group' ) && ! has_block( 'columns' ) && ! has_shortcode( $post->post_content, 'products' );
 	?>
 	<article <?php post_class( 'container entry' . ( $shreiber_text ? ' entry--text' : '' ) ); ?>>
 		<h1><?php the_title(); ?></h1>
 		<?php
 		if ( is_singular( 'post' ) ) {
-			echo '<p class="entry__date"><time datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time></p>';
+			echo '<p class="entry__date"><time datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time> · ' . esc_html( shreiber_reading_time( get_the_ID() ) ) . '</p>';
 			the_post_thumbnail(
 				'large',
 				array(

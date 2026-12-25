@@ -54,3 +54,5 @@
 .entry .card__title a { color: inherit; }
 .entry .woocommerce-pagination ul { display: flex; justify-content: center; gap: 8px; padding: 0; list-style: none; }
 .entry .woocommerce-pagination .page-numbers { min-width: 44px; padding: 8px 12px; text-align: center; }
+.entry .cities { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.entry .cities a { display: block; padding: 8px 16px; border-radius: 100px; background: var(--lime-soft); text-decoration: none; }

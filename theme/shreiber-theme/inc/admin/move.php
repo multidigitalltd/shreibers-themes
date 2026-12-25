@@ -16,11 +16,13 @@ defined( 'ABSPATH' ) || exit;
  * @return array<string, array{0: string, 1: string}>
  */
 function shreiber_plugin_plan(): array {
-	$pages = __( 'רק אחרי שכל העמודים הומרו', 'shreiber-theme' );
+	$pages  = __( 'רק אחרי שכל העמודים הומרו', 'shreiber-theme' );
+	$stores = get_option( SHREIBER_STORES_DONE ) ? 'off' : 'check';
 	return array(
 		'elementor'                                      => array( 'check', $pages ),
 		'elementor-pro'                                  => array( 'check', $pages ),
-		'jet-engine'                                     => array( 'check', __( 'אחרי ייבוא הטקסטים, טבלאות המידות והתוויות', 'shreiber-theme' ) ),
+		'jet-engine'                                     => array( $stores, __( 'אחרי ייבוא כל התכנים: חנויות, ערים ושדות', 'shreiber-theme' ) ),
+		'wc-pickup-store'                                => array( $stores, __( 'אחרי ייבוא כל התכנים. הסניפים במסך "חנויות ואיסוף", ובחירת הסניף בקופה בתבנית', 'shreiber-theme' ) ),
 		'jet-smart-filters'                              => array( 'off', __( 'הסינון בתבנית', 'shreiber-theme' ) ),
 		'jet-tabs'                                       => array( 'off', __( 'הלשוניות בתבנית', 'shreiber-theme' ) ),
 		'jet-woo-product-gallery'                        => array( 'off', __( 'גלריית המוצר בתבנית', 'shreiber-theme' ) ),
@@ -94,6 +96,7 @@ function shreiber_move_tasks(): array {
 		__( 'יש תפריט ראשי ותפריט תחתון', 'shreiber-theme' ) => has_nav_menu( 'primary' ) && has_nav_menu( 'footer' ) && shreiber_menus_imported(),
 		__( 'עמוד הבית הוגדר', 'shreiber-theme' )          => (bool) shreiber_home_sections(),
 		__( 'כל עמודי Elementor הומרו', 'shreiber-theme' ) => ! shreiber_elementor_pages(),
+		__( 'החנויות וסניפי האיסוף יובאו', 'shreiber-theme' ) => (bool) get_option( SHREIBER_STORES_DONE ),
 		__( 'אין קודים ישנים פעילים', 'shreiber-theme' )   => ! $snippets['replaced'] && ! $snippets['unknown'],
 		__( 'אין כתובות של dev.shreibers.com', 'shreiber-theme' ) => ! shreiber_dev_links(),
 		__( 'הוגדר עמוד מדיניות פרטיות', 'shreiber-theme' ) => '' !== get_privacy_policy_url(),
@@ -165,7 +168,7 @@ function shreiber_move_page(): void {
 		<?php endif; ?>
 
 		<h2><?php esc_html_e( 'ייבוא כל התכנים', 'shreiber-theme' ); ?></h2>
-		<p><?php esc_html_e( 'תפריטים, עמוד הבית, טקסטים ותמונות של הקטגוריות, טבלאות מידות, תוויות, מבצעים וכל עמודי Elementor. מוסיף רק מה שחסר, ולכן אפשר להפעיל שוב. עשוי להימשך כמה דקות.', 'shreiber-theme' ); ?></p>
+		<p><?php esc_html_e( 'תפריטים, עמוד הבית, טקסטים ותמונות של הקטגוריות, טבלאות מידות, תוויות, מבצעים וכל עמודי Elementor, חנויות וסניפי איסוף. מוסיף רק מה שחסר, ולכן אפשר להפעיל שוב. עשוי להימשך כמה דקות.', 'shreiber-theme' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="shreiber_import_all">
 			<?php wp_nonce_field( 'shreiber_import_all' ); ?>

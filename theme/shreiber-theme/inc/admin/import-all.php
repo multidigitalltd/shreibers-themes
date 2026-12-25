@@ -25,7 +25,7 @@ function shreiber_import_line( string $text, array $missing ): string {
 /**
  * The parts, in order. Each one returns lines for the report.
  *
- * @return array<string, callable>
+ * @return array<string, callable|null> Null for the pages, which take several requests.
  */
 function shreiber_import_steps(): array {
 	$steps = array(
@@ -58,6 +58,9 @@ function shreiber_import_steps(): array {
 			$steps['deals'] = static fn() => array( __( 'מבצעים: לא יובאו, כי Discount Rules כבוי והם היו משנים מחירים מיד. מייבאים במסך "מבצעים ותוויות".', 'shreiber-theme' ) );
 		}
 	}
+	// The page of the branches is read after it was converted.
+	$steps['pages']  = null;
+	$steps['stores'] = 'shreiber_import_stores';
 	return $steps;
 }
 
@@ -92,15 +95,15 @@ function shreiber_handle_import_all(): void {
 	check_admin_referer( 'shreiber_import_all' );
 	$key   = 'shreiber_convert_' . get_current_user_id();
 	$steps = shreiber_import_steps();
-	$names = array_merge( array_keys( $steps ), array( 'pages' ) );
+	$names = array_keys( $steps );
 	$step  = isset( $_GET['step'] ) ? sanitize_key( $_GET['step'] ) : $names[0];
 	$skip  = isset( $_GET['skip'] ) ? absint( $_GET['skip'] ) : 0;
 	$lines = $step === $names[0] ? array() : (array) get_transient( $key );
-	$next  = array();
+	$index = array_search( $step, $names, true );
+	$next  = false !== $index && isset( $names[ $index + 1 ] ) ? array( 'step' => $names[ $index + 1 ] ) : array();
 	if ( isset( $steps[ $step ] ) ) {
 		$lines = array_merge( $lines, $steps[ $step ]() );
-		$next  = array( 'step' => $names[ array_search( $step, $names, true ) + 1 ] );
-	} else {
+	} elseif ( 'pages' === $step ) {
 		$result = shreiber_import_pages( $skip );
 		$lines  = array_merge( $lines, $result['lines'] );
 		if ( $result['more'] ) {
