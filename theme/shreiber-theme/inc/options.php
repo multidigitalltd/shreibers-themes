@@ -43,6 +43,16 @@ function shreiber_header_fields(): array {
 			'label'   => __( 'טלפון', 'shreiber-theme' ),
 			'default' => '077-9971997',
 		),
+		'whatsapp'          => array(
+			'type'  => 'text',
+			'label' => __( 'מספר לכפתור הוואטסאפ', 'shreiber-theme' ),
+			'help'  => __( 'ריק = הכפתור לא מוצג. כל עוד התוסף Joinchat פעיל, מוצג הכפתור שלו.', 'shreiber-theme' ),
+		),
+		'whatsapp_text'     => array(
+			'type'  => 'text',
+			'label' => __( 'הודעה מוכנה בוואטסאפ', 'shreiber-theme' ),
+			'help'  => __( 'הטקסט שהלקוח שולח. {URL} יוחלף בכתובת העמוד.', 'shreiber-theme' ),
+		),
 		'club_text'         => array(
 			'type'    => 'text',
 			'label'   => __( 'כפתור המועדון', 'shreiber-theme' ),
@@ -219,6 +229,13 @@ function shreiber_section_types(): array {
 						'url'     => $url,
 						'image'   => array_merge( $image, array( 'label' => __( 'תמונת מוצר (רקע שקוף)', 'shreiber-theme' ) ) ),
 						'pattern' => array_merge( $image, array( 'label' => __( 'דוגמת רקע', 'shreiber-theme' ) ) ),
+						'size'    => array(
+							'type'    => 'number',
+							'label'   => __( 'רוחב תמונת המוצר (באחוזים מהאריח)', 'shreiber-theme' ),
+							'default' => 45,
+							'min'     => 10,
+							'max'     => 100,
+						),
 					),
 				),
 			),
@@ -241,6 +258,15 @@ function shreiber_section_types(): array {
 					'type'  => 'category',
 					'label' => __( 'קטגוריה', 'shreiber-theme' ),
 					'when'  => array( 'source' => array( 'category' ) ),
+				),
+				'order'    => array(
+					'type'    => 'select',
+					'label'   => __( 'סדר המוצרים', 'shreiber-theme' ),
+					'options' => array(
+						'menu'   => __( 'לפי הסדר בחנות', 'shreiber-theme' ),
+						'random' => __( 'אקראי, מתחלף מדי פעם', 'shreiber-theme' ),
+					),
+					'when'    => array( 'source' => array( 'category' ) ),
 				),
 				'count'    => array(
 					'type'    => 'number',
@@ -270,6 +296,17 @@ function shreiber_section_types(): array {
 				'url'     => $url,
 				'image'   => array_merge( $image, array( 'label' => __( 'תמונה גדולה', 'shreiber-theme' ) ) ),
 				'product' => array_merge( $image, array( 'label' => __( 'תמונת מוצר (רקע שקוף)', 'shreiber-theme' ) ) ),
+				'slides'  => array(
+					'type'   => 'list',
+					'label'  => __( 'תמונות מוצר נוספות', 'shreiber-theme' ),
+					'add'    => __( 'הוספת תמונת מוצר', 'shreiber-theme' ),
+					'help'   => __( 'עם תמונה נוספת אחת לפחות מופיעים חצים למעבר בין התמונות.', 'shreiber-theme' ),
+					'fields' => array(
+						'image' => $image,
+						'title' => array_merge( $title, array( 'label' => __( 'שם המוצר', 'shreiber-theme' ) ) ),
+						'url'   => $url,
+					),
+				),
 				'pattern' => array_merge( $image, array( 'label' => __( 'דוגמת רקע', 'shreiber-theme' ) ) ),
 			),
 		),
@@ -299,6 +336,12 @@ function shreiber_section_types(): array {
 			'label'  => __( 'מועדון לקוחות', 'shreiber-theme' ),
 			'fields' => array(
 				'title'  => $title,
+				'accent' => array(
+					'type'    => 'text',
+					'label'   => __( 'מילים בצבע ירוק', 'shreiber-theme' ),
+					'help'    => __( 'מילים מהכותרת ומהשורה שמתחת להטבות, עם פסיק ביניהן.', 'shreiber-theme' ),
+					'default' => 'בלעדיות, בלעדיים',
+				),
 				'text'   => array(
 					'type'  => 'textarea',
 					'label' => __( 'טקסט', 'shreiber-theme' ),
@@ -335,9 +378,24 @@ function shreiber_section_types(): array {
 					'add'    => __( 'הוספת משבצת', 'shreiber-theme' ),
 					'help'   => __( 'משבצת עם תמונה מציגה אותה. משבצת בלי תמונה מציגה את הכותרת על רקע ירוק.', 'shreiber-theme' ),
 					'fields' => array(
-						'title' => $title,
-						'image' => $image,
-						'url'   => $url,
+						'title'  => $title,
+						'script' => array(
+							'type'  => 'text',
+							'label' => __( 'כיתוב רקע בכתב יד (באנגלית)', 'shreiber-theme' ),
+						),
+						'image'  => $image,
+						'extra'  => array(
+							'type'    => 'select',
+							'label'   => __( 'קישוט', 'shreiber-theme' ),
+							'options' => array(
+								'none'        => __( 'בלי', 'shreiber-theme' ),
+								'heart'       => __( 'לב', 'shreiber-theme' ),
+								'ring-top'    => __( 'עיגול בפינה העליונה', 'shreiber-theme' ),
+								'ring-bottom' => __( 'עיגול בפינה התחתונה', 'shreiber-theme' ),
+								'frame'       => __( 'מסגרת ירוקה', 'shreiber-theme' ),
+							),
+						),
+						'url'    => $url,
 					),
 				),
 			),
@@ -487,4 +545,16 @@ function shreiber_url( string $url ): string {
 function shreiber_phone_href(): string {
 	$digits = preg_replace( '/[^0-9+]/', '', shreiber_option( 'phone' ) );
 	return '' === $digits ? '' : 'tel:' . preg_replace( '/^0/', '+972', $digits );
+}
+
+/**
+ * Link of the WhatsApp button, or nothing when it is not set or the Joinchat plugin shows its own.
+ */
+function shreiber_whatsapp_url(): string {
+	$digits = preg_replace( '/^0/', '972', preg_replace( '/\D/', '', shreiber_option( 'whatsapp' ) ) );
+	if ( '' === $digits || defined( 'JOINCHAT_VERSION' ) ) {
+		return '';
+	}
+	$text = str_replace( '{URL}', home_url( strtok( add_query_arg( array() ), '?' ) ), shreiber_option( 'whatsapp_text' ) );
+	return 'https://wa.me/' . $digits . ( '' === $text ? '' : '?text=' . rawurlencode( $text ) );
 }

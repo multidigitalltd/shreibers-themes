@@ -126,8 +126,7 @@ function shreiber_label_notice(): void {
 add_action( 'admin_notices', 'shreiber_label_notice' );
 
 /**
- * Turn the previous site's "sticker" product field into labels. Its values were style names and
- * not texts, so the labels are added switched off, for someone to word them.
+ * Turn the previous site's "sticker" product field, the text on its green labels, into labels.
  *
  * @return int Number of labels added.
  */
@@ -156,7 +155,9 @@ function shreiber_import_labels(): int {
 		if ( ! in_array( $id, $known, true ) ) {
 			$labels[] = array(
 				'id'       => $id,
+				'enabled'  => true,
 				'title'    => (string) $name,
+				'color'    => '#284835',
 				'products' => $products,
 			);
 			++$added;

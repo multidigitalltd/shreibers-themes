@@ -46,7 +46,7 @@
 .woocommerce ul#shipping_method li input { margin: 0 0 0 6px; }
 
 /* Checkout: details beside the order. */
-.checkout-main > h3, .woocommerce-billing-fields > h3, #order_review_heading { margin: 0 0 16px; font: 700 28px/1.2 var(--font-display); }
+.checkout-main > h3, .woocommerce-billing-fields > h3, #order_review_heading { margin: 0 0 16px; font: 600 28px/1.2 var(--font-display); }
 .checkout-main .col2-set :is(.col-1, .col-2) { float: none; width: 100%; }
 .checkout-side { padding: 24px; border-radius: var(--radius); background: #f6f6f4; }
 .checkout-side table.shop_table { background: var(--white); }

@@ -2,6 +2,7 @@
 const start = (root) => {
   const track = root.querySelector('[data-track]');
   const buttons = { prev: root.querySelector('[data-prev]'), next: root.querySelector('[data-next]') };
+  const loop = root.dataset.carousel === 'loop';
   const sign = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
 
   const update = () => {
@@ -9,12 +10,16 @@ const start = (root) => {
     const position = Math.abs(track.scrollLeft);
     buttons.prev.hidden = room < 2;
     buttons.next.hidden = room < 2;
-    buttons.prev.disabled = position < 2;
-    buttons.next.disabled = position > room - 2;
+    buttons.prev.disabled = !loop && position < 2;
+    buttons.next.disabled = !loop && position > room - 2;
   };
   const move = (direction) => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollBy({ left: direction * sign * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    const room = track.scrollWidth - track.clientWidth;
+    let position = Math.abs(track.scrollLeft) + direction * track.clientWidth;
+    if (loop && position < -2) position = room;
+    if (loop && position > room + 2) position = 0;
+    track.scrollTo({ left: sign * position, behavior: calm ? 'auto' : 'smooth' });
   };
   buttons.prev.addEventListener('click', () => move(-1));
   buttons.next.addEventListener('click', () => move(1));

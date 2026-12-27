@@ -22,7 +22,7 @@ if ( ! $shreiber_items ) {
 			<li class="look">
 				<div class="look__stage" style="--ratio:<?php echo esc_attr( (string) round( $shreiber_src[1] / max( 1, $shreiber_src[2] ), 4 ) ); ?>">
 					<?php
-					shreiber_image( $shreiber_item['image'], 'look__image', '(max-width: 767px) 50vw, 480px', $shreiber_item['alt'] );
+					shreiber_image( $shreiber_item['image'], 'look__image', '(max-width: 767px) 90vw, 40vw', $shreiber_item['alt'] );
 					foreach ( $shreiber_item['spots'] as $shreiber_spot ) :
 						$shreiber_product = function_exists( 'wc_get_product' ) ? wc_get_product( $shreiber_spot['product'] ) : null;
 						if ( ! $shreiber_product || ! $shreiber_product->is_visible() ) {

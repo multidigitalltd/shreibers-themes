@@ -8,6 +8,6 @@ if (window.matchMedia('(hover: hover)').matches) {
     image.alt = '';
     image.src = media.dataset.hover;
     media.removeAttribute('data-hover');
-    image.decode().then(() => media.append(image)).catch(() => {}); // The first image stays.
+    image.decode().then(() => media.querySelector('.card__frame').append(image)).catch(() => {}); // The first image stays.
   }, { passive: true });
 }

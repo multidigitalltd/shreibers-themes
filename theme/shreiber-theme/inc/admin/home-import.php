@@ -71,3 +71,68 @@ function shreiber_import_home(): array {
 	update_option( SHREIBER_HOME, shreiber_clean_sections( $sections ), false );
 	return array_unique( $missing );
 }
+
+/**
+ * Give a homepage that was imported by an earlier version the details that were added since,
+ * switch on the labels it imported switched off, and take the WhatsApp number from Joinchat. Fields that were already saved are kept.
+ */
+function shreiber_upgrade_home(): void {
+	if ( (int) get_option( 'shreiber_home_version' ) >= 2 ) {
+		return;
+	}
+	update_option( 'shreiber_home_version', 2, true );
+	$saved = shreiber_home_sections();
+	if ( $saved ) {
+		$missing = array();
+		$types   = shreiber_section_types();
+		foreach ( (array) wp_json_file_decode( SHREIBER_DIR . '/inc/data/home.json', array( 'associative' => true ) ) as $section ) {
+			$section = shreiber_resolve_import( $section, $types[ $section['type'] ]['fields'], $missing );
+			foreach ( $saved as $index => $old ) {
+				// The title may differ in the unbreakable space that sets where its line breaks.
+				if ( $old['type'] === $section['type'] && str_replace( "\u{a0}", ' ', $old['title'] ?? '' ) === str_replace( "\u{a0}", ' ', $section['title'] ?? '' ) ) {
+					$saved[ $index ] = shreiber_add_details( array_intersect_key( $section, array( 'title' => 1 ) ) + $old, $section );
+				}
+			}
+		}
+		update_option( SHREIBER_HOME, shreiber_clean_sections( $saved ), false );
+	}
+	$chat = (array) get_option( 'joinchat', array() );
+	if ( ! empty( $chat['telephone'] ) && '' === shreiber_option( 'whatsapp' ) ) {
+		$text = str_replace( '{SITE}', get_bloginfo( 'name' ), (string) ( $chat['message_send'] ?? '' ) );
+		update_option(
+			SHREIBER_OPTIONS,
+			array(
+				'whatsapp'      => sanitize_text_field( $chat['telephone'] ),
+				'whatsapp_text' => sanitize_text_field( $text ),
+			) + (array) get_option( SHREIBER_OPTIONS, array() )
+		);
+	}
+	$labels = shreiber_label_rules();
+	foreach ( $labels as $index => $label ) {
+		if ( str_starts_with( (string) $label['id'], 'old-' ) && ! $label['enabled'] ) {
+			$labels[ $index ]['enabled'] = true;
+			$labels[ $index ]['color']   = '#284835';
+		}
+	}
+	if ( $labels ) {
+		update_option( SHREIBER_LABELS, shreiber_clean_labels( $labels ) );
+	}
+}
+add_action( 'admin_init', 'shreiber_upgrade_home' );
+
+/**
+ * Add the fields a saved section does not have, also to the rows that are still the imported ones.
+ *
+ * @param array<string, mixed> $old Saved values.
+ * @param array<string, mixed> $data Values of the data file.
+ * @return array<string, mixed>
+ */
+function shreiber_add_details( array $old, array $data ): array {
+	foreach ( $data['items'] ?? array() as $index => $row ) {
+		$own = $old['items'][ $index ] ?? null;
+		if ( is_array( $own ) && ( $own['title'] ?? '' ) === ( $row['title'] ?? '' ) && (int) ( $own['image'] ?? 0 ) === (int) ( $row['image'] ?? 0 ) ) {
+			$old['items'][ $index ] = $own + $row;
+		}
+	}
+	return $old + $data;
+}

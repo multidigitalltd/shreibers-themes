@@ -70,9 +70,15 @@ function shreiber_fonts(): array {
 		),
 		array(
 			'family'  => 'Almoni Tzar',
+			'weight'  => 600,
+			'url'     => $base . 'almoni-tzar-demibold-aaa.woff2',
+			'preload' => true,
+		),
+		array(
+			'family'  => 'Almoni Tzar',
 			'weight'  => 700,
 			'url'     => $base . 'almoni-tzar-bold-aaa.woff2',
-			'preload' => true,
+			'preload' => false,
 		),
 		array(
 			'family'  => 'Ploni',

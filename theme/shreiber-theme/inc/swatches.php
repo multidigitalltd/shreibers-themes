@@ -100,30 +100,51 @@ function shreiber_variation_buttons( $html, $args ) {
 add_filter( 'woocommerce_dropdown_variation_attribute_options_html', 'shreiber_variation_buttons', 50, 2 );
 
 /**
- * Print the colors a product comes in, on its card.
+ * Colors a product comes in.
+ *
+ * @param WC_Product $product Product.
+ * @return WP_Term[] Two at least, or none.
+ */
+function shreiber_product_colors( WC_Product $product ): array {
+	foreach ( $product->get_attributes() as $attribute ) {
+		if ( $attribute instanceof WC_Product_Attribute && $attribute->is_taxonomy() && $attribute->get_variation() && shreiber_is_color( $attribute->get_name() ) ) {
+			$terms = $attribute->get_terms();
+			return is_array( $terms ) && count( $terms ) > 1 ? $terms : array();
+		}
+	}
+	return array();
+}
+
+/**
+ * Print the colors of a product over its card image: a dot, or the name of a color with no
+ * known value.
  *
  * @param WC_Product $product Product.
  */
 function shreiber_card_colors( WC_Product $product ): void {
-	foreach ( $product->get_attributes() as $attribute ) {
-		if ( ! $attribute instanceof WC_Product_Attribute || ! $attribute->is_taxonomy() || ! $attribute->get_variation() || ! shreiber_is_color( $attribute->get_name() ) ) {
-			continue;
-		}
-		$terms = $attribute->get_terms();
-		if ( ! is_array( $terms ) || count( $terms ) < 2 ) {
-			return;
-		}
-		$colors = array_slice( array_filter( array_map( 'shreiber_term_color', $terms ) ), 0, 5 );
-		$more   = count( $terms ) - count( $colors );
-		echo '<p class="card__colors"><span class="screen-reader-text">' . esc_html( __( 'צבעים:', 'shreiber-theme' ) . ' ' . implode( ', ', wp_list_pluck( $terms, 'name' ) ) ) . '</span>';
-		foreach ( $colors as $color ) {
-			echo '<i style="--swatch:' . esc_attr( $color ) . '"></i>';
-		}
-		if ( $more ) {
-			/* translators: %d: number of colors. */
-			echo '<span aria-hidden="true">' . esc_html( $colors ? '+' . $more : sprintf( __( '%d צבעים', 'shreiber-theme' ), $more ) ) . '</span>';
-		}
-		echo '</p>';
+	$terms = shreiber_product_colors( $product );
+	if ( ! $terms ) {
 		return;
 	}
+	echo '<span class="card__colors">';
+	foreach ( array_slice( $terms, 0, 8 ) as $term ) {
+		$color = shreiber_term_color( $term );
+		echo '' === $color ? '<span class="card__color card__color--name">' . esc_html( $term->name ) . '</span>' : '<span class="card__color" style="--swatch:' . esc_attr( $color ) . '"></span>';
+	}
+	if ( count( $terms ) > 8 ) {
+		echo '<span class="card__color card__color--name">+' . absint( count( $terms ) - 8 ) . '</span>';
+	}
+	echo '</span>';
 }
+
+/**
+ * The colors of a card, for screen readers: its image link is hidden from them.
+ */
+function shreiber_card_color_text(): void {
+	global $product;
+	$terms = shreiber_product_colors( $product );
+	if ( $terms ) {
+		echo '<span class="screen-reader-text">' . esc_html( __( 'צבעים:', 'shreiber-theme' ) . ' ' . implode( ', ', wp_list_pluck( $terms, 'name' ) ) ) . '</span>';
+	}
+}
+add_action( 'woocommerce_shop_loop_item_title', 'shreiber_card_color_text', 30 );

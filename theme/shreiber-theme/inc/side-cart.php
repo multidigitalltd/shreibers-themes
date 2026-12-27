@@ -18,6 +18,13 @@ function shreiber_has_side_cart(): bool {
 }
 
 /**
+ * Whether the page has the round button that floats and opens the side cart.
+ */
+function shreiber_has_side_cart_button(): bool {
+	return class_exists( 'WooCommerce' ) && shreiber_has_side_cart();
+}
+
+/**
  * Whether a side cart plugin of the previous site is still active. Until it is switched off it
  * stays in charge, so there are never two.
  */

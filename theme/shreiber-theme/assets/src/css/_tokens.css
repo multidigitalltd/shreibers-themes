@@ -7,6 +7,6 @@
   --font-display: "Almoni Tzar", "Almoni Fallback", Arial, sans-serif;
   --font-body: "Ploni", "Ploni Fallback", Arial, sans-serif;
   --container: 1300px;
-  --gutter: 20px;
+  --gutter: max(20px, 5vw);
   --radius: 20px;
 }

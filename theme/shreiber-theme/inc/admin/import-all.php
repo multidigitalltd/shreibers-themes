@@ -44,7 +44,7 @@ function shreiber_import_steps(): array {
 			return array( sprintf( __( 'טבלאות מידות: נוצרו %1$d ושויכו ל-%2$d מוצרים.', 'shreiber-theme' ), $result['charts'], $result['products'] ) );
 		};
 		/* translators: %d: number of labels. */
-		$steps['labels'] = static fn() => array( sprintf( __( 'תוויות: נוספו %d, והן כבויות עד שיוגדר להן טקסט.', 'shreiber-theme' ), shreiber_import_labels() ) );
+		$steps['labels'] = static fn() => array( sprintf( __( 'תוויות: נוספו %d, והן מוצגות על המוצרים כמו באתר הקודם.', 'shreiber-theme' ), shreiber_import_labels() ) );
 		// While Discount Rules is active the deals wait, and no price is counted twice. Without it
 		// they would change prices at once, so someone has to import them knowingly.
 		if ( shreiber_has_old_rules() && shreiber_deals_paused() ) {

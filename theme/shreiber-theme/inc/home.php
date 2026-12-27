@@ -15,6 +15,8 @@ function shreiber_render_home(): void {
 	$sections = array_filter( shreiber_home_sections(), static fn( $section ) => ! empty( $section['enabled'] ) && isset( $types[ $section['type'] ?? '' ] ) );
 	_prime_post_caches( shreiber_section_ids( $sections ) );
 	$first = true;
+	// The homepage cards show the product only.
+	remove_action( 'shreiber_card_labels', 'shreiber_brand_logo', 5 );
 	foreach ( $sections as $section ) {
 		ob_start();
 		get_template_part( 'template-parts/home/' . $section['type'], null, array( 'first' => $first ) + $section );
@@ -23,6 +25,7 @@ function shreiber_render_home(): void {
 		$first = $first && '' === trim( $html );
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the templates.
 	}
+	add_action( 'shreiber_card_labels', 'shreiber_brand_logo', 5 );
 }
 
 /**
@@ -117,6 +120,9 @@ function shreiber_section_products( array $section ): array {
 	if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
 		$args['stock_status'] = array( 'instock', 'onbackorder' );
 	}
+	if ( 'category' === $section['source'] && 'random' === ( $section['order'] ?? '' ) ) {
+		$args['orderby'] = 'rand';
+	}
 	if ( 'category' === $section['source'] ) {
 		$term = get_term( $section['category'], 'product_cat' );
 		if ( ! $term instanceof WP_Term ) {
@@ -146,7 +152,7 @@ function shreiber_section_heading( string $title, string $url = '' ): void {
 	}
 	echo '<h2 class="section-title">';
 	if ( '' !== $url ) {
-		printf( '<a href="%s">%s <span class="section-title__arrow">', esc_url( shreiber_url( $url ) ), esc_html( $title ) );
+		printf( '<a class="bob" href="%s">%s <span class="section-title__arrow">', esc_url( shreiber_url( $url ) ), esc_html( $title ) );
 		shreiber_icon( 'back', 20 );
 		echo '</span></a>';
 	} else {
@@ -183,14 +189,48 @@ function shreiber_image( int $id, string $class_name, string $sizes, string $alt
 /**
  * Print the previous and next buttons of a carousel. They stay hidden until the script
  * finds that there is something to scroll.
+ *
+ * @param int $size Size of the arrow in pixels.
  */
-function shreiber_carousel_buttons(): void {
+function shreiber_carousel_buttons( int $size = 24 ): void {
 	foreach ( array(
 		'prev' => __( 'הקודם', 'shreiber-theme' ),
 		'next' => __( 'הבא', 'shreiber-theme' ),
 	) as $direction => $label ) {
 		printf( '<button type="button" class="carousel__button carousel__button--%1$s" data-%1$s aria-label="%2$s" hidden>', esc_attr( $direction ), esc_attr( $label ) );
-		shreiber_icon( 'back', 24 );
+		shreiber_icon( 'back', $size );
 		echo '</button>';
 	}
+}
+
+/**
+ * Text with some of its words in the accent color.
+ *
+ * @param string $text  Text.
+ * @param string $words Words to color, separated by commas.
+ * @return string Escaped HTML.
+ */
+function shreiber_accent( string $text, string $words ): string {
+	$html  = esc_html( $text );
+	$words = array_filter( array_map( 'trim', explode( ',', $words ) ), 'strlen' );
+	if ( $words ) {
+		$words = array_map( static fn( $word ) => preg_quote( esc_html( $word ), '/' ), $words );
+		$html  = (string) preg_replace( '/' . implode( '|', $words ) . '/u', '<span class="accent">$0</span>', $html );
+	}
+	return $html;
+}
+
+/**
+ * The number of a club benefit, apart from its sign. The script counts up to the number.
+ *
+ * @param string $value Such as "3%" or "20 ₪".
+ * @return string Escaped HTML.
+ */
+function shreiber_club_value( string $value ): string {
+	if ( ! preg_match( '/^(\D*?)\s*(\d+)\s*(\D*)$/u', $value, $parts ) ) {
+		return esc_html( $value );
+	}
+	$sign = static fn( $text ) => '' === $text ? '' : '<span class="club-box__sign' . ( '%' === $text ? ' club-box__sign--percent' : '' ) . '">' . esc_html( $text ) . '</span>';
+	// The sign stands to the right of the number, on whichever side it was typed.
+	return '<span class="club-box__number" data-count>' . $parts[2] . '</span>' . $sign( $parts[3] ) . $sign( trim( $parts[1] ) );
 }

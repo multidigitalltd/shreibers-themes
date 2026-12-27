@@ -16,37 +16,43 @@
 				"title": "בנים",
 				"url": "/product-category/boys/",
 				"image": "2026/03/image-removebg-preview-1-1.png",
-				"pattern": "2026/03/Clip-path-group.png"
+				"pattern": "2026/03/Clip-path-group.png",
+				"size": 24
 			},
 			{
 				"title": "נשים",
 				"url": "/product-category/women/",
 				"image": "2026/03/ChatGPT-Image-Jan-8-2026-10_20_45-AM-1-1.png",
-				"pattern": "2026/03/Group.png"
+				"pattern": "2026/03/Group.png",
+				"size": 45
 			},
 			{
 				"title": "בנות",
 				"url": "/product-category/girls/",
 				"image": "2026/03/ChatGPT-Image-Jan-12-2026-04_24_50-PM-1-1-1.png",
-				"pattern": "2026/03/Group-1.png"
+				"pattern": "2026/03/Group-1.png",
+				"size": 60
 			},
 			{
 				"title": "תינוקות",
 				"url": "/product-category/babys/",
 				"image": "2026/03/ChatGPT-Image-Jan-29-2026-09_20_33-AM-2-1.png",
-				"pattern": "2026/03/Clip-path-group-2.png"
+				"pattern": "2026/03/Clip-path-group-2.png",
+				"size": 55
 			},
 			{
 				"title": "גברים",
 				"url": "/product-category/men/",
 				"image": "2026/03/ChatGPT-Image-Jan-29-2026-09_20_33-AM-1-1-1.png",
-				"pattern": "2026/03/Clip-path-group-3.png"
+				"pattern": "2026/03/Clip-path-group-3.png",
+				"size": 45
 			},
 			{
 				"title": "בית הספר",
 				"url": "/product-category/בית-ספר/",
 				"image": "2026/03/ChatGPT-Image-Jan-7-2026-12_51_49-PM-1-1.png",
-				"pattern": "2026/03/Clip-path-group-4.png"
+				"pattern": "2026/03/Clip-path-group-4.png",
+				"size": 45
 			}
 		]
 	},
@@ -66,7 +72,19 @@
 		"url": "/product/חולצת-בסיס-לילדות-שרוול-3-4/",
 		"image": "2026/03/shutterstock_2390884785-8-1.jpg",
 		"product": "2026/03/Gemini_Generated_Image_mfemoomfemoomfem-removebg-preview-1-1.png",
-		"pattern": "2026/02/לוגו-וטקסטורות-01-1-1.png"
+		"pattern": "2026/02/לוגו-וטקסטורות-01-1-1.png",
+		"slides": [
+			{
+				"image": "2026/03/Gemini_Generated_Image_mfemoomfemoomfem-removebg-preview-1-1.png",
+				"url": "/product/חולצת-בסיס-לילדות-שרוול-3-4/",
+				"title": "חולצת בסיס לילדות שרוול 3/4"
+			},
+			{
+				"image": "2026/03/Gemini_Generated_Image_mfemoomfemoomfem-removebg-preview-1-1.png",
+				"url": "/product/חולצת-בסיס-לילדות-שרוול-3-4/",
+				"title": "חולצת בסיס לילדות שרוול 3/4"
+			}
+		]
 	},
 	{
 		"type": "lookbook",
@@ -194,11 +212,12 @@
 		"source": "category",
 		"category": "home-page",
 		"count": 10,
-		"layout": "grid"
+		"layout": "grid",
+		"order": "random"
 	},
 	{
 		"type": "club",
-		"title": "הצטרפו למועדון ותהנו מהטבות בלעדיות",
+		"title": "הצטרפו למועדון ותהנו מהטבות בלעדיות",
 		"text": "מועדון הלקוחות תקף גם בחנויות School",
 		"items": [
 			{
@@ -212,32 +231,39 @@
 		],
 		"note": "ועוד מגוון הטבות ומבצעים בלעדיים",
 		"button": "להצטרפות",
-		"url": "https://s1c.me/shreiber_form_02"
+		"url": "https://s1c.me/shreiber_form_02",
+		"accent": "בלעדיות, בלעדיים"
 	},
 	{
 		"type": "mosaic",
 		"items": [
 			{
-				"title": "משלוח חינם מעל 399 ₪"
+				"title": "משלוח חינם מעל 399 ₪",
+				"script": "Free shipping"
 			},
 			{
 				"title": "",
 				"image": "2026/02/Rectangle-8528.webp"
 			},
 			{
-				"title": "שירות לקוחות זמין"
+				"title": "שירות לקוחות זמין",
+				"script": "Satisfied customers",
+				"extra": "heart"
 			},
 			{
 				"title": "",
-				"image": "2026/02/shutterstock_2390884785-15.webp"
+				"image": "2026/02/shutterstock_2390884785-15.webp",
+				"extra": "ring-top"
 			},
 			{
 				"title": "סניפים בכל הארץ",
-				"url": "/סניפי-סקול/"
+				"url": "/סניפי-סקול/",
+				"script": "Branches throughout the country"
 			},
 			{
 				"title": "",
-				"image": "2026/02/DSC01705-1-1.jpg"
+				"image": "2026/02/DSC01705-1-1.jpg",
+				"extra": "ring-bottom"
 			},
 			{
 				"title": "",
@@ -245,7 +271,8 @@
 			},
 			{
 				"title": "",
-				"image": "2026/02/shutterstock_2390884785-18.webp"
+				"image": "2026/02/shutterstock_2390884785-18.webp",
+				"extra": "frame"
 			}
 		]
 	}

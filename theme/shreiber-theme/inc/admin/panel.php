@@ -89,7 +89,7 @@ function shreiber_handle_shop_import(): void {
 	if ( isset( $_POST['labels'] ) ) {
 		$message = sprintf(
 			/* translators: %d: number of labels. */
-			__( 'נוספו %d תוויות, והן כבויות. אפשר לערוך את הטקסט והצבע במסך "מבצעים ותוויות" ולהפעיל.', 'shreiber-theme' ),
+			__( 'נוספו %d תוויות, והן מוצגות על המוצרים. אפשר לערוך את הטקסט והצבע במסך "מבצעים ותוויות".', 'shreiber-theme' ),
 			shreiber_import_labels()
 		);
 	} elseif ( isset( $_POST['charts'] ) ) {

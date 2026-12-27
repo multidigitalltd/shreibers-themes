@@ -28,6 +28,7 @@ $GLOBALS['product'] = $shreiber_product;
 		 * @param WC_Product $product Product.
 		 */
 		do_action( 'shreiber_card_labels', $shreiber_product );
+		echo '<span class="card__frame">';
 		echo $shreiber_product->get_image( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce image markup.
 			'woocommerce_thumbnail',
 			array(
@@ -37,13 +38,14 @@ $GLOBALS['product'] = $shreiber_product;
 				'loading' => empty( $args['eager'] ) ? 'lazy' : 'eager',
 			)
 		);
+		echo '</span>';
+		shreiber_card_colors( $shreiber_product );
 		?>
 	</a>
 	<h3 class="card__title"><a href="<?php echo esc_url( $shreiber_link ); ?>"><?php echo esc_html( $shreiber_product->get_name() ); ?></a></h3>
 	<?php do_action( 'woocommerce_shop_loop_item_title' ); ?>
 	<p class="card__price"><?php echo wp_kses_post( $shreiber_product->get_price_html() ); ?></p>
 	<?php
-	shreiber_card_colors( $shreiber_product );
 	do_action( 'woocommerce_after_shop_loop_item_title' );
 	do_action( 'woocommerce_after_shop_loop_item' );
 	?>

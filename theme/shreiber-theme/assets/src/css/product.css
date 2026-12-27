@@ -113,7 +113,7 @@ form.cart:not(.variations_form, .grouped_form), .woocommerce-variation-add-to-ca
   .product-row { margin-bottom: 40px; }
 }
 
-.comment-reply-title { font: 700 25px/1.2 var(--font-display); }
+.comment-reply-title { font: 600 25px/1.2 var(--font-display); }
 .comment-form p, .comment-form-rating { margin: 0 0 16px; }
 .comment-form label { display: block; margin-bottom: 4px; }
 .comment-form textarea, .comment-form select, .comment-form input[type="text"], .comment-form input[type="email"] { box-sizing: border-box; width: 100%; max-width: 560px; min-height: 47px; padding: 8px 16px; border: 1px solid #767676; border-radius: 16px; background: var(--white); font: inherit; }

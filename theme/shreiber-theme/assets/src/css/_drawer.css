@@ -33,9 +33,16 @@ body:has(.drawer[open]) { overflow: hidden; }
 .drawer__totals dd { margin: 0; white-space: nowrap; }
 .drawer__totals button { min-height: 24px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; }
 .drawer__sum { margin-top: 4px; font-size: 20px; font-weight: 700; }
-.drawer .btn { display: block; width: 100%; padding: 12px; border: 0; font: 700 22px/1.3 var(--font-display); text-align: center; }
+.drawer .btn { display: block; width: 100%; padding: 12px; border: 0; font: 600 22px/1.3 var(--font-display); text-align: center; }
 .drawer__links { display: flex; justify-content: center; gap: 24px; margin-top: 8px; }
 .drawer__links > * { min-height: 32px; padding: 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; }
 .drawer__empty { margin: 60px 20px 20px; font-size: 20px; text-align: center; }
 .drawer .drawer__back { width: auto; margin-inline: auto; padding-inline: 32px; }
 @media (max-width: 480px) { .drawer { width: 92vw; } }
+
+.float { position: fixed; z-index: 40; display: grid; place-items: center; border-radius: 50%; }
+.float--cart { right: 10px; bottom: 22px; width: 50px; height: 50px; background: var(--white); box-shadow: 0 1px 4px #81d742; color: #81d742; }
+.float__count { position: absolute; top: -12px; left: -12px; min-width: 28px; padding: 0 5px; border-radius: 100px; background: var(--black); color: var(--white); font-size: 13px; line-height: 28px; text-align: center; }
+.float--whatsapp { left: 28px; bottom: 28px; width: 60px; height: 60px; background: #25d366; box-shadow: 1px 6px 24px rgb(7 94 84 / .24); color: var(--white); transition: background .2s; }
+.float--whatsapp:hover { background: #128c7e; }
+@media (max-width: 767px) { .float--whatsapp { left: 14px; bottom: 14px; } }
