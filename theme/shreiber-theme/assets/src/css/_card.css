@@ -41,7 +41,7 @@
 
 @media (min-width: 1601px) {
   .products-row, .products-grid { --gap: 23px; }
-  .card__media, .card__media:has(.label) { height: 300px; padding: 35px 0 5px; }
+  .card__media, .card__media:has(.labels--top-right .label, .labels--top-left .label) { height: 300px; padding: 35px 0 5px; }
   .card__title { margin-top: 20px; font-size: 28px; }
   .card__price { font-size: 26px; }
   .labels { --out: -15px; }

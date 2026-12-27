@@ -29,7 +29,7 @@ if ( ! $shreiber_items ) {
 							continue;
 						}
 						?>
-						<a class="spot<?php echo $shreiber_spot['x'] < 35 ? ' spot--left' : ( $shreiber_spot['x'] > 65 ? ' spot--right' : '' ); ?>" href="<?php echo esc_url( $shreiber_product->get_permalink() ); ?>" style="left:<?php echo esc_attr( (string) $shreiber_spot['x'] ); ?>%;top:<?php echo esc_attr( (string) $shreiber_spot['y'] ); ?>%">
+						<a class="spot<?php echo $shreiber_spot['x'] < 35 ? ' spot--left' : ( $shreiber_spot['x'] > 65 ? ' spot--right' : '' ); ?><?php echo isset( $shreiber_spot['mx'], $shreiber_spot['my'] ) ? ' spot--phone' : ''; ?>" href="<?php echo esc_url( $shreiber_product->get_permalink() ); ?>" style="left:<?php echo esc_attr( (string) $shreiber_spot['x'] ); ?>%;top:<?php echo esc_attr( (string) $shreiber_spot['y'] ); ?>%<?php echo isset( $shreiber_spot['mx'], $shreiber_spot['my'] ) ? ';--mx:' . esc_attr( (string) $shreiber_spot['mx'] ) . ';--my:' . esc_attr( (string) $shreiber_spot['my'] ) : ''; ?>">
 							<span class="spot__label"><?php echo esc_html( $shreiber_product->get_name() ); ?></span>
 						</a>
 					<?php endforeach; ?>

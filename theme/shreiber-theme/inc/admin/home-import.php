@@ -77,10 +77,7 @@ function shreiber_import_home(): array {
  * switch on the labels it imported switched off, and take the WhatsApp number from Joinchat. Fields that were already saved are kept.
  */
 function shreiber_upgrade_home(): void {
-	if ( (int) get_option( 'shreiber_home_version' ) >= 2 ) {
-		return;
-	}
-	update_option( 'shreiber_home_version', 2, true );
+	update_option( 'shreiber_home_version', SHREIBER_HOME_VERSION, true );
 	$saved = shreiber_home_sections();
 	if ( $saved ) {
 		$missing = array();
@@ -118,7 +115,6 @@ function shreiber_upgrade_home(): void {
 		update_option( SHREIBER_LABELS, shreiber_clean_labels( $labels ) );
 	}
 }
-add_action( 'admin_init', 'shreiber_upgrade_home' );
 
 /**
  * Add the fields a saved section does not have, also to the rows that are still the imported ones.
@@ -130,8 +126,29 @@ add_action( 'admin_init', 'shreiber_upgrade_home' );
 function shreiber_add_details( array $old, array $data ): array {
 	foreach ( $data['items'] ?? array() as $index => $row ) {
 		$own = $old['items'][ $index ] ?? null;
-		if ( is_array( $own ) && ( $own['title'] ?? '' ) === ( $row['title'] ?? '' ) && (int) ( $own['image'] ?? 0 ) === (int) ( $row['image'] ?? 0 ) ) {
-			$old['items'][ $index ] = $own + $row;
+		if ( is_array( $own ) && ( $own['title'] ?? '' ) === ( $row['title'] ?? '' ) ) {
+			$old['items'][ $index ] = shreiber_fill( $own, $row );
+		}
+	}
+	return shreiber_fill( $old, $data );
+}
+
+/**
+ * Take from the data file what is missing or empty in the saved values.
+ *
+ * @param array<string, mixed> $old  Saved values.
+ * @param array<string, mixed> $data Values of the data file.
+ * @return array<string, mixed>
+ */
+function shreiber_fill( array $old, array $data ): array {
+	foreach ( array( 'size', 'slides', 'accent', 'script', 'extra', 'order' ) as $key ) {
+		if ( isset( $data[ $key ] ) ) {
+			$old[ $key ] = $data[ $key ];
+		}
+	}
+	foreach ( $data['spots'] ?? array() as $index => $spot ) {
+		if ( isset( $old['spots'][ $index ] ) && array_intersect_key( $spot, $old['spots'][ $index ] ) == $old['spots'][ $index ] ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- The order of the keys and int or float do not matter.
+			$old['spots'][ $index ] = $spot;
 		}
 	}
 	return $old + $data;

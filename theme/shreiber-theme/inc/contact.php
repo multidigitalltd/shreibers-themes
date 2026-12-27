@@ -210,7 +210,7 @@ function shreiber_contact_form( string $type = 'contact', string $id = 'contact'
 	?>
 	<form class="contact-form" id="<?php echo esc_attr( $id ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
 		data-endpoint="<?php echo esc_url( rest_url( 'shreiber/v1/contact' ) ); ?>" data-messages="<?php echo esc_attr( wp_json_encode( $messages ) ); ?>">
-		<h2 class="contact-form__title"><?php shreiber_icon( 'chat', 28 ); ?> <?php echo esc_html( $form['title'] ); ?></h2>
+		<h2 class="contact-form__title"><?php shreiber_icon( 'chat', 32 ); ?> <?php echo esc_html( $form['title'] ); ?></h2>
 		<input type="hidden" name="action" value="<?php echo esc_attr( SHREIBER_CONTACT_ACTION ); ?>">
 		<input type="hidden" name="form" value="<?php echo esc_attr( $type ); ?>">
 		<input type="hidden" name="token" value="<?php echo esc_attr( wp_create_nonce( SHREIBER_CONTACT_ACTION ) ); ?>">

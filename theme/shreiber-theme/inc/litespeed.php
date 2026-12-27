@@ -64,17 +64,26 @@ function shreiber_purge_cache(): void {
 }
 
 /**
- * Clear the cache once after the theme is activated or updated, so no visitor gets a page that
- * was saved with the previous design.
+ * Once after the theme is activated or updated, on whichever page is opened first: bring the
+ * saved homepage up to date, and clear the cache so no visitor gets a page with the previous design.
  */
 function shreiber_purge_after_update(): void {
-	if ( SHREIBER_VERSION === get_option( 'shreiber_version' ) ) {
+	// The command line cannot ask the server to clear its pages.
+	if ( SHREIBER_VERSION === get_option( 'shreiber_version' ) || 'cli' === PHP_SAPI ) {
 		return;
+	}
+	if ( (int) get_option( 'shreiber_home_version' ) < SHREIBER_HOME_VERSION ) {
+		require_once SHREIBER_DIR . '/inc/admin/home-import.php';
+		require_once SHREIBER_DIR . '/inc/admin/panel.php';
+		if ( class_exists( 'WooCommerce' ) ) {
+			require_once SHREIBER_DIR . '/inc/admin/product-labels.php';
+		}
+		shreiber_upgrade_home();
 	}
 	update_option( 'shreiber_version', SHREIBER_VERSION, true );
 	shreiber_purge_cache();
 }
-add_action( 'admin_init', 'shreiber_purge_after_update' );
+add_action( 'wp_loaded', 'shreiber_purge_after_update' );
 // The plugin was switched off: its saved pages would stay.
 add_action( 'deactivated_plugin', static fn( $plugin ) => str_starts_with( (string) $plugin, 'litespeed-cache/' ) ? delete_option( 'shreiber_version' ) : null );
 add_action( 'after_switch_theme', static fn() => delete_option( 'shreiber_version' ) );

@@ -172,6 +172,8 @@ function shreiber_section_heading( string $title, string $url = '' ): void {
  */
 function shreiber_image( int $id, string $class_name, string $sizes, string $alt = '', bool $soon = false ): void {
 	if ( $id ) {
+		// Most of these are cropped by their frame, so the frame's width says too little about the size they need.
+		add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
 		echo wp_get_attachment_image(
 			$id,
 			'large',
@@ -183,6 +185,7 @@ function shreiber_image( int $id, string $class_name, string $sizes, string $alt
 				'loading' => $soon ? 'eager' : 'lazy',
 			)
 		);
+		remove_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
 	}
 }
 

@@ -13,6 +13,9 @@ defined( 'ABSPATH' ) || exit;
 const SHREIBER_OPTIONS = 'shreiber_options';
 const SHREIBER_HOME    = 'shreiber_home';
 
+// Raised when an imported homepage needs new details from inc/data/home.json.
+const SHREIBER_HOME_VERSION = 3;
+
 // Shop managers may use the theme's screens too, not only administrators.
 const SHREIBER_PANEL_CAP = 'manage_woocommerce';
 
@@ -464,11 +467,18 @@ function shreiber_clean_value( $value, array $field ) {
 		$rows  = array_slice( array_filter( (array) $value, 'is_array' ), 0, 40 );
 		$clean = array();
 		foreach ( $rows as $row ) {
-			$clean[] = 'list' === $field['type'] ? shreiber_clean_fields( $row, $field['fields'] ) : array(
-				'product' => absint( $row['product'] ?? 0 ),
-				'x'       => round( min( 100, max( 0, (float) ( $row['x'] ?? 0 ) ) ), 1 ),
-				'y'       => round( min( 100, max( 0, (float) ( $row['y'] ?? 0 ) ) ), 1 ),
-			);
+			if ( 'list' === $field['type'] ) {
+				$clean[] = shreiber_clean_fields( $row, $field['fields'] );
+				continue;
+			}
+			$spot = array( 'product' => absint( $row['product'] ?? 0 ) );
+			// mx and my: the place in the frame on a phone, for an image that is cropped there.
+			foreach ( array( 'x', 'y', 'mx', 'my' ) as $axis ) {
+				if ( isset( $row[ $axis ] ) || 'x' === $axis || 'y' === $axis ) {
+					$spot[ $axis ] = round( min( 100, max( 0, (float) ( $row[ $axis ] ?? 0 ) ) ), 1 );
+				}
+			}
+			$clean[] = $spot;
 		}
 		return $clean;
 	}

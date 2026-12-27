@@ -26,7 +26,7 @@ $shreiber_enter = array( '', '', '', 'right', 'zoom', 'left', 'up', 'left' );
 				<<?php echo esc_attr( $shreiber_tag ); ?> class="mosaic__box<?php echo $shreiber_item['image'] ? ' mosaic__box--image' : ''; ?>"<?php echo 'a' === $shreiber_tag ? ' href="' . esc_url( shreiber_url( $shreiber_item['url'] ) ) . '"' : ''; ?>>
 					<?php
 					if ( $shreiber_item['image'] ) {
-						shreiber_image( $shreiber_item['image'], 'mosaic__image', '(max-width: 767px) 90vw, 42vw', $shreiber_item['title'] );
+						shreiber_image( $shreiber_item['image'], 'mosaic__image', '(max-width: 767px) 120vw, 42vw', $shreiber_item['title'] );
 					} else {
 						if ( '' !== $shreiber_script ) {
 							echo '<span class="mosaic__script" data-script="' . esc_attr( $shreiber_script ) . '" aria-hidden="true"></span>';

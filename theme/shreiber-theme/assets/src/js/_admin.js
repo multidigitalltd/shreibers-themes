@@ -193,6 +193,8 @@ function spots(field, values, key) {
         dot.setPointerCapture(event.pointerId);
         dot.onpointermove = (move) => {
           Object.assign(point, place(move));
+          delete point.mx;
+          delete point.my;
           dot.style.left = `${point.x}%`;
           dot.style.top = `${point.y}%`;
           touch();
@@ -211,7 +213,7 @@ function spots(field, values, key) {
         touch();
       });
       input.addEventListener('blur', () => { input.value = data.media.products[point.product] || ''; list.contains(document.activeElement) || setTimeout(() => { list.hidden = true; }, 200); });
-      const axis = (name, label) => el('input', { type: 'number', min: 0, max: 100, step: 0.1, value: point[name], class: 'small-text', 'aria-label': `${label} ${index + 1}`, onchange: (e) => { point[name] = Number(e.target.value); touch(); draw(); } });
+      const axis = (name, label) => el('input', { type: 'number', min: 0, max: 100, step: 0.1, value: point[name], class: 'small-text', 'aria-label': `${label} ${index + 1}`, onchange: (e) => { point[name] = Number(e.target.value); delete point.mx; delete point.my; touch(); draw(); } });
       return el('li', { class: 'shr-spot' },
         el('b', {}, String(index + 1)),
         el('div', { class: 'shr-search' }, input, list),
