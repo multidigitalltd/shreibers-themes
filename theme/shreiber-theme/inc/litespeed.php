@@ -14,13 +14,16 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Switch off the rewriting for this request. The saved settings of the plugin are not changed.
  *
+ * That includes removing the versions from the addresses of files: without them a visitor, or
+ * Cloudflare, keeps the previous file after an update.
+ *
  * Guest Optimization turns all of it on whatever the settings say, and it is decided on "init", at 5.
  */
 function shreiber_whole_page(): void {
 	if ( is_admin() ) {
 		return;
 	}
-	foreach ( array( 'guest_optm', 'optm-css_min', 'optm-css_comb', 'optm-css_async', 'optm-ucss', 'optm-js_min', 'optm-js_comb', 'optm-js_defer', 'optm-html_lazy', 'media-lazy', 'media-vpi' ) as $option ) {
+	foreach ( array( 'guest_optm', 'optm-css_min', 'optm-css_comb', 'optm-css_async', 'optm-ucss', 'optm-js_min', 'optm-js_comb', 'optm-js_defer', 'optm-html_lazy', 'optm-qs_rm', 'media-lazy', 'media-vpi' ) as $option ) {
 		do_action( 'litespeed_conf_force', $option, false ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
 	}
 }
