@@ -4,6 +4,7 @@ ul.products { margin: 0; padding: 0; list-style: none; }
 
 .band { position: relative; overflow: hidden; background: var(--green); color: var(--white); }
 .band__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 134px; padding-block: 12px; }
+.band__inner > div { position: relative; z-index: 1; }
 .band .woocommerce-breadcrumb { font: 400 24px/36px var(--font-display); }
 .band .woocommerce-breadcrumb a { text-decoration: none; }
 .band .woocommerce-breadcrumb a:hover { text-decoration: underline; }

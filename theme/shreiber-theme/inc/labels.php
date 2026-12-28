@@ -152,6 +152,15 @@ function shreiber_label_rules(): array {
 }
 
 /**
+ * Whether a label was imported from the "sticker" field, whose values were codes and not texts.
+ *
+ * @param array<string, mixed> $label Label.
+ */
+function shreiber_label_is_code( array $label ): bool {
+	return str_starts_with( $label['id'], 'old-' ) && preg_match( '/^[a-z0-9]+(?:[_-][a-z0-9]+)+$/', $label['title'] );
+}
+
+/**
  * Whether a label belongs on a product.
  *
  * @param array<string, mixed> $label   Label.

@@ -81,6 +81,11 @@ function shreiber_purge_after_update(): void {
 		shreiber_upgrade_home();
 	}
 	update_option( 'shreiber_version', SHREIBER_VERSION, true );
+	// Labels that an earlier version imported with a code, such as new_product, for their text.
+	if ( class_exists( 'WooCommerce' ) && array_filter( shreiber_label_rules(), 'shreiber_label_is_code' ) ) {
+		require_once SHREIBER_DIR . '/inc/admin/product-labels.php';
+		shreiber_import_labels();
+	}
 	shreiber_purge_cache();
 }
 add_action( 'wp_loaded', 'shreiber_purge_after_update' );

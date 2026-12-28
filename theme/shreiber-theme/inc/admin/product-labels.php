@@ -201,8 +201,7 @@ function shreiber_import_labels(): int {
 	$before = shreiber_label_rules();
 	$labels = array();
 	foreach ( $before as $label ) {
-		// An earlier version took the codes of the "sticker" field, such as new_product, for texts.
-		if ( str_starts_with( $label['id'], 'old-' ) && preg_match( '/^[a-z0-9]+(?:[_-][a-z0-9]+)*$/', $label['title'] ) ) {
+		if ( shreiber_label_is_code( $label ) ) {
 			continue;
 		}
 		if ( isset( $groups[ $label['id'] ] ) ) {
