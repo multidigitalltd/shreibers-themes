@@ -1,6 +1,7 @@
 @import "_quantity.css";
 @import "_wc.css";
 @import "_checkout.css";
+@import "_checkout-polish.css";
 
 /* Open deals in the cart. */
 .offer { margin: 0 0 20px; padding: 16px 20px; border-radius: 16px; background: var(--lime-soft); }

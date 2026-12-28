@@ -158,5 +158,4 @@
   .woocommerce-checkout .checkout-main .sc-card { margin: 0; padding: 5px; }
   .checkout-main .sc-card ~ #customer_details > .col-1 { padding-top: 20px; }
   .woocommerce .checkout-main .form-row:is(.form-row-first, .form-row-last) { width: 100%; }
-  .woocommerce .checkout-side #payment .og-payment-form { grid-template-columns: 1fr; }
 }
