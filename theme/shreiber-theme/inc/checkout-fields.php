@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! defined( 'THWCFD_VERSION' ) && ! class_exists( 'THWCFD' ) ) {
 	add_filter( 'woocommerce_default_address_fields', 'shreiber_address_fields' );
 	add_filter( 'woocommerce_billing_fields', 'shreiber_billing_fields', 20 );
+	add_filter( 'woocommerce_shipping_fields', 'shreiber_shipping_fields', 20 );
 	add_filter( 'woocommerce_checkout_fields', 'shreiber_order_fields', 20 );
 	add_action( 'woocommerce_checkout_create_order', 'shreiber_save_fields', 10, 2 );
 	add_action( 'woocommerce_checkout_update_customer', 'shreiber_save_customer', 10, 2 );
@@ -43,9 +44,18 @@ function shreiber_extra_fields(): array {
 function shreiber_address_fields( $fields ) {
 	unset( $fields['company'], $fields['postcode'] );
 	$changes = array(
-		'first_name' => array( 'priority' => 30 ),
-		'last_name'  => array( 'priority' => 40 ),
-		'country'    => array( 'priority' => 60 ),
+		'first_name' => array(
+			'label'    => __( 'שם פרטי', 'shreiber-theme' ),
+			'priority' => 30,
+		),
+		'last_name'  => array(
+			'label'    => __( 'שם משפחה', 'shreiber-theme' ),
+			'priority' => 40,
+		),
+		'country'    => array(
+			'label'    => __( 'מדינה / אזור', 'shreiber-theme' ),
+			'priority' => 60,
+		),
 		'city'       => array(
 			'label'    => __( 'עיר', 'shreiber-theme' ),
 			'priority' => 70,
@@ -63,7 +73,12 @@ function shreiber_address_fields( $fields ) {
 			'priority'    => 90,
 			'class'       => array( 'form-row-wide', 'address-field' ),
 		),
+		'state'      => array(
+			'label'    => __( 'מדינה / ארץ', 'shreiber-theme' ),
+			'priority' => 120,
+		),
 		'phone'      => array(
+			'label'    => __( 'טלפון', 'shreiber-theme' ),
 			'required' => true,
 			'priority' => 140,
 		),
@@ -85,10 +100,11 @@ function shreiber_address_fields( $fields ) {
 function shreiber_billing_fields( $fields ) {
 	$labels = shreiber_extra_fields();
 	foreach ( array(
-		'billing_email' => 20,
-		'billing_phone' => 140,
-	) as $key => $priority ) {
+		'billing_email' => array( 20, __( 'כתובת אימייל', 'shreiber-theme' ) ),
+		'billing_phone' => array( 140, __( 'טלפון', 'shreiber-theme' ) ),
+	) as $key => list( $priority, $label ) ) {
 		if ( isset( $fields[ $key ] ) ) {
+			$fields[ $key ]['label']    = $label;
 			$fields[ $key ]['priority'] = $priority;
 			$fields[ $key ]['class']    = array( 'form-row-wide' );
 			$fields[ $key ]['required'] = true;
@@ -106,6 +122,17 @@ function shreiber_billing_fields( $fields ) {
 		'class'    => array( 'form-row-first' ),
 		'priority' => 110,
 	);
+	return $fields;
+}
+
+/**
+ * The phone is kept once, with the billing address.
+ *
+ * @param array $fields Shipping fields.
+ * @return array
+ */
+function shreiber_shipping_fields( $fields ) {
+	unset( $fields['shipping_phone'] );
 	return $fields;
 }
 
