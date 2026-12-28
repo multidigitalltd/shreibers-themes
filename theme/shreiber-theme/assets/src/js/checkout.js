@@ -1,5 +1,8 @@
 import withJQuery from './_jquery.js';
 import quantity from './_quantity.js';
+import streets from './_streets.js';
+
+streets();
 
 /** Cart page: buttons around each quantity, and the cart is updated by itself after a change. */
 const steppers = () => quantity('.woocommerce-cart-form .quantity');

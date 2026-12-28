@@ -37,6 +37,8 @@ function shreiber_plugin_plan(): array {
 		'catch-infinite-scroll'                          => array( 'off', __( 'טעינת עוד מוצרים בתבנית', 'shreiber-theme' ) ),
 		'creame-whatsapp-me'                             => array( 'off', __( 'קישורי הקשר בתבנית', 'shreiber-theme' ) ),
 		'code-snippets'                                  => array( 'check', __( 'כשאין קודים פעילים שלא מוכרים לתבנית', 'shreiber-theme' ) ),
+		'atr-street-by-city-israel-1.0.1'                => array( 'off', __( 'הצעות לעיר ולרחוב בתבנית', 'shreiber-theme' ) ),
+		'atr-street-by-city-israel'                      => array( 'off', __( 'הצעות לעיר ולרחוב בתבנית', 'shreiber-theme' ) ),
 		'woo-checkout-field-editor-pro'                  => array( 'check', __( 'אותם שדות, באותם שמות, קיימים בתבנית. לכבות ולבדוק הזמנה עם Priority והמשלוחים', 'shreiber-theme' ) ),
 	);
 }
