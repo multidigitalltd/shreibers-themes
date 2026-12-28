@@ -530,7 +530,8 @@ function shreiber_import_reading(): array {
 function shreiber_jet_leftovers(): array {
 	global $wpdb;
 	$lines = array();
-	$known = array( 'sticker' );
+	// The codes in "sticker" styled the cards, and the label's text has its own field.
+	$known = array( 'sticker', shreiber_label_field() );
 	foreach ( shreiber_jet_fields( 'post', 'product' ) as $name => $field ) {
 		$count = in_array( $name, $known, true ) ? 0 : (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value NOT IN ('', 'a:0:{}', 'false')", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One import.
 		if ( $count ) {

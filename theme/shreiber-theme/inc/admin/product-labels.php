@@ -126,45 +126,103 @@ function shreiber_label_notice(): void {
 add_action( 'admin_notices', 'shreiber_label_notice' );
 
 /**
- * Turn the previous site's "sticker" product field, the text on its green labels, into labels.
+ * Name of the product field that holds the text on the previous site's labels. It is written in
+ * the Elementor templates of the product card and page, in the heading that shows the label.
+ */
+function shreiber_label_field(): string {
+	global $wpdb;
+	foreach ( array( '5d74571', 'a162fc1' ) as $widget ) {
+		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT pm.meta_value FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_elementor_data' AND pm.meta_value LIKE %s AND p.post_status = 'publish' LIMIT 5", '%' . $wpdb->esc_like( '"' . $widget . '"' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One import.
+		foreach ( $rows as $json ) {
+			$tag = shreiber_label_tag( (array) json_decode( $json, true ), $widget );
+			if ( ! preg_match( '/settings="([^"]*)"/', $tag, $match ) ) {
+				continue;
+			}
+			$settings = (array) json_decode( urldecode( $match[1] ), true );
+			foreach ( array( 'custom_key', 'meta_field', 'key' ) as $name ) {
+				$value = is_string( $settings[ $name ] ?? null ) ? $settings[ $name ] : '';
+				// An ACF tag writes "field_id:name".
+				$value = (string) substr( strrchr( ':' . $value, ':' ), 1 );
+				if ( '' !== $value && $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value <> '' LIMIT 1", $value ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One import.
+					return $value;
+				}
+			}
+		}
+	}
+	// Without the templates: the field where products say "new!", as most of the labels did.
+	return (string) $wpdb->get_var( $wpdb->prepare( "SELECT pm.meta_key FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE p.post_type = 'product' AND pm.meta_value = %s AND pm.meta_key NOT LIKE %s GROUP BY pm.meta_key ORDER BY COUNT(*) DESC LIMIT 1", 'חדש!', $wpdb->esc_like( '_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One import.
+}
+
+/**
+ * The dynamic title of an Elementor widget.
+ *
+ * @param array<int|string, mixed> $elements Elements of a template.
+ * @param string                   $widget   Widget ID.
+ */
+function shreiber_label_tag( array $elements, string $widget ): string {
+	foreach ( array_filter( $elements, 'is_array' ) as $element ) {
+		if ( isset( $element['id'] ) && $element['id'] === $widget ) {
+			$tag = $element['settings']['__dynamic__']['title'] ?? '';
+			return is_string( $tag ) ? $tag : '';
+		}
+		$tag = shreiber_label_tag( (array) ( $element['elements'] ?? array() ), $widget );
+		if ( '' !== $tag ) {
+			return $tag;
+		}
+	}
+	return '';
+}
+
+/**
+ * Turn the texts on the previous site's green labels into labels. Running it again adds the
+ * products that were marked since.
  *
  * @return int Number of labels added.
  */
 function shreiber_import_labels(): int {
-	$labels = shreiber_label_rules();
-	$known  = array_column( $labels, 'id' );
-	$added  = 0;
+	$field  = shreiber_label_field();
 	$groups = array();
-	$ids    = get_posts(
+	$ids    = '' === $field ? array() : get_posts(
 		array(
 			'post_type'   => 'product',
 			'post_status' => 'any',
 			'fields'      => 'ids',
 			'numberposts' => -1,
-			'meta_key'    => 'sticker', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One import.
+			'meta_key'    => $field, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One import.
 		)
 	);
 	foreach ( $ids as $id ) {
-		$name = sanitize_text_field( (string) get_post_meta( $id, 'sticker', true ) );
+		$name = get_post_meta( $id, $field, true );
+		$name = is_scalar( $name ) ? sanitize_text_field( (string) $name ) : '';
 		if ( '' !== $name ) {
-			$groups[ $name ][] = $id;
+			$groups[ 'old-' . substr( md5( $name ), 0, 8 ) ][ $name ][] = $id;
 		}
 	}
-	foreach ( $groups as $name => $products ) {
-		$id = 'old-' . substr( md5( $name ), 0, 8 );
-		if ( ! in_array( $id, $known, true ) ) {
-			$labels[] = array(
-				'id'       => $id,
-				'enabled'  => true,
-				'title'    => (string) $name,
-				'color'    => '#284835',
-				'products' => $products,
-			);
-			++$added;
+	$before = shreiber_label_rules();
+	$labels = array();
+	foreach ( $before as $label ) {
+		// An earlier version took the codes of the "sticker" field, such as new_product, for texts.
+		if ( str_starts_with( $label['id'], 'old-' ) && preg_match( '/^[a-z0-9]+(?:[_-][a-z0-9]+)*$/', $label['title'] ) ) {
+			continue;
 		}
+		if ( isset( $groups[ $label['id'] ] ) ) {
+			$label['products'] = array_merge( (array) $label['products'], ...array_values( $groups[ $label['id'] ] ) );
+			unset( $groups[ $label['id'] ] );
+		}
+		$labels[] = $label;
 	}
-	if ( $added ) {
-		update_option( SHREIBER_LABELS, shreiber_clean_labels( $labels ) );
+	foreach ( $groups as $id => $names ) {
+		$labels[] = array(
+			'id'       => $id,
+			'enabled'  => true,
+			'title'    => (string) array_key_first( $names ),
+			'color'    => '#284835',
+			'products' => array_merge( ...array_values( $names ) ),
+		);
 	}
-	return $added;
+	$labels = shreiber_clean_labels( $labels );
+	if ( $labels !== $before ) {
+		update_option( SHREIBER_LABELS, $labels );
+	}
+	return count( $groups );
 }

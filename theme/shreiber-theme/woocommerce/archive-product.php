@@ -30,7 +30,7 @@ get_header( 'shop' );
 			<?php woocommerce_breadcrumb(); ?>
 			<h1 class="band__title"><?php echo esc_html( shreiber_listing_title() ); ?></h1>
 		</div>
-		<?php shreiber_image( $shreiber_banner, 'band__image', '(max-width: 767px) 50vw, 640px' ); ?>
+		<?php shreiber_image( $shreiber_banner, 'band__image', '(max-width: 767px) 50vw, (max-width: 1024px) 40vw, 30vw' ); ?>
 	</div>
 </div>
 <?php
