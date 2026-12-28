@@ -51,40 +51,35 @@ function shreiber_asset( string $type, string $name ): ?array {
  * Brand font files. They are licensed to the client and already sit in the site's uploads,
  * so they are not kept in this repository.
  *
- * @return array<int, array{family: string, weight: int, url: string, preload: bool}>
+ * @return array<int, array{family: string, weight: int, url: string}>
  */
 function shreiber_fonts(): array {
 	$base  = content_url( 'uploads/2025/09/' );
 	$fonts = array(
 		array(
-			'family'  => 'Almoni Tzar',
-			'weight'  => 400,
-			'url'     => $base . 'almoni-tzar-regular-aaa.woff2',
-			'preload' => false,
+			'family' => 'Almoni Tzar',
+			'weight' => 400,
+			'url'    => $base . 'almoni-tzar-regular-aaa.woff2',
 		),
 		array(
-			'family'  => 'Almoni Tzar',
-			'weight'  => 500,
-			'url'     => $base . 'almoni-tzar-medium-aaa.woff2',
-			'preload' => true,
+			'family' => 'Almoni Tzar',
+			'weight' => 500,
+			'url'    => $base . 'almoni-tzar-medium-aaa.woff2',
 		),
 		array(
-			'family'  => 'Almoni Tzar',
-			'weight'  => 600,
-			'url'     => $base . 'almoni-tzar-demibold-aaa.woff2',
-			'preload' => true,
+			'family' => 'Almoni Tzar',
+			'weight' => 600,
+			'url'    => $base . 'almoni-tzar-demibold-aaa.woff2',
 		),
 		array(
-			'family'  => 'Almoni Tzar',
-			'weight'  => 700,
-			'url'     => $base . 'almoni-tzar-bold-aaa.woff2',
-			'preload' => false,
+			'family' => 'Almoni Tzar',
+			'weight' => 700,
+			'url'    => $base . 'almoni-tzar-bold-aaa.woff2',
 		),
 		array(
-			'family'  => 'Ploni',
-			'weight'  => 600,
-			'url'     => $base . 'ploni-demibold-aaa.woff2',
-			'preload' => true,
+			'family' => 'Ploni',
+			'weight' => 600,
+			'url'    => $base . 'ploni-demibold-aaa.woff2',
 		),
 	);
 	/**
@@ -96,19 +91,8 @@ function shreiber_fonts(): array {
 }
 
 /**
- * Preload the fonts used above the fold.
- */
-function shreiber_preload_fonts(): void {
-	foreach ( shreiber_fonts() as $font ) {
-		if ( $font['preload'] ) {
-			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $font['url'] ) );
-		}
-	}
-}
-add_action( 'wp_head', 'shreiber_preload_fonts', 1 );
-
-/**
- * The @font-face rules, small enough to inline. The two "Fallback" families are system fonts
+ * The @font-face rules, small enough to inline. The files are not preloaded: they would take the
+ * line from the main image, and the page is measurably faster without that. The two "Fallback" families are system fonts
  * stretched to the brand fonts' measures, so the text does not move when the brand fonts arrive.
  */
 function shreiber_font_face_css(): string {
@@ -158,16 +142,3 @@ function shreiber_js_class(): void {
 	wp_print_inline_script_tag( 'document.documentElement.classList.add("js")' );
 }
 add_action( 'wp_head', 'shreiber_js_class', 0 );
-
-/**
- * Let the page show before jQuery is loaded, on pages where only plugins use it. WordPress keeps
- * the order, and goes back to loading it first when another script on the page cannot wait.
- */
-function shreiber_delay_jquery(): void {
-	if ( '1' !== shreiber_option( 'fast_scripts' ) || in_array( shreiber_bundle(), array( 'product', 'checkout' ), true ) ) {
-		return;
-	}
-	wp_script_add_data( 'jquery-core', 'strategy', 'defer' );
-	wp_script_add_data( 'jquery-migrate', 'strategy', 'defer' );
-}
-add_action( 'wp_enqueue_scripts', 'shreiber_delay_jquery', 999 );

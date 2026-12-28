@@ -52,16 +52,16 @@ function shreiber_address_fields( $fields ) {
 		),
 		'address_1'  => array(
 			'label'       => __( 'כתובת רחוב', 'shreiber-theme' ),
-			'placeholder' => '',
+			'placeholder' => __( 'שם רחוב', 'shreiber-theme' ),
 			'priority'    => 80,
 		),
 		'address_2'  => array(
 			'label'       => __( 'מספר בניין', 'shreiber-theme' ),
 			'label_class' => array(),
-			'placeholder' => '',
+			'placeholder' => __( 'מספר בניין', 'shreiber-theme' ),
 			'required'    => true,
 			'priority'    => 90,
-			'class'       => array( 'form-row-first', 'address-field' ),
+			'class'       => array( 'form-row-wide', 'address-field' ),
 		),
 		'phone'      => array(
 			'required' => true,
@@ -118,12 +118,12 @@ function shreiber_billing_fields( $fields ) {
 function shreiber_order_fields( $fields ) {
 	if ( isset( $fields['order']['order_comments'] ) ) {
 		$fields['order']['order_comments']['label']       = __( 'הערות למלקט', 'shreiber-theme' );
-		$fields['order']['order_comments']['placeholder'] = __( 'הערות מיוחדות למוצרים שהזמנתם', 'shreiber-theme' );
+		$fields['order']['order_comments']['placeholder'] = __( 'הערות אלו יופיעו למלקט - במידה ויש לכם הערות מיוחדות למוצרים שהזמנתם אנא ציינו פה', 'shreiber-theme' );
 	}
 	$fields['order']['order_information_customer'] = array(
 		'type'        => 'textarea',
 		'label'       => shreiber_extra_fields()['order_information_customer'],
-		'placeholder' => __( 'התוכן יופיע לשליח על גבי החבילה', 'shreiber-theme' ),
+		'placeholder' => __( 'הערות מיוחדות בנוגע למשלוח יש להזין כאן - התוכן יופיע לשליח על גבי החבילה', 'shreiber-theme' ),
 		'class'       => array( 'notes' ),
 		'priority'    => 20,
 	);

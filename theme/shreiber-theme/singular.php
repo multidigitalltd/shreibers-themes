@@ -14,8 +14,12 @@ while ( have_posts() ) :
 	$shreiber_text = ! $shreiber_flow && ! has_shortcode( $post->post_content, 'shreiber_form' ) && ! has_shortcode( $post->post_content, 'shreiber_stores' ) && ! has_block( 'group' ) && ! has_block( 'columns' ) && ! has_shortcode( $post->post_content, 'products' );
 	?>
 	<article <?php post_class( 'container entry' . ( $shreiber_text ? ' entry--text' : '' ) ); ?>>
-		<h1><?php the_title(); ?></h1>
 		<?php
+		if ( $shreiber_flow && shreiber_is_checkout_form() ) {
+			shreiber_checkout_head();
+		} else {
+			the_title( '<h1>', '</h1>' );
+		}
 		if ( is_singular( 'post' ) ) {
 			echo '<p class="entry__date"><time datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time> · ' . esc_html( shreiber_reading_time( get_the_ID() ) ) . '</p>';
 			the_post_thumbnail(

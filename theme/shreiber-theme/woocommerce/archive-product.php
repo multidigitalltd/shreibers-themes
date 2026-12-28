@@ -37,12 +37,40 @@ get_header( 'shop' );
 do_action( 'woocommerce_before_main_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
 do_action( 'woocommerce_shop_loop_header' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
 
+?>
+<div data-listing>
+	<div class="listing-bar">
+		<?php shreiber_brand_heading( shreiber_listing_title() ); ?>
+		<label class="listing__order">
+			<span class="screen-reader-text"><?php esc_html_e( 'מיין לפי', 'shreiber-theme' ); ?></span>
+			<select name="orderby" form="filters">
+				<option value=""><?php esc_html_e( 'מיין לפי', 'shreiber-theme' ); ?></option>
+				<?php
+				foreach ( array(
+					'price'      => __( 'מהזול ליקר', 'shreiber-theme' ),
+					'price-desc' => __( 'מהיקר לזול', 'shreiber-theme' ),
+					'date'       => __( 'מהחדש לישן', 'shreiber-theme' ),
+					'date-asc'   => __( 'מהישן לחדש', 'shreiber-theme' ),
+					'title'      => __( "מא'-ת'", 'shreiber-theme' ),
+					'title-desc' => __( "מת'-א'", 'shreiber-theme' ),
+				) as $shreiber_key => $shreiber_label ) {
+					echo '<option value="' . esc_attr( $shreiber_key ) . '"' . selected( $shreiber_order, $shreiber_key, false ) . '>' . esc_html( $shreiber_label ) . '</option>';
+				}
+				?>
+			</select>
+		</label>
+	</div>
+<?php
 // Only on the first page, so that the text belongs to one address.
-if ( $shreiber_term && 1 === $shreiber_page && '' !== $shreiber_term->description ) {
-	echo '<div class="listing-intro">' . wp_kses_post( wc_format_content( $shreiber_term->description ) ) . '</div>';
+$shreiber_intro = $shreiber_term ? $shreiber_term->description : '';
+if ( is_shop() && ! is_search() && ! shreiber_current_deal() ) {
+	$shreiber_intro = (string) get_queried_object()?->description;
+}
+if ( 1 === $shreiber_page && '' !== trim( $shreiber_intro ) ) {
+	echo '<div class="listing-intro">' . wp_kses_post( wc_format_content( $shreiber_intro ) ) . '</div>';
 }
 ?>
-<div class="listing" data-listing>
+<div class="listing">
 	<div class="filters">
 		<?php if ( $shreiber_groups || $shreiber_facets['max'] > $shreiber_facets['min'] ) : ?>
 			<button class="filters__toggle" type="button" aria-expanded="false" aria-controls="filters" data-filters-toggle>
@@ -63,7 +91,7 @@ if ( $shreiber_term && 1 === $shreiber_page && '' !== $shreiber_term->descriptio
 					<legend><?php echo esc_html( $shreiber_group['label'] ); ?></legend>
 					<div class="filters__choices">
 						<?php foreach ( $shreiber_group['choices'] as $shreiber_choice ) : ?>
-							<label class="check">
+							<label class="check"<?php echo empty( $shreiber_choice['depth'] ) ? '' : ' style="--depth:' . absint( $shreiber_choice['depth'] ) . '"'; ?>>
 								<input type="checkbox" name="<?php echo esc_attr( $shreiber_group['name'] ); ?>[]" value="<?php echo esc_attr( $shreiber_choice['value'] ); ?>"<?php checked( $shreiber_choice['checked'] ); ?>>
 								<?php if ( '' !== $shreiber_choice['color'] ) : ?>
 									<i class="check__color" style="--swatch:<?php echo esc_attr( $shreiber_choice['color'] ); ?>"></i>
@@ -92,45 +120,24 @@ if ( $shreiber_term && 1 === $shreiber_page && '' !== $shreiber_term->descriptio
 		</form>
 	</div>
 	<div class="listing__main">
-		<h2 class="screen-reader-text"><?php esc_html_e( 'מוצרים', 'shreiber-theme' ); ?></h2>
-		<div class="listing__bar">
-			<div class="listing__count" role="status" data-status>
-				<p>
-					<?php
-					echo esc_html(
-						sprintf(
-							/* translators: %s: number of products. */
-							_n( 'מוצר אחד', '%s מוצרים', $shreiber_total, 'shreiber-theme' ), // phpcs:ignore WordPress.WP.I18n.MissingSingularPlaceholder -- Hebrew writes one in words.
-							number_format_i18n( $shreiber_total )
-						)
-					);
-					?>
-				</p>
-			</div>
-			<span data-clear>
-				<?php if ( shreiber_is_filtered() ) : ?>
-					<a href="<?php echo esc_url( is_search() ? get_search_link() . '&post_type=product' : $shreiber_action ); ?>"><?php esc_html_e( 'ניקוי הסינון', 'shreiber-theme' ); ?></a>
-				<?php endif; ?>
-			</span>
-			<label class="listing__order">
-				<span class="screen-reader-text"><?php esc_html_e( 'מיין לפי', 'shreiber-theme' ); ?></span>
-				<select name="orderby" form="filters">
-					<option value=""><?php esc_html_e( 'מיין לפי', 'shreiber-theme' ); ?></option>
-					<?php
-					foreach ( array(
-						'price'      => __( 'מהזול ליקר', 'shreiber-theme' ),
-						'price-desc' => __( 'מהיקר לזול', 'shreiber-theme' ),
-						'date'       => __( 'מהחדש לישן', 'shreiber-theme' ),
-						'date-asc'   => __( 'מהישן לחדש', 'shreiber-theme' ),
-						'title'      => __( "מא'-ת'", 'shreiber-theme' ),
-						'title-desc' => __( "מת'-א'", 'shreiber-theme' ),
-					) as $shreiber_key => $shreiber_label ) {
-						echo '<option value="' . esc_attr( $shreiber_key ) . '"' . selected( $shreiber_order, $shreiber_key, false ) . '>' . esc_html( $shreiber_label ) . '</option>';
-					}
-					?>
-				</select>
-			</label>
+		<div class="screen-reader-text" role="status" data-status>
+			<p>
+				<?php
+				echo esc_html(
+					sprintf(
+						/* translators: %s: number of products. */
+						_n( 'מוצר אחד', '%s מוצרים', $shreiber_total, 'shreiber-theme' ), // phpcs:ignore WordPress.WP.I18n.MissingSingularPlaceholder -- Hebrew writes one in words.
+						number_format_i18n( $shreiber_total )
+					)
+				);
+				?>
+			</p>
 		</div>
+		<p class="listing__clear" data-clear>
+			<?php if ( shreiber_is_filtered() ) : ?>
+				<a href="<?php echo esc_url( is_search() ? get_search_link() . '&post_type=product' : $shreiber_action ); ?>"><?php esc_html_e( 'ניקוי הסינון', 'shreiber-theme' ); ?></a>
+			<?php endif; ?>
+		</p>
 		<?php do_action( 'woocommerce_before_shop_loop' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?>
 		<div data-results>
 			<?php if ( have_posts() ) : ?>
@@ -181,6 +188,7 @@ if ( $shreiber_term && 1 === $shreiber_page && '' !== $shreiber_term->descriptio
 		</div>
 		<?php do_action( 'woocommerce_after_shop_loop' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?>
 	</div>
+</div>
 </div>
 <?php
 if ( $shreiber_term && 1 === $shreiber_page ) {

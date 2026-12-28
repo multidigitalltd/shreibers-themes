@@ -38,6 +38,7 @@ $shreiber_total = count( $shreiber_images );
 						)
 					);
 					?>
+					<span class="gallery__zoom"><?php shreiber_icon( 'search', 18 ); ?></span>
 					<span class="screen-reader-text"><?php esc_html_e( 'הגדלת התמונה', 'shreiber-theme' ); ?></span>
 				</a>
 			</li>

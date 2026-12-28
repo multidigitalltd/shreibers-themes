@@ -61,3 +61,44 @@ document.addEventListener('change', (event) => {
   line.querySelector('span').textContent = time;
   if ('priced' in select.dataset) withJQuery(($) => $(document.body).trigger('update_checkout'));
 });
+
+/** The coupon box inside the order. WooCommerce checks the code and the order is drawn again. */
+const coupon = document.querySelector('.coupon-box');
+if (coupon) {
+  const open = coupon.querySelector('[aria-controls]');
+  const form = document.getElementById('coupon-box-form');
+  const input = form.querySelector('input');
+  const button = form.querySelector('[data-apply]');
+  const answer = form.querySelector('[role="status"]');
+  const send = async () => {
+    const settings = window.wc_checkout_params;
+    if (!settings || button.disabled || !input.value.trim()) return;
+    button.disabled = true;
+    answer.innerHTML = '';
+    try {
+      const response = await fetch(settings.wc_ajax_url.replace('%%endpoint%%', 'apply_coupon'), {
+        method: 'POST',
+        body: new URLSearchParams({ security: settings.apply_coupon_nonce, coupon_code: input.value.trim(), billing_email: document.getElementById('billing_email')?.value || '' }),
+      });
+      answer.innerHTML = await response.text();
+      if (!answer.querySelector('.woocommerce-error, .is-error')) input.value = '';
+      withJQuery(($) => $(document.body).trigger('applied_coupon_in_checkout', ['']).trigger('update_checkout', { update_shipping_method: false }));
+    } finally {
+      button.disabled = false;
+    }
+  };
+  open.addEventListener('keydown', (event) => { if (event.key === ' ') { event.preventDefault(); open.click(); } });
+  open.addEventListener('click', (event) => {
+    event.preventDefault();
+    form.hidden = !form.hidden;
+    open.setAttribute('aria-expanded', String(!form.hidden));
+    if (!form.hidden) input.focus();
+  });
+  button.addEventListener('click', send);
+  // Enter would send the whole order.
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    send();
+  });
+}

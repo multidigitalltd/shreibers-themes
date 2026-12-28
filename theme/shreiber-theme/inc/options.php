@@ -79,8 +79,14 @@ function shreiber_header_fields(): array {
 		),
 		'fast_scripts'      => array(
 			'type'    => 'checkbox',
-			'label'   => __( 'טעינה מהירה של jQuery בעמוד הבית, בקטגוריות ובעמודי תוכן', 'shreiber-theme' ),
-			'help'    => __( 'אם תוסף חיצוני מפסיק לעבוד בעמודים אלה, אפשר לבטל.', 'shreiber-theme' ),
+			'label'   => __( 'העמוד מוצג לפני הסקריפטים של התוספים', 'shreiber-theme' ),
+			'help'    => __( 'הם נטענים בתנועה, בנגיעה או בגלילה הראשונה, ולכל המאוחר אחרי 5 שניות. לא חל על הסל, התשלום והחשבון. אם תוסף מפסיק לעבוד, אפשר לבטל.', 'shreiber-theme' ),
+			'default' => '1',
+		),
+		'webp'              => array(
+			'type'    => 'checkbox',
+			'label'   => __( 'תמונות קלות (WebP)', 'shreiber-theme' ),
+			'help'    => __( 'לכל תמונה שמוצגת באתר נוצר ברקע עותק קל, לצד המקור. המקור לא משתנה.', 'shreiber-theme' ),
 			'default' => '1',
 		),
 		'cookies_text'      => array(

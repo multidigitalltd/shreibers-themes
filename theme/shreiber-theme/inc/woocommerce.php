@@ -109,14 +109,6 @@ add_action( 'woocommerce_checkout_after_customer_details', 'shreiber_checkout_cl
 add_action( 'woocommerce_checkout_after_order_review', 'shreiber_checkout_close', 999 );
 
 /**
- * The coupon question. Without the hidden label of WooCommerce, which differs from the visible words.
- */
-function shreiber_coupon_question(): string {
-	return esc_html__( 'יש לך קופון?', 'shreiber-theme' ) . ' <a href="#" role="button" class="showcoupon" aria-controls="woocommerce-checkout-form-coupon" aria-expanded="false">' . esc_html__( 'לחץ כאן כדי להזין את קוד הקופון שלך', 'shreiber-theme' ) . '</a>';
-}
-add_filter( 'woocommerce_checkout_coupon_message', 'shreiber_coupon_question' );
-
-/**
  * Use the browser's own country list, which is lighter and works with a keyboard and a screen
  * reader. A plugin that needs WooCommerce's list still loads it.
  */
@@ -134,7 +126,7 @@ add_action( 'wp_enqueue_scripts', 'shreiber_plain_selects', 100 );
 function shreiber_cart_background(): void {
 	$file = 'uploads/2019/08/4.jpg';
 	if ( is_cart() && is_readable( WP_CONTENT_DIR . '/' . $file ) ) {
-		wp_add_inline_style( 'shreiber-checkout', '.woocommerce-cart .site-main{background:url("' . esc_url( content_url( $file ) ) . '") center/600px}' );
+		wp_add_inline_style( 'shreiber-checkout', '.woocommerce-cart .site-main{background:linear-gradient(rgb(255 255 255/.5) 0 0),url("' . esc_url( content_url( $file ) ) . '")}' );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'shreiber_cart_background', 20 );

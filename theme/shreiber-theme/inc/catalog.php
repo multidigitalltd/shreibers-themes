@@ -225,26 +225,30 @@ function shreiber_facets(): array {
 function shreiber_category_choices( array $counts ): array {
 	$parent_id = is_product_category() ? get_queried_object_id() : 0;
 	$chosen    = shreiber_chosen_categories();
-	$terms     = get_terms(
-		array(
-			'taxonomy' => 'product_cat',
-			'parent'   => $parent_id,
-			'exclude'  => $parent_id ? array() : array( (int) get_option( 'default_product_cat' ) ),
-		)
-	);
-	$choices   = array();
+	$terms     = get_terms( array( 'taxonomy' => 'product_cat' ) );
+	$children  = array();
 	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
-		$branch = array_merge( array( $term->term_id ), get_term_children( $term->term_id, 'product_cat' ) );
-		if ( array_intersect_key( $counts, array_flip( $branch ) ) ) {
-			$choices[] = array(
-				'value'   => (string) $term->term_id,
-				'label'   => $term->name,
-				'color'   => '',
-				'checked' => in_array( $term->term_id, $chosen, true ),
-			);
-		}
+		$children[ $term->parent ][] = $term;
 	}
-	return $choices;
+	$default = (int) get_option( 'default_product_cat' );
+	$list    = static function ( int $parent_id, int $depth ) use ( &$list, $children, $counts, $chosen, $default ): array {
+		$choices = array();
+		foreach ( $children[ $parent_id ] ?? array() as $term ) {
+			$below = $list( $term->term_id, $depth + 1 );
+			if ( $term->term_id !== $default && ( $below || isset( $counts[ $term->term_id ] ) ) ) {
+				$choices[] = array(
+					'value'   => (string) $term->term_id,
+					'label'   => $term->name,
+					'color'   => '',
+					'depth'   => $depth,
+					'checked' => in_array( $term->term_id, $chosen, true ),
+				);
+				$choices   = array_merge( $choices, $below );
+			}
+		}
+		return $choices;
+	};
+	return $list( $parent_id, 0 );
 }
 
 /**

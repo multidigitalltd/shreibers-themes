@@ -12,8 +12,8 @@ export default (run) => {
     run(window.jQuery);
   };
   go();
-  // The last one is sent by LiteSpeed Cache after the scripts it held back.
-  ['DOMContentLoaded', 'DOMContentLiteSpeedLoaded'].forEach((name) => document.addEventListener(name, go));
+  // The last two are sent by LiteSpeed Cache and by later.js after the scripts they held back.
+  ['DOMContentLoaded', 'DOMContentLiteSpeedLoaded', 'shreiber:scripts'].forEach((name) => document.addEventListener(name, go));
   window.addEventListener('load', go);
   window.addEventListener('DOMContentLiteSpeedLoaded', go);
 };

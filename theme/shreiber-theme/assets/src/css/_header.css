@@ -24,7 +24,7 @@
   .round .icon { width: 22px; }
 }
 @media (max-width: 1024px) {
-  .masthead { grid-template: "club club" auto "logo icons" auto "search burger" auto / 1fr auto; gap: 8px 20px; padding-top: 0; }
+  .masthead { grid-template: "club club" auto "logo icons" auto "search burger" auto / 1fr auto; gap: 8px 20px; padding-block: 0 6px; }
   .club { grid-area: club; margin-inline: calc(-1 * var(--gutter)); padding: 8px; border-radius: 0; font: 500 23px/28px var(--font-display); text-align: center; }
   .masthead .logo { grid-area: logo; }
   .masthead .logo img { width: 174px; }
