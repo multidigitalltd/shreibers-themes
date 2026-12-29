@@ -70,3 +70,22 @@ add_action( 'template_redirect', 'shreiber_own_templates', 999 );
 // The old snippet for plus and minus buttons, while it is still active: the theme has its own.
 remove_action( 'woocommerce_before_quantity_input_field', 'display_quantity_minus' );
 remove_action( 'woocommerce_after_quantity_input_field', 'display_quantity_plus' );
+
+/**
+ * Point a share image that Yoast SEO remembers on a former address of the site at this one.
+ * Only when the same file is in the uploads here, so an outside image stays as it is.
+ *
+ * @param mixed $url Address of the image.
+ */
+function shreiber_share_image( $url ) {
+	if ( ! is_string( $url ) || ! preg_match( '#^https?://([^/]+)/wp-content/uploads/([^?\#]+)#i', $url, $part ) ) {
+		return $url;
+	}
+	$uploads = wp_get_upload_dir();
+	if ( strtolower( $part[1] ) === strtolower( (string) wp_parse_url( $uploads['baseurl'], PHP_URL_HOST ) ) || 0 !== validate_file( rawurldecode( $part[2] ) ) || ! is_file( $uploads['basedir'] . '/' . rawurldecode( $part[2] ) ) ) {
+		return $url;
+	}
+	return $uploads['baseurl'] . '/' . $part[2];
+}
+add_filter( 'wpseo_opengraph_image', 'shreiber_share_image' );
+add_filter( 'wpseo_twitter_image', 'shreiber_share_image' );
