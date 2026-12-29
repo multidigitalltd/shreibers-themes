@@ -40,6 +40,7 @@ function shreiber_plugin_plan(): array {
 		'atr-street-by-city-israel-1.0.1'                => array( 'off', __( 'הצעות לעיר ולרחוב בתבנית', 'shreiber-theme' ) ),
 		'atr-street-by-city-israel'                      => array( 'off', __( 'הצעות לעיר ולרחוב בתבנית', 'shreiber-theme' ) ),
 		'woo-checkout-field-editor-pro'                  => array( 'check', __( 'אותם שדות, באותם שמות, קיימים בתבנית. לכבות ולבדוק הזמנה עם Priority והמשלוחים', 'shreiber-theme' ) ),
+		'wps-hide-login'                                 => array( 'off', __( 'כתובת הכניסה בתבנית: הגדרות, כללי', 'shreiber-theme' ) ),
 	);
 }
 
