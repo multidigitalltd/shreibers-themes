@@ -102,6 +102,17 @@
 .entry .checkout-side .wc-order-upsales-wrapper .order-upsale-item > .order-upsale-qty { display: block; grid-column: 2; width: 72px; margin: 12px 0 0; padding: 0; }
 .checkout-side .order-upsale-item:has(.order-upsale-variations) > .order-upsale-btn { grid-column: 3; align-self: end; }
 
+.checkout-side .wc-order-upsales-wrapper { container-type: inline-size; }
+@container (max-width: 560px) {
+  .checkout-side .wc-order-upsales-wrapper .order-upsale-image img { width: 72px; height: 72px; }
+  .checkout-side .order-upsale-item > *, .checkout-side .order-upsale-item > .order-upsale-body, .checkout-side .order-upsale-item > .order-upsale-btn { grid-column: 1 / -1; }
+  .checkout-side .order-upsale-item > .order-upsale-btn { max-width: none; margin-top: 10px; }
+  .checkout-side .order-upsale-item:has(.order-upsale-variations) > .order-upsale-btn { grid-column: 2 / -1; }
+  .checkout-side .order-upsale-item > .order-upsale-variations { grid-column: 1 / -1; }
+  .entry .checkout-side .wc-order-upsales-wrapper .order-upsale-item > .order-upsale-qty { grid-column: 1; }
+  .checkout-side .order-upsale-item:has(.order-upsale-variations) { grid-template-columns: 72px minmax(0, 1fr) auto; }
+}
+
 /* Payment. */
 .woocommerce .checkout-side #payment { padding: 24px 30px 28px; }
 .checkout-side #payment .payment_methods li > label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--green); font: 700 24px/30px var(--font-display); }
@@ -127,21 +138,6 @@
 .woocommerce .checkout-side #payment #place_order { height: 62px; margin-top: 12px; border-radius: 100px; background: var(--lime); color: #14271c; font-size: 28px; transition: background-color .15s, color .15s; }
 .woocommerce .checkout-side #payment #place_order:is(:hover, :focus-visible) { background: var(--green); color: var(--white); }
 
-/* Side by side: the offers stand under the form, so the payment follows the order at once. */
-@media (min-width: 1000px) {
-  form.woocommerce-checkout { grid-template-rows: auto auto auto auto auto 1fr auto; }
-  form.woocommerce-checkout > .checkout-main { grid-area: 2 / 1 / 7 / 2; }
-  form.woocommerce-checkout > :not(.checkout-main, .checkout-side) { grid-row: 1; }
-  form.woocommerce-checkout > .checkout-side, .checkout-side > #order_review { display: contents; }
-  .checkout-side > *, .checkout-side > #order_review > * { grid-column: 2; }
-  .entry .checkout-side > #order_review_heading { position: relative; inset: auto; grid-area: 2 / 2; align-self: start; margin: 24px 30px 0; }
-  .checkout-side > #order_review > table { grid-row: 2; }
-  .checkout-side > #order_review > .coupon-box { grid-row: 3; }
-  .checkout-side > #order_review > #gifta_coupon_section { grid-row: 4; }
-  .checkout-side > #order_review > .payment-note { grid-row: 5; }
-  .woocommerce .checkout-side > #order_review > #payment { grid-row: 6 / 8; align-self: start; }
-  .checkout-side > #order_review > .wc-order-upsales-wrapper { grid-area: 7 / 1; margin: 24px 0 0; }
-}
 @media (min-width: 1601px) {
   .entry .pay-head__title { margin-top: 48px; padding-bottom: 74px; }
   .entry .promises { gap: 56px; margin: 36px 0; font-size: 28px; line-height: 44px; }
@@ -170,12 +166,5 @@
   .checkout-side #gifta_coupon_section { margin-bottom: 0 !important; }
   .entry .payment-note { margin: 10px 0 16px; padding: 0 20px; }
   .checkout-side .wc-order-upsales-wrapper { margin-bottom: 16px; padding: 20px 20px 6px; }
-  .checkout-side .wc-order-upsales-wrapper .order-upsale-image img { width: 72px; height: 72px; }
-  .checkout-side .order-upsale-item > *, .checkout-side .order-upsale-item > .order-upsale-body, .checkout-side .order-upsale-item > .order-upsale-btn { grid-column: 1 / -1; }
-  .checkout-side .order-upsale-item > .order-upsale-btn { max-width: none; margin-top: 10px; }
-  .checkout-side .order-upsale-item:has(.order-upsale-variations) > .order-upsale-btn { grid-column: 2 / -1; }
-  .checkout-side .order-upsale-item > .order-upsale-variations { grid-column: 1 / -1; }
-  .entry .checkout-side .wc-order-upsales-wrapper .order-upsale-item > .order-upsale-qty { grid-column: 1; }
-  .checkout-side .order-upsale-item:has(.order-upsale-variations) { grid-template-columns: 72px minmax(0, 1fr) auto; }
   .woocommerce .checkout-side #payment { padding: 20px 20px 24px; }
 }
