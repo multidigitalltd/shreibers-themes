@@ -12,6 +12,9 @@
 defined( 'ABSPATH' ) || exit;
 
 const SHREIBER_WEBP_QUEUE = 'shreiber_webp_queue';
+// Ending of the mark beside an image that WebP does not make lighter. It must not be ".webp": LiteSpeed
+// Cache shows any file with that ending in place of the image.
+const SHREIBER_WEBP_NONE = '.webp-none';
 
 /**
  * Whether the copies are on.
@@ -43,10 +46,12 @@ function shreiber_light_images( string $html ): string {
 			if ( str_contains( $file, '..' ) ) {
 				return $url;
 			}
-			if ( ! file_exists( $copy ) ) {
-				$missing[] = $file;
-			} elseif ( filesize( $copy ) ) { // An empty file marks an image that WebP does not make lighter.
+			if ( file_exists( $copy ) && ! filesize( $copy ) ) {
+				shreiber_webp_mark( $copy );
+			} elseif ( file_exists( $copy ) ) {
 				$known[ $url ] = $url . '.webp';
+			} elseif ( ! file_exists( $dir . $file . SHREIBER_WEBP_NONE ) ) {
+				$missing[] = $file;
 			}
 		}
 		return $known[ $url ];
@@ -113,13 +118,39 @@ function shreiber_webp_make(): void {
 add_action( 'shreiber_webp_make', 'shreiber_webp_make' );
 
 /**
- * Make the light copy of one image. An empty file is left when there is no gain.
+ * Leave a mark that an image has no light copy, in place of an empty or a heavy one.
+ *
+ * @param string $copy File of the copy.
+ */
+function shreiber_webp_mark( string $copy ): void {
+	if ( file_exists( $copy ) ) {
+		wp_delete_file( $copy );
+	}
+	file_put_contents( substr( $copy, 0, -5 ) . SHREIBER_WEBP_NONE, '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- An empty mark beside the image, without asking for FTP details.
+}
+
+/**
+ * Replace the empty copies that versions before 1.0.0 left as marks, anywhere in the uploads.
+ */
+function shreiber_webp_tidy(): void {
+	$files = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( wp_get_upload_dir()['basedir'], FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::LEAVES_ONLY, RecursiveIteratorIterator::CATCH_GET_CHILD );
+	foreach ( $files as $file ) {
+		if ( preg_match( '#\.(?:jpe?g|png)\.webp$#i', $file->getFilename() ) && $file->isFile() && ! $file->getSize() ) {
+			shreiber_webp_mark( $file->getPathname() );
+		}
+	}
+	shreiber_purge_cache();
+}
+add_action( 'shreiber_webp_tidy', 'shreiber_webp_tidy' );
+
+/**
+ * Make the light copy of one image. A mark is left when there is no gain.
  *
  * @param string $path Image file.
  */
 function shreiber_webp_copy( string $path ): void {
 	$copy = $path . '.webp';
-	if ( ! is_file( $path ) || file_exists( $copy ) || ! wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+	if ( ! is_file( $path ) || file_exists( $copy ) || file_exists( $path . SHREIBER_WEBP_NONE ) || ! wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
 		return;
 	}
 	$size  = (int) filesize( $path );
@@ -133,7 +164,7 @@ function shreiber_webp_copy( string $path ): void {
 	}
 	clearstatcache();
 	if ( ! is_array( $saved ) || ! is_file( $copy ) || filesize( $copy ) >= $size * 0.95 ) {
-		file_put_contents( $copy, '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- An empty mark beside the image, without asking for FTP details.
+		shreiber_webp_mark( $copy );
 	}
 }
 
@@ -143,8 +174,12 @@ function shreiber_webp_copy( string $path ): void {
  * @param string $path Image file.
  */
 function shreiber_webp_delete( $path ) {
-	if ( is_string( $path ) && preg_match( '#\.(jpe?g|png)$#i', $path ) && is_file( $path . '.webp' ) ) {
-		wp_delete_file_from_directory( $path . '.webp', wp_get_upload_dir()['basedir'] );
+	if ( is_string( $path ) && preg_match( '#\.(jpe?g|png)$#i', $path ) ) {
+		foreach ( array( '.webp', SHREIBER_WEBP_NONE ) as $end ) {
+			if ( is_file( $path . $end ) ) {
+				wp_delete_file_from_directory( $path . $end, wp_get_upload_dir()['basedir'] );
+			}
+		}
 	}
 	return $path;
 }

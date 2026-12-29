@@ -71,27 +71,17 @@ function shreiber_purge_cache(): void {
 }
 
 /**
- * Once after the theme is activated or updated, on whichever page is opened first: bring the
- * saved homepage up to date, and clear the cache so no visitor gets a page with the previous design.
+ * Once after the theme is activated or updated, on whichever page is opened first: clear the
+ * cache, so no visitor gets a page with the previous design.
  */
 function shreiber_purge_after_update(): void {
 	// The command line cannot ask the server to clear its pages.
 	if ( SHREIBER_VERSION === get_option( 'shreiber_version' ) || 'cli' === PHP_SAPI ) {
 		return;
 	}
-	if ( (int) get_option( 'shreiber_home_version' ) < SHREIBER_HOME_VERSION ) {
-		require_once SHREIBER_DIR . '/inc/admin/home-import.php';
-		require_once SHREIBER_DIR . '/inc/admin/panel.php';
-		if ( class_exists( 'WooCommerce' ) ) {
-			require_once SHREIBER_DIR . '/inc/admin/product-labels.php';
-		}
-		shreiber_upgrade_home();
-	}
 	update_option( 'shreiber_version', SHREIBER_VERSION, true );
-	// Labels that an earlier version imported with a code, such as new_product, for their text.
-	if ( class_exists( 'WooCommerce' ) && array_filter( shreiber_label_rules(), 'shreiber_label_is_code' ) ) {
-		require_once SHREIBER_DIR . '/inc/admin/product-labels.php';
-		shreiber_import_labels();
+	if ( ! wp_next_scheduled( 'shreiber_webp_tidy' ) ) {
+		wp_schedule_single_event( time(), 'shreiber_webp_tidy' );
 	}
 	shreiber_purge_cache();
 }

@@ -94,15 +94,6 @@ function shreiber_deals_notice(): void {
 	} elseif ( 'error' === $status ) {
 		echo '<div class="notice notice-error"><p>' . esc_html__( 'השמירה נכשלה. כדאי לרענן את העמוד ולנסות שוב.', 'shreiber-theme' ) . '</p></div>';
 	}
-	$report = 'imported' === $status ? get_transient( 'shreiber_deal_import' ) : false;
-	if ( is_array( $report ) ) {
-		/* translators: %d: number of deals. */
-		echo '<div class="notice notice-' . ( $report['notes'] ? 'warning' : 'success' ) . '"><p>' . esc_html( sprintf( __( 'יובאו %d מבצעים.', 'shreiber-theme' ), $report['added'] ) ) . '</p>';
-		if ( $report['notes'] ) {
-			echo '<ul style="list-style:disc;padding-inline-start:20px"><li>' . implode( '</li><li>', array_map( 'esc_html', $report['notes'] ) ) . '</li></ul>';
-		}
-		echo '</div>';
-	}
 	if ( shreiber_deals_paused() ) {
 		echo '<div class="notice notice-warning"><p>' . esc_html__( 'התוסף Discount Rules עדיין פעיל, ולכן המבצעים כאן ממתינים: כך לקוח לא יקבל הנחה כפולה. הם יתחילו לפעול מיד כשמכבים את התוסף.', 'shreiber-theme' ) . '</p></div>';
 	}
@@ -129,20 +120,6 @@ function shreiber_deals_page(): void {
 				<button class="button button-primary button-hero"><?php esc_html_e( 'שמירת השינויים', 'shreiber-theme' ); ?></button>
 				<span class="shr-bar__state" role="status" data-state></span>
 			</div>
-		</form>
-		<form class="shr-card shr-tools" method="post" action="<?php echo esc_url( $action ); ?>" enctype="multipart/form-data">
-			<h2><?php esc_html_e( 'ייבוא מ-Discount Rules', 'shreiber-theme' ); ?></h2>
-			<p><?php esc_html_e( 'מוסיף את המבצעים מהתוסף הקודם. מבצע שכבר יובא לא נוסף שוב. כדאי לשמור שינויים לפני הייבוא.', 'shreiber-theme' ); ?></p>
-			<input type="hidden" name="action" value="shreiber_import_deals">
-			<?php wp_nonce_field( 'shreiber_import_deals' ); ?>
-			<?php if ( shreiber_has_old_rules() ) : ?>
-				<p><button class="button" name="from" value="site"><?php esc_html_e( 'ייבוא ישיר מהאתר', 'shreiber-theme' ); ?></button></p>
-			<?php endif; ?>
-			<p>
-				<label for="shr-csv"><?php esc_html_e( 'או מקובץ ייצוא (CSV):', 'shreiber-theme' ); ?></label>
-				<input id="shr-csv" type="file" name="csv" accept=".csv,text/csv">
-				<button class="button" name="from" value="file"><?php esc_html_e( 'ייבוא מהקובץ', 'shreiber-theme' ); ?></button>
-			</p>
 		</form>
 	</div>
 	<?php

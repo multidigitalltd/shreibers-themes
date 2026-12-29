@@ -1,5 +1,5 @@
 .shr { max-width: 1100px; font-size: 14px; }
-.shr-card, .shr-import { margin: 20px 0; padding: 20px 24px; border: 1px solid #dcdcde; border-radius: 12px; background: #fff; }
+.shr-card { margin: 20px 0; padding: 20px 24px; border: 1px solid #dcdcde; border-radius: 12px; background: #fff; }
 .shr-card > h2 { margin-top: 0; font-size: 20px; }
 .shr-rows { margin: 0 0 12px; padding: 0; list-style: none; }
 .shr-row { position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; margin: 0 0 8px; padding: 10px 12px; border: 1px solid #c3c4c7; border-radius: 8px; background: #f6f7f7; }
@@ -41,7 +41,6 @@
 .shr-add { display: flex; gap: 8px; align-items: center; }
 .shr-bar { position: sticky; bottom: 0; z-index: 30; display: flex; gap: 12px; align-items: center; padding: 14px 0; background: #f0f0f1; }
 .shr-bar__state { color: #8a2424; font-weight: 600; }
-.shr-import { border-color: #93c63f; }
 
 @media (max-width: 782px) {
   .shr-fields, .shr-spots { grid-template-columns: minmax(0, 1fr); }

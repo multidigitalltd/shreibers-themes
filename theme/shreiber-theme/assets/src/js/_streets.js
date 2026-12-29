@@ -4,6 +4,8 @@
  * Nothing is loaded before the visitor enters the city or the street. The fields stay free text, so an
  * address that is not in the lists, or a list that does not answer, never stops an order.
  */
+import combo from './_combo.js';
+
 const API = 'https://data.gov.il/api/3/action/datastore_search';
 const CITIES = '5c78e9fa-c2e2-4771-93ff-7f400a12f7ba';
 const STREETS = 'a7296d1a-f8c9-4b70-96c2-6ebb4352f8e3';
@@ -26,24 +28,14 @@ const load = (key, resource, query) => {
   return loads[key];
 };
 
+const fields = new Map();
 const fill = (input, names) => {
-  const id = `${input.id}_list`;
-  let list = document.getElementById(id);
-  if (!list) {
-    list = document.createElement('datalist');
-    list.id = id;
-    input.after(list);
-    input.setAttribute('list', id);
-  }
-  list.replaceChildren(...[...new Set(names)].filter(Boolean).map((name) => {
-    const option = document.createElement('option');
-    option.value = name;
-    return option;
-  }));
+  fields.get(input)?.(names);
+  input.dataset.names = names.length;
 };
 
 const cities = async (input) => {
-  if (input.list?.options.length) return;
+  if (Number(input.dataset.names)) return;
   fill(input, (await load('cities', CITIES)).map((row) => clean(row[CITY])));
 };
 
@@ -51,7 +43,7 @@ const streets = async (city, input) => {
   const name = clean(city.value);
   if (input.dataset.city === name) return;
   input.dataset.city = name;
-  if (input.list) fill(input, []);
+  fill(input, []);
   if (!name) return;
   const rows = await load(`streets ${name}`, STREETS, { [CITY]: name });
   // Another city was chosen in the meantime.
@@ -67,8 +59,17 @@ export default () => {
     const street = document.getElementById(`${group}_address_1`);
     if (city?.type !== 'text' || !street) continue;
     // The previous plugin, while it is active, puts lists of its own.
-    const other = () => [city, street].some((input) => input.hasAttribute('list') && input.getAttribute('list') !== `${input.id}_list`);
-    const abroad = () => (document.getElementById(`${group}_country`)?.value || 'IL') !== 'IL';
+    const other = () => [city, street].some((input) => input.hasAttribute('list'));
+    if (other()) continue;
+    // Prepared before the visitor writes: moving a field in use would close the phone's keyboard.
+    [city, street].forEach((input) => fields.set(input, combo(input)));
+    const country = document.getElementById(`${group}_country`);
+    const abroad = () => (country?.value || 'IL') !== 'IL';
+    country?.addEventListener('change', () => {
+      if (!abroad()) return;
+      delete street.dataset.city;
+      [city, street].forEach((input) => fill(input, []));
+    });
     city.addEventListener('focus', () => { if (!other() && !abroad()) cities(city); });
     city.addEventListener('change', () => { if (!other() && !abroad()) streets(city, street); });
     street.addEventListener('focus', () => { if (!other() && !abroad()) streets(city, street); });

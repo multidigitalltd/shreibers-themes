@@ -168,3 +168,13 @@
   .checkout-side .wc-order-upsales-wrapper { margin-bottom: 16px; padding: 20px 20px 6px; }
   .woocommerce .checkout-side #payment { padding: 20px 20px 24px; }
 }
+
+/* Suggestions for the city and the street */
+.combo { position: relative; display: block; }
+.combo__ghost { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; border: 1px solid transparent; white-space: pre; pointer-events: none; }
+.combo__ghost > :first-child { visibility: hidden; }
+.combo__ghost > :last-child { color: #6b7a71; }
+.combo .combo__list { position: absolute; z-index: 30; inset-inline: 0; top: calc(100% + 6px); max-height: 274px; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #dfe7da; border-radius: 18px; background: var(--white); box-shadow: 0 12px 32px rgb(40 72 53 / 16%); list-style: none; }
+.combo__list li { display: block; margin: 0; padding: 10px 14px; border-radius: 12px; color: var(--green); font-size: 17px; line-height: 24px; cursor: pointer; }
+.combo__list li:hover, .combo__list li[aria-selected="true"] { background: #e9f4d9; }
+.combo__list [hidden], .combo__list[hidden] { display: none; }

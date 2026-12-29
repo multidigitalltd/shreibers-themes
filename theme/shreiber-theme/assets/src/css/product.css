@@ -53,6 +53,8 @@ div.product > .summary { grid-column: 2; grid-row: 1 / span 2; }
 .woocommerce-product-details__short-description p, .woocommerce-product-details__short-description ul { margin: 0 0 1em; }
 .woocommerce-product-details__short-description > :last-child, .woocommerce-product-details__short-description li:last-child > p { margin-bottom: 0; }
 .woocommerce-product-details__short-description ul { padding-inline-start: 39px; }
+/* Many descriptions were typed in italics. The Hebrew font has none, so the browser slants it. */
+.woocommerce-product-details__short-description :is(em, i, [style*="italic"]) { font-style: normal !important; }
 
 .variations { width: 100%; border-collapse: collapse; }
 .variations tr { display: grid; grid-template-columns: 70px 1fr; align-items: start; margin-bottom: 16px; }

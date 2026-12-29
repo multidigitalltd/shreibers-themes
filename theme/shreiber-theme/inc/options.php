@@ -13,8 +13,6 @@ defined( 'ABSPATH' ) || exit;
 const SHREIBER_OPTIONS = 'shreiber_options';
 const SHREIBER_HOME    = 'shreiber_home';
 
-// Raised when an imported homepage needs new details from inc/data/home.json.
-const SHREIBER_HOME_VERSION = 3;
 
 // Shop managers may use the theme's screens too, not only administrators.
 const SHREIBER_PANEL_CAP = 'manage_woocommerce';

@@ -56,6 +56,18 @@ function shreiber_deal_allowed( array $deal, array $coupons, int $sum ): bool {
 }
 
 /**
+ * Whether a code in a saved cart was left by the previous discount plugin: it carries the name of
+ * a deal, and there is no such coupon in the store.
+ *
+ * @param string $code Coupon code.
+ */
+function shreiber_is_old_deal_code( string $code ): bool {
+	static $names = null;
+	$names        = $names ?? array_map( static fn( $deal ) => wc_format_coupon_code( $deal['title'] ), shreiber_deals() );
+	return in_array( $code, $names, true ) && ! wc_get_coupon_id_by_code( $code );
+}
+
+/**
  * Work out the deals before the totals are calculated, and place their coupons.
  *
  * @param WC_Cart $cart Cart.
@@ -63,7 +75,7 @@ function shreiber_deal_allowed( array $deal, array $coupons, int $sum ): bool {
 function shreiber_place_deals( $cart ): void {
 	$session = WC()->session;
 	$before  = $session ? (array) $session->get( 'shreiber_deal_codes', array() ) : array();
-	$coupons = array_values( array_diff( $cart->applied_coupons, $before ) );
+	$coupons = array_values( array_filter( array_diff( $cart->applied_coupons, $before ), static fn( $code ) => ! shreiber_is_old_deal_code( (string) $code ) ) );
 	$lines   = array();
 	$sum     = 0;
 	foreach ( $cart->get_cart() as $key => $item ) {
@@ -106,6 +118,17 @@ function shreiber_place_deals( $cart ): void {
 	}
 }
 add_action( 'woocommerce_before_calculate_totals', 'shreiber_place_deals', 1000 );
+
+/**
+ * WooCommerce checks the coupons of a saved cart before it calculates the totals. The coupon of a
+ * deal is known only after the calculation, and without this the customer is told it was removed.
+ */
+function shreiber_deals_before_check(): void {
+	if ( WC()->cart && WC()->cart->applied_coupons && ! shreiber_cart_deals() ) {
+		WC()->cart->calculate_totals();
+	}
+}
+add_action( 'woocommerce_check_cart_items', 'shreiber_deals_before_check', 0 );
 
 /**
  * Register the coupon type. It is not offered on the coupon screen.

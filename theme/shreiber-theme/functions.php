@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHREIBER_VERSION', '0.13.1' );
+define( 'SHREIBER_VERSION', '1.0.0' );
 define( 'SHREIBER_DIR', get_template_directory() );
 define( 'SHREIBER_URI', get_template_directory_uri() );
 
@@ -38,7 +38,6 @@ if ( class_exists( 'WooCommerce' ) ) {
 		require SHREIBER_DIR . '/inc/admin/term-fields.php';
 		require SHREIBER_DIR . '/inc/admin/size-charts.php';
 		require SHREIBER_DIR . '/inc/admin/deals.php';
-		require SHREIBER_DIR . '/inc/admin/deals-import.php';
 		require SHREIBER_DIR . '/inc/admin/product-labels.php';
 		require SHREIBER_DIR . '/inc/admin/closure-form.php';
 	}
@@ -46,14 +45,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 
 if ( is_admin() ) {
 	require SHREIBER_DIR . '/inc/admin/menu-fields.php';
-	require SHREIBER_DIR . '/inc/admin/menu-import.php';
-	require SHREIBER_DIR . '/inc/admin/home-import.php';
 	require SHREIBER_DIR . '/inc/admin/panel.php';
-	require SHREIBER_DIR . '/inc/admin/old-code.php';
-	require SHREIBER_DIR . '/inc/admin/elementor-convert.php';
 	require SHREIBER_DIR . '/inc/admin/stores.php';
-	require SHREIBER_DIR . '/inc/admin/stores-import.php';
-	require SHREIBER_DIR . '/inc/admin/move.php';
-	require SHREIBER_DIR . '/inc/admin/import-all.php';
 	require SHREIBER_DIR . '/inc/admin/support-widget.php';
 }
