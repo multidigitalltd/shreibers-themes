@@ -29,7 +29,7 @@ $shreiber_enter = array( '', '', '', 'right', 'zoom', 'left', 'up', 'left' );
 						shreiber_image( $shreiber_item['image'], 'mosaic__image', '(max-width: 767px) 120vw, 42vw', $shreiber_item['title'] );
 					} else {
 						if ( '' !== $shreiber_script ) {
-							echo '<span class="mosaic__script" data-script="' . esc_attr( $shreiber_script ) . '" aria-hidden="true"></span>';
+							echo '<span class="mosaic__script"' . ( 'heart' === $shreiber_extra ? ' data-enter="left"' : '' ) . ' data-script="' . esc_attr( $shreiber_script ) . '" aria-hidden="true"></span>';
 						}
 						echo '<span class="mosaic__title">' . esc_html( $shreiber_item['title'] ) . '</span>';
 					}

@@ -18,8 +18,8 @@ $shreiber_accent = (string) ( $args['accent'] ?? '' );
 		<div class="club-box__gains">
 			<?php if ( $args['items'] ) : ?>
 				<ul class="club-box__list" role="list">
-					<?php foreach ( $args['items'] as $shreiber_item ) : ?>
-						<li>
+					<?php foreach ( $args['items'] as $shreiber_index => $shreiber_item ) : ?>
+						<li<?php echo $shreiber_index ? ' data-enter="zoom"' : ''; ?>>
 							<strong class="club-box__value" dir="ltr"><?php echo wp_kses_post( shreiber_club_value( $shreiber_item['value'] ) ); ?></strong>
 							<?php echo wp_kses_post( shreiber_accent( $shreiber_item['title'], '*' ) ); ?>
 						</li>

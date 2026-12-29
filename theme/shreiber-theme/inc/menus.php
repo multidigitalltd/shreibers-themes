@@ -154,19 +154,21 @@ function shreiber_menu_panel( object $item ): void {
 					<?php foreach ( $tiles as $tile ) : ?>
 						<li>
 							<a class="nav-tile" href="<?php echo esc_url( $tile->url ); ?>">
-								<?php
-								echo wp_get_attachment_image(
-									$tile->image_id,
-									'medium',
-									false,
-									array(
-										'class'   => 'nav-tile__image',
-										'alt'     => '',
-										'sizes'   => '200px',
-										'loading' => 'lazy',
-									)
-								);
-								?>
+								<span class="nav-tile__frame">
+									<?php
+									echo wp_get_attachment_image(
+										$tile->image_id,
+										'medium',
+										false,
+										array(
+											'class'   => 'nav-tile__image',
+											'alt'     => '',
+											'sizes'   => '200px',
+											'loading' => 'lazy',
+										)
+									);
+									?>
+								</span>
 								<span class="nav-tile__title"><?php echo esc_html( $tile->title ); ?></span>
 							</a>
 						</li>

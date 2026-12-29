@@ -27,7 +27,7 @@
   .nav-links { position: relative; min-height: 300px; }
   .nav-links__item { display: flex; align-items: center; gap: 6px; }
   .nav-links__link, .nav-sub__link { display: block; padding: 9px 0; font-weight: 500; font-size: 22px; line-height: 26px; }
-  .nav-links__link:hover, .nav-sub__link:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .nav-links__link:hover, .nav-sub__link:hover { color: var(--lime); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .nav-links__toggle { width: 28px; height: 28px; }
   .nav-links__toggle .icon, .site-nav .nav-links__toggle[aria-expanded="true"] .icon { transform: rotate(90deg); }
   .nav-sub.nav-sub { position: absolute; z-index: 1; inset-inline-start: 58%; top: 0; width: max-content; max-width: 340px; padding: 10px 24px; border-inline-start: 3px solid var(--lime); background: var(--white); box-shadow: 0 6px 24px rgb(0 0 0 / .16); visibility: hidden; }
@@ -35,7 +35,9 @@
 
   .nav-tiles { display: flex; gap: 10px; }
   .nav-tile { display: block; width: clamp(130px, 13.6vw, 196px); text-align: center; }
-  .nav-tile__image { display: block; width: 100%; height: 300px; border-radius: 24px 24px 0 0; object-fit: cover; }
+  .nav-tile__frame { display: block; overflow: hidden; border-radius: 24px 24px 0 0; }
+  .nav-tile__image { display: block; width: 100%; height: 300px; object-fit: cover; transition: scale 1.5s, filter 1.5s; }
+  .nav-tile:hover .nav-tile__image { scale: 1.2; filter: brightness(.7); }
   .nav-tile__title { display: block; padding-top: 14px; font-weight: 600; font-size: 25px; line-height: 1.2; }
 }
 
