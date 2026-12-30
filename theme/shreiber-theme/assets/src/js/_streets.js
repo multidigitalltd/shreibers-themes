@@ -58,9 +58,6 @@ export default () => {
     const city = document.getElementById(`${group}_city`);
     const street = document.getElementById(`${group}_address_1`);
     if (city?.type !== 'text' || !street) continue;
-    // The previous plugin, while it is active, puts lists of its own.
-    const other = () => [city, street].some((input) => input.hasAttribute('list'));
-    if (other()) continue;
     // Prepared before the visitor writes: moving a field in use would close the phone's keyboard.
     [city, street].forEach((input) => fields.set(input, combo(input)));
     const country = document.getElementById(`${group}_country`);
@@ -70,8 +67,8 @@ export default () => {
       delete street.dataset.city;
       [city, street].forEach((input) => fill(input, []));
     });
-    city.addEventListener('focus', () => { if (!other() && !abroad()) cities(city); });
-    city.addEventListener('change', () => { if (!other() && !abroad()) streets(city, street); });
-    street.addEventListener('focus', () => { if (!other() && !abroad()) streets(city, street); });
+    city.addEventListener('focus', () => { if (!abroad()) cities(city); });
+    city.addEventListener('change', () => { if (!abroad()) streets(city, street); });
+    street.addEventListener('focus', () => { if (!abroad()) streets(city, street); });
   }
 };

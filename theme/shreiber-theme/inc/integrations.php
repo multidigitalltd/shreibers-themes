@@ -39,39 +39,6 @@ function shreiber_storeman_cart( $fields ) {
 add_filter( 'storeman_webhooks_fields', 'shreiber_storeman_cart' );
 
 /**
- * While Elementor is still active, keep its theme builder and full-page templates from replacing
- * this theme's templates. The content of its pages, its editor and its popups are not touched.
- */
-function shreiber_own_templates(): void {
-	global $wp_filter;
-	$owners = array( 'ElementorPro\\Modules\\ThemeBuilder\\' );
-	if ( is_front_page() ) {
-		$owners[] = 'Elementor\\Modules\\PageTemplates\\';
-	}
-	// Elementor shows its editor and previews through these templates.
-	if ( isset( $_GET['elementor-preview'] ) || isset( $_GET['elementor_library'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read only.
-		return;
-	}
-	foreach ( array( 'template_include', 'get_header', 'get_footer' ) as $hook ) {
-		foreach ( $wp_filter[ $hook ]->callbacks ?? array() as $priority => $callbacks ) {
-			foreach ( $callbacks as $callback ) {
-				$owner = is_array( $callback['function'] ) && is_object( $callback['function'][0] ) ? get_class( $callback['function'][0] ) : '';
-				foreach ( $owners as $prefix ) {
-					if ( str_starts_with( $owner, $prefix ) ) {
-						remove_filter( $hook, $callback['function'], $priority );
-					}
-				}
-			}
-		}
-	}
-}
-add_action( 'template_redirect', 'shreiber_own_templates', 999 );
-
-// The old snippet for plus and minus buttons, while it is still active: the theme has its own.
-remove_action( 'woocommerce_before_quantity_input_field', 'display_quantity_minus' );
-remove_action( 'woocommerce_after_quantity_input_field', 'display_quantity_plus' );
-
-/**
  * Point a share image that Yoast SEO remembers on a former address of the site at this one.
  * Only when the same file is in the uploads here, so an outside image stays as it is.
  *

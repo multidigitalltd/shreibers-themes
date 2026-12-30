@@ -10,13 +10,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHREIBER_VERSION', '1.0.8' );
+define( 'SHREIBER_VERSION', '1.0.9' );
 define( 'SHREIBER_DIR', get_template_directory() );
 define( 'SHREIBER_URI', get_template_directory_uri() );
 
 require SHREIBER_DIR . '/inc/setup.php';
 require SHREIBER_DIR . '/inc/options.php';
 require SHREIBER_DIR . '/inc/login.php';
+require SHREIBER_DIR . '/inc/security.php';
 require SHREIBER_DIR . '/inc/assets.php';
 require SHREIBER_DIR . '/inc/icons.php';
 require SHREIBER_DIR . '/inc/template-tags.php';

@@ -18,8 +18,7 @@ function shreiber_can_wait(): bool {
 		&& 'checkout' !== shreiber_bundle()
 		&& ! is_admin_bar_showing()
 		&& ! is_customize_preview()
-		&& ! is_404()
-		&& ! isset( $_GET['elementor-preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read only.
+		&& ! is_404();
 	/**
 	 * Filter whether plugin files may wait on this page.
 	 *
@@ -129,8 +128,7 @@ function shreiber_wait_script( array $tag ): string {
  */
 function shreiber_wait_style( array $tag ): string {
 	list( $whole, $attributes ) = $tag;
-	// Pages still drawn by Elementor need its styles from the start.
-	if ( ! preg_match( '#\brel\s*=\s*["\']?stylesheet#i', $attributes ) || str_contains( $attributes, 'shreiber-' ) || str_contains( $attributes, 'elementor' ) || str_contains( $attributes, 'onload' ) ) {
+	if ( ! preg_match( '#\brel\s*=\s*["\']?stylesheet#i', $attributes ) || str_contains( $attributes, 'shreiber-' ) || str_contains( $attributes, 'onload' ) ) {
 		return $whole;
 	}
 	$media = preg_match( '#\bmedia\s*=\s*["\']([^"\']+)#i', $attributes, $found ) ? $found[1] : 'all';

@@ -121,30 +121,6 @@ function shreiber_plain_selects(): void {
 add_action( 'wp_enqueue_scripts', 'shreiber_plain_selects', 100 );
 
 /**
- * The same for the list of branches of WC Pickup Store: without WooCommerce's list its script stops
- * with an error at checkout. Its script turns the list on when this value is there.
- *
- * @param array $data Data for the plugin's script.
- * @return array
- */
-function shreiber_plain_stores( $data ) {
-	unset( $data['disable_select2'] );
-	return $data;
-}
-add_filter( 'wps_localize_script', 'shreiber_plain_stores' );
-
-/**
- * The patterned background of the cart page, kept in the site's uploads.
- */
-function shreiber_cart_background(): void {
-	$file = 'uploads/2019/08/4.jpg';
-	if ( is_cart() && is_readable( WP_CONTENT_DIR . '/' . $file ) ) {
-		wp_add_inline_style( 'shreiber-checkout', '.woocommerce-cart .site-main{background:linear-gradient(rgb(255 255 255/.5) 0 0),url("' . esc_url( content_url( $file ) ) . '")}' );
-	}
-}
-add_action( 'wp_enqueue_scripts', 'shreiber_cart_background', 20 );
-
-/**
  * Always show the real cart, checkout and account on their pages.
  *
  * Elementor keeps a flat copy of what its editor saw in the page's content: an old cart with the

@@ -17,6 +17,8 @@ while ( have_posts() ) :
 		<?php
 		if ( $shreiber_flow && shreiber_is_checkout_form() ) {
 			shreiber_checkout_head();
+		} elseif ( $shreiber_flow && is_cart() ) {
+			shreiber_cart_head();
 		} else {
 			the_title( '<h1>', '</h1>' );
 		}

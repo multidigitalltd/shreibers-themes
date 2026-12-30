@@ -121,7 +121,11 @@ function shreiber_product_chart( int $product_id ): ?WP_Post {
  * @return array<int, array{title: string, content: string}>
  */
 function shreiber_saved_tabs( int $product_id ): array {
-	$saved = maybe_unserialize( get_post_meta( $product_id, 'yikes_woo_products_tabs', true ) );
+	$saved = get_post_meta( $product_id, 'yikes_woo_products_tabs', true );
+	if ( is_string( $saved ) && is_serialized( $saved ) ) {
+		// Saved twice over by the plugin. Only plain values are read, never objects.
+		$saved = unserialize( $saved, array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- No objects.
+	}
 	// The copy made by the import, for when the plugin and its data are deleted.
 	$saved = is_array( $saved ) ? $saved : get_post_meta( $product_id, SHREIBER_TABS, true );
 	$tabs  = array();

@@ -73,7 +73,7 @@ function shreiber_contact_routes(): void {
 			),
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
-				'permission_callback' => static fn( WP_REST_Request $request ) => (bool) wp_verify_nonce( (string) $request['token'], SHREIBER_CONTACT_ACTION ),
+				'permission_callback' => static fn( WP_REST_Request $request ) => is_string( $request['token'] ) && wp_verify_nonce( $request['token'], SHREIBER_CONTACT_ACTION ),
 				'callback'            => static fn( WP_REST_Request $request ) => shreiber_contact_response( array( 'status' => shreiber_contact_process( $request->get_params() ) ) ),
 			),
 		)

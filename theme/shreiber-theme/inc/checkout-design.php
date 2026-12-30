@@ -43,6 +43,15 @@ function shreiber_checkout_head(): void {
 }
 
 /**
+ * Print the top of the cart page, in the line of the checkout.
+ */
+function shreiber_cart_head(): void {
+	echo '<div class="pay-head pay-head--cart">';
+	woocommerce_breadcrumb();
+	echo '<h1 class="pay-head__title">' . shreiber_checkout_icon( 'cart' ) . '<span>' . esc_html__( 'סל הקניות', 'shreiber-theme' ) . '</span></h1></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Local SVG.
+}
+
+/**
  * The words of the checkout, where they differ from the translation of WooCommerce.
  *
  * @param string $translation Translation.

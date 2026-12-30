@@ -34,8 +34,7 @@ if (document.querySelector('.woocommerce-cart-form')) {
 
 /** Waiting screen while an order is sent, so it is not sent twice or left in the middle. */
 const screen = document.querySelector('[data-waiting]');
-// The old snippet with the same screen, while it is still active, does this by itself.
-if (screen && !document.getElementById('bbCheckoutOverlay')) {
+if (screen) {
   const show = () => { if (!screen.open) screen.showModal(); };
   const hide = () => { if (screen.open) screen.close(); };
   screen.addEventListener('cancel', (event) => event.preventDefault());

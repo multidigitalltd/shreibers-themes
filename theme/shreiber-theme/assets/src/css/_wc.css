@@ -26,38 +26,14 @@
 .woocommerce .woocommerce-error { border-top-color: #a11b1b; background: #fdeaea; color: #6d0f0f; }
 .woocommerce .woocommerce-error a { color: inherit; }
 
-/* Cart: a white sheet on the patterned background. */
-.woocommerce-cart .site-main { margin-bottom: 29px; padding-block: 50px; }
-.woocommerce-cart .entry { width: calc(100% - 20px); max-width: 1140px; min-height: 690px; margin: 0 auto; padding: 39px; background: var(--white); font-size: 16px; line-height: 1.5; }
-.woocommerce-cart .entry > h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+/* Tables, in the account and after an order. */
 .woocommerce table.shop_table { border: 1px solid #ccc; border-collapse: separate; border-radius: 5px; font-size: 16px; }
 .woocommerce table.shop_table :is(th, td) { padding: 9px 12px; border: 0; line-height: 24px; }
-.woocommerce table.shop_table td, .woocommerce .cart_totals tr + tr th { border-top: 1px solid #ccc; }
-.woocommerce .cart_totals tr:first-child td { border-top: 0; }
+.woocommerce table.shop_table td { border-top: 1px solid #ccc; }
 .woocommerce table.shop_table th { font-weight: 700; }
-.woocommerce table.cart td { padding-block: 10px; }
-.woocommerce table.cart .product-thumbnail img { width: 32px; height: auto; border-radius: 0; }
-.entry .woocommerce table.cart .product-name a { color: #5c8018; text-decoration: none; }
-.entry .woocommerce table.cart .product-name a:hover { text-decoration: underline; }
-.woocommerce a.remove { display: grid; place-items: center; width: 24px; height: 24px; font-size: 24px; color: #a00 !important; }
-.woocommerce a.remove:hover { background: #a00; color: var(--white) !important; }
-.woocommerce .quantity { display: inline-flex; height: 36px; }
-.woocommerce .quantity .qty { width: 36px; font-size: 16px; }
-.woocommerce .quantity .quantity__button { width: 30px; }
-.woocommerce table.cart td.actions { background: none; }
-.woocommerce table.cart td.actions .coupon { display: flex; gap: 4px; }
-.woocommerce .coupon input.input-text { width: 130px !important; min-height: 36px; margin: 0; padding: 4px 10px; border: 1px solid #767676; border-radius: 3px; font: 600 16px/1.3 var(--font-body); }
-.woocommerce table.cart td.actions .button { min-height: 36px; padding: 8px 16px; border-radius: 3px; background: #e9e6ed; color: #515151; font: 700 16px/20px Arial, sans-serif; }
-.woocommerce table.cart td.actions .button:hover { background: #dcd7e2; color: #333; }
-.js .woocommerce table.cart button[name="update_cart"] { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
-.entry .cart_totals > h2 { color: var(--black); margin: 0 0 20px; font: 700 24px/28px var(--font-body); }
-.entry .cart-collaterals { margin-top: 43px; }
 .woocommerce ul#shipping_method { margin: 0 0 8px; padding: 0; list-style: none; }
 .woocommerce ul#shipping_method li { margin: 0 0 8px; padding: 0; text-indent: 0; }
 .woocommerce ul#shipping_method li input { width: 14px; height: 14px; margin: 0 0 0 6px; }
-.woocommerce .wc-proceed-to-checkout { padding: 22px 0 0; }
-.woocommerce a.button.checkout-button { display: grid; place-items: center; width: 100%; min-height: 60px; margin: 0; padding: 8px 20px; background: var(--lime); color: var(--black); font-size: 20px; }
-.woocommerce a.button.checkout-button:hover { background: #a6d553; color: var(--black); }
 
 /* Checkout and the payment page of an order. */
 .woocommerce #payment, .woocommerce-checkout #payment { border-radius: 16px; background: var(--white); }
@@ -91,11 +67,4 @@
 @media (max-width: 768px) {
   .woocommerce-MyAccount-navigation ul { display: flex; gap: 6px; overflow-x: auto; }
   .woocommerce-MyAccount-navigation a { white-space: nowrap; }
-  .woocommerce-cart .site-main { padding-block: 60px; }
-  .woocommerce-cart .entry { padding: 10px; }
-  .woocommerce .coupon input.input-text { flex: 1; width: auto !important; min-width: 0; }
-  .woocommerce table.cart td.actions .coupon .button { flex: 1 1 auto; min-width: 0; padding-inline: 10px; }
-  .woocommerce table.cart td.actions .coupon { flex-wrap: wrap; }
-  .woocommerce table.cart td.actions .coupon > .input-text { flex: 1 1 110px; }
-  .entry .cart-collaterals { margin-top: 40px; }
 }
