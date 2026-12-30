@@ -1,6 +1,7 @@
 /**
- * Catalog: filters and "more products" without reloading. Every state has its own address,
- * and each step falls back to a normal page load when the request fails.
+ * Catalog: filters without reloading, and more products while scrolling. Every state has its own
+ * address. The links between the pages stay in the document, for search engines and without
+ * JavaScript, and the link to the next page shows when a request fails.
  */
 const listing = document.querySelector('[data-listing]');
 const form = listing && listing.querySelector('[data-filters]');
@@ -8,6 +9,7 @@ const form = listing && listing.querySelector('[data-filters]');
 if (form) {
   const results = listing.querySelector('[data-results]');
   const parts = ['[data-status]', '[data-clear]', '[data-results]'];
+  const status = listing.querySelector('[data-status]');
   let request;
 
   /** The short address of the chosen filters. */
@@ -38,12 +40,75 @@ if (form) {
       parts.forEach((part) => listing.querySelector(part).replaceChildren(...page.querySelector(`[data-listing] ${part}`).childNodes));
       if (push) window.history.pushState({ shreiber: true }, '', url);
       results.removeAttribute('aria-busy');
+      follow();
       return page;
     } catch (error) {
       if (error.name !== 'AbortError') window.location.assign(url);
       return null;
     }
   };
+
+  /** Add the next page to the list. Products that moved between the pages are not shown twice. */
+  const more = async () => {
+    const box = results.querySelector('[data-more]');
+    const link = box && box.querySelector('[data-more-link]');
+    if (!link || box.classList.contains('is-loading') || results.hasAttribute('aria-busy')) return;
+    box.classList.remove('is-stuck');
+    box.classList.add('is-loading');
+    try {
+      const page = await load(link.href);
+      const grid = results.querySelector('[data-grid]');
+      const id = (card) => [...card.classList].find((name) => /^post-\d+$/.test(name));
+      const shown = new Set([...grid.children].map(id));
+      grid.append(...[...page.querySelectorAll('[data-grid] > li')].filter((card) => !id(card) || !shown.has(id(card))));
+      box.replaceWith(page.querySelector('[data-more]'));
+      status.textContent = listing.dataset.shown.replace('%', grid.querySelectorAll('.card').length);
+      follow();
+    } catch (error) {
+      box.classList.remove('is-loading');
+      if (error.name !== 'AbortError') box.classList.add('is-stuck');
+    }
+  };
+
+  // The next page is asked for well before the visitor reaches the end of the list.
+  const near = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) more();
+  }, { rootMargin: '1200px 0px' });
+  /** Watch the end of the list. Watching anew reports again when the end is still near. */
+  function follow() {
+    near.disconnect();
+    const box = results.querySelector('[data-more]');
+    if (box && box.querySelector('[data-more-link]')) near.observe(box);
+  }
+
+  // Coming back from a product returns to the same place in the list.
+  const place = 'shreiber-listing';
+  const first = results.querySelectorAll('[data-grid] > li').length;
+  window.addEventListener('pagehide', () => {
+    try {
+      const grown = results.querySelectorAll('[data-grid] > li').length > first && !results.hasAttribute('aria-busy');
+      if (grown) sessionStorage.setItem(place, JSON.stringify({ url: window.location.href, time: Date.now(), top: window.scrollY, html: results.innerHTML }));
+      else sessionStorage.removeItem(place);
+    } catch { /* No room or no permission: the list starts from its beginning. */ }
+  });
+  const [visit] = performance.getEntriesByType('navigation');
+  if (visit && visit.type === 'back_forward') {
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(place));
+      if (kept && kept.url === window.location.href && Date.now() - kept.time < 18e5) {
+        window.history.scrollRestoration = 'manual';
+        results.innerHTML = kept.html;
+        results.querySelectorAll('.is-loading').forEach((box) => box.classList.remove('is-loading'));
+        const back = () => window.scrollTo({ top: kept.top, behavior: 'instant' });
+        back();
+        window.addEventListener('load', () => {
+          back();
+          window.history.scrollRestoration = 'auto';
+        }, { once: true });
+      }
+    } catch { /* The list starts from its beginning. */ }
+  }
+  follow();
 
   let timer;
   form.addEventListener('submit', (event) => {
@@ -70,20 +135,9 @@ if (form) {
       return;
     }
 
-    const more = event.target.closest('[data-more-link]');
-    if (!more) return;
-    event.preventDefault();
-    if (more.getAttribute('aria-disabled') === 'true') return;
-    more.setAttribute('aria-disabled', 'true');
-    try {
-      const page = await load(more.href);
-      const cards = [...page.querySelectorAll('[data-grid] > li')];
-      results.querySelector('[data-grid]').append(...cards);
-      results.querySelector('[data-more]').replaceWith(page.querySelector('[data-more]'));
-      const first = cards[0] && cards[0].querySelector('.card__title a');
-      if (first) first.focus({ preventScroll: true });
-    } catch (error) {
-      if (error.name !== 'AbortError') window.location.assign(more.href);
+    if (event.target.closest('[data-more-link]')) {
+      event.preventDefault();
+      more();
     }
   });
 

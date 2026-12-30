@@ -38,7 +38,7 @@ do_action( 'woocommerce_before_main_content' ); // phpcs:ignore WordPress.Naming
 do_action( 'woocommerce_shop_loop_header' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
 
 ?>
-<div data-listing>
+<div data-listing data-shown="<?php echo esc_attr( str_replace( '#', '%', sprintf( /* translators: %s: number of products. */ __( 'מוצגים # מתוך %s מוצרים', 'shreiber-theme' ), number_format_i18n( $shreiber_total ) ) ) ); ?>">
 	<div class="listing-bar">
 		<?php shreiber_brand_heading( shreiber_listing_title() ); ?>
 		<label class="listing__order">
@@ -141,6 +141,9 @@ if ( 1 === $shreiber_page && '' !== trim( $shreiber_intro ) ) {
 		<?php do_action( 'woocommerce_before_shop_loop' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?>
 		<div data-results>
 			<?php if ( have_posts() ) : ?>
+				<?php if ( $shreiber_page > 1 ) : ?>
+					<p class="listing__start"><a href="<?php echo esc_url( get_pagenum_link( 1 ) ); ?>"><?php esc_html_e( 'לתחילת הרשימה', 'shreiber-theme' ); ?></a></p>
+				<?php endif; ?>
 				<ul class="products-grid products" role="list" data-grid>
 					<?php
 					$shreiber_position = 0;
