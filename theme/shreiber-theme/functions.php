@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHREIBER_VERSION', '1.0.4' );
+define( 'SHREIBER_VERSION', '1.0.5' );
 define( 'SHREIBER_DIR', get_template_directory() );
 define( 'SHREIBER_URI', get_template_directory_uri() );
 
@@ -40,9 +40,6 @@ if ( class_exists( 'WooCommerce' ) ) {
 		require SHREIBER_DIR . '/inc/admin/deals.php';
 		require SHREIBER_DIR . '/inc/admin/product-labels.php';
 		require SHREIBER_DIR . '/inc/admin/closure-form.php';
-		if ( is_readable( SHREIBER_DIR . '/inc/admin/deal-once.php' ) ) {
-			require SHREIBER_DIR . '/inc/admin/deal-once.php';
-		}
 	}
 }
 

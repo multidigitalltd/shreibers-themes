@@ -80,9 +80,6 @@ function shreiber_purge_after_update(): void {
 		return;
 	}
 	update_option( 'shreiber_version', SHREIBER_VERSION, true );
-	if ( ! wp_next_scheduled( 'shreiber_webp_tidy' ) ) {
-		wp_schedule_single_event( time(), 'shreiber_webp_tidy' );
-	}
 	shreiber_purge_cache();
 }
 add_action( 'wp_loaded', 'shreiber_purge_after_update' );

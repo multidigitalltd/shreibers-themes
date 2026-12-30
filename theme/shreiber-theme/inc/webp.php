@@ -130,20 +130,6 @@ function shreiber_webp_mark( string $copy ): void {
 }
 
 /**
- * Replace the empty copies that versions before 1.0.0 left as marks, anywhere in the uploads.
- */
-function shreiber_webp_tidy(): void {
-	$files = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( wp_get_upload_dir()['basedir'], FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::LEAVES_ONLY, RecursiveIteratorIterator::CATCH_GET_CHILD );
-	foreach ( $files as $file ) {
-		if ( preg_match( '#\.(?:jpe?g|png)\.webp$#i', $file->getFilename() ) && $file->isFile() && ! $file->getSize() ) {
-			shreiber_webp_mark( $file->getPathname() );
-		}
-	}
-	shreiber_purge_cache();
-}
-add_action( 'shreiber_webp_tidy', 'shreiber_webp_tidy' );
-
-/**
  * Make the light copy of one image. A mark is left when there is no gain.
  *
  * @param string $path Image file.

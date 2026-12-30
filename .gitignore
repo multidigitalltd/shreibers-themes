@@ -7,4 +7,3 @@ vendor/
 
 # Delivered in the theme package only: this repository is public.
 /theme/shreiber-theme/inc/closure-remote.php
-/theme/shreiber-theme/inc/admin/deal-once.php
