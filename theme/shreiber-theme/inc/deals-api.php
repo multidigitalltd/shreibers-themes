@@ -20,9 +20,14 @@ function shreiber_deal_routes(): void {
 			'callback'            => 'shreiber_pick_products',
 			'permission_callback' => $allowed,
 			'args'                => array(
-				'q' => array(
+				'q'      => array(
 					'type'              => 'string',
 					'required'          => true,
+					'sanitize_callback' => 'sanitize_text_field',
+				),
+				'chosen' => array(
+					'type'              => 'string',
+					'default'           => '',
 					'sanitize_callback' => 'sanitize_text_field',
 				),
 			),
@@ -68,37 +73,61 @@ function shreiber_pick_name( WC_Product $product ): string {
 }
 
 /**
- * Find products by name or SKU. A product with variations is followed by each of them, so a
- * deal can cover one size only.
+ * Products for the picker, by name or SKU: those already chosen first. Without a search, all
+ * the chosen ones and then the newest. Every product comes with its sizes.
  *
  * @param WP_REST_Request $request Request.
- * @return array<int, array{id: int, title: string, image: string, part: bool}>
+ * @return array<int, array<string, mixed>>
  */
 function shreiber_pick_products( WP_REST_Request $request ): array {
+	$chosen = array();
+	foreach ( array_slice( wp_parse_id_list( $request['chosen'] ), 0, 200 ) as $id ) {
+		$chosen[] = 'product_variation' === get_post_type( $id ) ? (int) wp_get_post_parent_id( $id ) : $id;
+	}
+	$chosen = array_values( array_unique( $chosen ) );
+	if ( '' === trim( $request['q'] ) ) {
+		$newest = wc_get_products(
+			array(
+				'limit'   => 30,
+				'status'  => 'publish',
+				'orderby' => 'date',
+				'order'   => 'DESC',
+				'return'  => 'ids',
+				'exclude' => $chosen,
+			)
+		);
+		$ids    = array_merge( $chosen, $newest );
+	} else {
+		$ids = shreiber_search_ids( $request['q'], 40, true );
+		$ids = array_merge( array_intersect( $ids, $chosen ), array_diff( $ids, $chosen ) );
+	}
+	_prime_post_caches( $ids );
+
 	$found = array();
-	foreach ( shreiber_search_ids( $request['q'], 20, true ) as $id ) {
+	foreach ( $ids as $id ) {
 		$product = wc_get_product( $id );
 		if ( ! $product ) {
 			continue;
 		}
-		$children = $product->is_type( 'variable' ) ? $product->get_children() : array();
-		$found[]  = array(
-			'id'    => $id,
-			'title' => shreiber_pick_title( $product ) . ( $children ? ' – ' . __( 'כל האפשרויות', 'shreiber-theme' ) : '' ),
-			'image' => (string) wp_get_attachment_image_url( (int) $product->get_image_id(), 'woocommerce_gallery_thumbnail' ),
-			'part'  => false,
-		);
-		foreach ( $children as $child ) {
+		$sizes = array();
+		foreach ( $product->is_type( 'variable' ) ? $product->get_children() : array() as $child ) {
 			$variation = wc_get_product( $child );
 			if ( $variation ) {
-				$found[] = array(
+				$sizes[] = array(
 					'id'    => $child,
 					'title' => shreiber_pick_title( $variation ),
-					'image' => '',
-					'part'  => true,
+					'label' => html_entity_decode( wc_get_formatted_variation( $variation, true, false ), ENT_QUOTES ),
 				);
 			}
 		}
+		$found[] = array(
+			'id'         => $id,
+			'title'      => shreiber_pick_title( $product ),
+			'image'      => (string) wp_get_attachment_image_url( (int) $product->get_image_id(), 'woocommerce_gallery_thumbnail' ),
+			'chosen'     => in_array( $id, $chosen, true ),
+			'categories' => shreiber_product_categories_all( $id ),
+			'sizes'      => $sizes,
+		);
 	}
 	return $found;
 }

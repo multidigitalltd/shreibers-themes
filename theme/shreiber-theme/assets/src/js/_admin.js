@@ -51,12 +51,10 @@ async function search(term, kinds) {
 }
 
 /** Attach a list of search results to a text input. */
-function suggest(input, kinds, choose, isChosen) {
+function suggest(input, kinds, choose) {
   const list = el('ul', { class: 'shr-results', hidden: true });
   let timer;
   let last = 0;
-  // Where several are chosen the list stays open, and shows which are already in.
-  list.mark = () => list.querySelectorAll('button').forEach((pick) => pick.setAttribute('aria-pressed', String(isChosen(Number(pick.dataset.id)))));
   input.addEventListener('input', () => {
     clearTimeout(timer);
     const term = input.value.trim();
@@ -67,30 +65,13 @@ function suggest(input, kinds, choose, isChosen) {
     timer = setTimeout(async () => {
       const results = await search(term, kinds);
       if (ticket !== last) return;
-      list.replaceChildren(...(results.length ? results.map((item) => {
-        const pick = button(item.title, () => {
-          choose(item);
-          if (!isChosen) list.hidden = true;
-        }, { class: 'button-link', 'data-id': item.id });
-        if (item.image) pick.prepend(el('img', { src: item.image, alt: '', width: 36, height: 36 }));
-        return el('li', { class: item.part ? 'is-part' : null }, pick);
-      }) : [el('li', {}, __('לא נמצאו תוצאות', D))]));
-      if (isChosen) list.mark();
+      list.replaceChildren(...(results.length ? results.map((item) => el('li', {}, button(item.title, () => {
+        list.hidden = true;
+        choose(item);
+      }, { class: 'button-link' }))) : [el('li', {}, __('לא נמצאו תוצאות', D))]));
       list.hidden = false;
     }, 300);
   });
-  if (isChosen) {
-    input.addEventListener('focus', () => { list.hidden = !list.children.length || input.value.trim().length < 2; });
-    [input, list].forEach((part) => part.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || list.hidden) return;
-      if (part === list) input.focus();
-      list.hidden = true;
-    }));
-    // Closed when the focus or a click goes elsewhere.
-    ['focusin', 'click'].forEach((event) => document.addEventListener(event, (e) => {
-      if (e.target.isConnected && !input.parentElement.contains(e.target)) list.hidden = true;
-    }));
-  }
   return list;
 }
 
@@ -106,35 +87,122 @@ function pickImage(done) {
 }
 
 /** A list of chosen items, with a control that adds to it. */
-function chips(field, chosen, set, id, control, name) {
+function chips(chosen, set, id, control, name) {
   const items = [...(chosen || [])];
   const box = el('div', { class: 'shr-chips' });
-  const chosenList = el('ul', {});
-  const draw = () => {
-    chosenList.replaceChildren(...items.map((item, index) => el('li', {}, name(item) || `#${item}`, button('×', () => {
-      items.splice(index, 1);
-      changed();
-      box.querySelector(`#${id}`).focus();
-    }, { class: 'shr-chips__cut', 'aria-label': `${__('הסרה:', D)} ${name(item) || item}` }))));
-  };
-  const changed = () => {
+  const list = el('ul', {});
+  const draw = () => list.replaceChildren(...items.map((item) => el('li', {}, name(item) || `#${item}`, button('×', () => {
+    change([], [item]);
+    box.querySelector(`#${id}`).focus();
+  }, { class: 'shr-chips__cut', 'aria-label': `${__('הסרה:', D)} ${name(item) || item}` }))));
+  function change(add, cut = []) {
+    const next = [...new Set([...items, ...add])].filter((item) => !cut.includes(item));
+    items.splice(0, items.length, ...next);
     set([...items]);
     draw();
     box.dispatchEvent(new Event('shr-chosen'));
-  };
-  const has = (item) => items.includes(item);
-  const add = control((item, toggle) => {
-    if (!item) return;
-    if (!has(item)) items.push(item);
-    else if (toggle) items.splice(items.indexOf(item), 1);
-    changed();
-  }, has, box);
+  }
+  box.append(list, control(change, items, box));
   draw();
-  box.append(chosenList, add);
   return box;
 }
 
-/** Inputs by field type. Each returns a node, or a list of nodes. */
+/**
+ * Choose products from a list that opens with what is already chosen. Every product has a
+ * checkbox, and its sizes are folded under it.
+ */
+function productPicker(field, id, change, items, box, categories) {
+  const input = el('input', { type: 'text', id, class: 'large-text', placeholder: __('חיפוש לפי שם או מק"ט', D), 'aria-label': `${field.label}: ${__('חיפוש', D)}`, autocomplete: 'off' });
+  const list = el('ul', { class: 'shr-pick__list' });
+  const count = el('p', { class: 'shr-pick__count', role: 'status' });
+  const panel = el('div', { class: 'shr-pick', hidden: true }, count, list);
+  let marks = [];
+  let timer;
+  let last = 0;
+
+  const mark = () => {
+    marks.forEach((refresh) => refresh());
+    count.textContent = items.length ? `${__('נבחרו:', D)} ${items.length}` : __('עוד לא נבחרו מוצרים', D);
+  };
+  const check = (item, cut = []) => {
+    const control = el('input', { type: 'checkbox', onchange: () => {
+      data.media.products[item.id] = item.title;
+      if (control.checked) change([item.id], cut);
+      else change([], [item.id]);
+    } });
+    return control;
+  };
+  const row = (item) => {
+    const sizes = item.sizes.map((size) => size.id);
+    const own = check(item, sizes);
+    const note = el('span', { class: 'shr-pick__note' });
+    const line = el('label', { class: 'shr-pick__item' }, own,
+      item.image ? el('img', { src: item.image, alt: '', width: 40, height: 40, loading: 'lazy' }) : el('span', { class: 'shr-pick__blank' }),
+      el('span', { class: 'shr-pick__text' }, item.title, note));
+    const parts = item.sizes.map((size) => [size.id, check(size), size.label || size.title]);
+    marks.push(() => {
+      const whole = items.includes(item.id);
+      const some = sizes.filter((size) => items.includes(size)).length;
+      const through = data.categories.find((category) => categories().includes(category.id) && item.categories.includes(category.id));
+      own.checked = whole;
+      own.indeterminate = !whole && some > 0;
+      line.classList.toggle('is-in', whole || some > 0 || Boolean(through));
+      note.textContent = [
+        whole ? __('נבחר', D) : '',
+        !whole && some ? `${__('נבחרו מידות:', D)} ${some} ${__('מתוך', D)} ${sizes.length}` : '',
+        through ? `${__('כלול דרך הקטגוריה', D)} ${through.name.replace(/^(— )+/, '')}` : '',
+      ].filter(Boolean).join(' · ');
+      parts.forEach(([size, size_]) => {
+        size_.checked = whole || items.includes(size);
+        size_.disabled = whole;
+        size_.parentElement.classList.toggle('is-in', size_.checked);
+      });
+    });
+    return el('li', {}, line, sizes.length ? el('details', { open: sizes.some((size) => items.includes(size)) && !items.includes(item.id) },
+      el('summary', { 'aria-label': `${__('בחירת מידות:', D)} ${item.title}` }, `${__('רק חלק מהמידות', D)} (${sizes.length})`),
+      el('div', { class: 'shr-pick__sizes' }, ...parts.map(([, size_, title]) => el('label', {}, size_, title)))) : null);
+  };
+  const load = async () => {
+    last += 1;
+    const ticket = last;
+    const term = input.value.trim();
+    const found = await window.wp.apiFetch({ path: `/shreiber/v1/pick?q=${encodeURIComponent(term)}&chosen=${items.slice(0, 200).join(',')}` }).catch(() => null);
+    if (ticket !== last) return;
+    marks = [];
+    const chosen = (found || []).filter((item) => item.chosen);
+    const rest = (found || []).filter((item) => !item.chosen);
+    const head = (text) => el('li', { class: 'shr-pick__head' }, text);
+    list.replaceChildren(
+      ...(chosen.length ? [head(__('כבר במבצע הזה', D)), ...chosen.map(row)] : []),
+      ...(rest.length ? [head(term ? __('תוצאות נוספות', D) : __('מוצרים אחרונים', D)), ...rest.map(row)] : []),
+      ...(found && found.length ? [] : [head(found ? __('לא נמצאו תוצאות', D) : __('הטעינה נכשלה. כדאי לרענן את העמוד.', D))]),
+    );
+    mark();
+    list.scrollTop = 0;
+    if (!panel.hidden) return;
+    panel.hidden = false;
+    panel.scrollIntoView({ block: 'nearest' });
+  };
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 300); });
+  input.addEventListener('focus', () => { if (panel.hidden) load(); });
+  input.addEventListener('click', () => { if (panel.hidden) load(); });
+  const wrap = el('div', { class: 'shr-search' }, input, panel);
+  wrap.addEventListener('keydown', (e) => {
+    // Enter in the search would save the whole screen.
+    if (e.key === 'Enter' && e.target === input) e.preventDefault();
+    if (e.key !== 'Escape' || panel.hidden) return;
+    if (e.target !== input) input.focus();
+    last += 1;
+    panel.hidden = true;
+  });
+  // Closed when the focus or a click goes elsewhere.
+  ['focusin', 'click'].forEach((event) => document.addEventListener(event, (e) => {
+    if (e.target.isConnected && !box.contains(e.target)) { clearTimeout(timer); last += 1; panel.hidden = true; }
+  }));
+  box.addEventListener('shr-chosen', mark);
+  return wrap;
+}
+
 const inputs = {
   text: (field, value, set, id, type = 'text') => el('input', { type, id, value, class: 'large-text', oninput: (e) => set(e.target.value) }),
   email: (field, value, set, id) => inputs.text(field, value, set, id, 'email'),
@@ -142,13 +210,9 @@ const inputs = {
   number: (field, value, set, id) => el('input', { type: 'number', id, value, min: field.min, max: field.max, class: 'small-text', oninput: (e) => set(e.target.value) }),
   money: (field, value, set, id) => el('input', { type: 'number', id, value: value === '' ? 0 : value, min: 0, step: 0.01, class: 'small-text shr-money', oninput: (e) => set(Number(e.target.value)) }),
   color: (field, value, set, id) => el('input', { type: 'color', id, value: value || field.default, oninput: (e) => set(e.target.value) }),
-  products: (field, value, set, id) => chips(field, value, set, id, (done, has, box) => {
-    const input = el('input', { type: 'text', id, class: 'large-text', placeholder: __('חיפוש לפי שם או מק"ט', D), 'aria-label': `${field.label}: ${__('חיפוש', D)}`, autocomplete: 'off' });
-    const found = suggest(input, null, (item) => { data.media.products[item.id] = item.title; done(item.id, true); }, has);
-    box.addEventListener('shr-chosen', found.mark);
-    return el('div', { class: 'shr-search' }, input, found);
-  }, (item) => data.media.products[item]),
-  categories: (field, value, set, id) => chips(field, value, set, id, (done) => el('select', { id, 'aria-label': `${field.label}: ${__('הוספה', D)}`, onchange: (e) => { done(Number(e.target.value)); e.target.value = 0; } },
+  products: (field, value, set, id, categories) => chips(value, set, id,
+    (change, items, box) => productPicker(field, id, change, items, box, categories), (item) => data.media.products[item]),
+  categories: (field, value, set, id) => chips(value, set, id, (change) => el('select', { id, 'aria-label': `${field.label}: ${__('הוספה', D)}`, onchange: (e) => { if (Number(e.target.value)) change([Number(e.target.value)]); e.target.value = 0; } },
     el('option', { value: 0 }, __('הוספת קטגוריה', D)),
     ...data.categories.map((item) => el('option', { value: item.id }, item.name))), (item) => (data.categories.find((category) => category.id === item) || { name: __('קטגוריה שנמחקה', D) }).name.replace(/^(— )+/, '')),
   textarea: (field, value, set, id) => el('textarea', { id, rows: 3, class: 'large-text', oninput: (e) => set(e.target.value) }, value),
@@ -276,7 +340,7 @@ function fieldset(fields, values, onchange = () => {}) {
       redraws.push(control.redraw);
     } else {
       const set = (value) => { values[key] = value; touch(); onchange(); toggle(); };
-      control = inputs[field.type](field, values[key] ?? '', set, id, field.type === 'image' ? () => redraws.forEach((redraw) => redraw()) : undefined);
+      control = inputs[field.type](field, values[key] ?? '', set, id, field.type === 'products' ? () => values[key.replace('products', 'categories')] || [] : () => redraws.forEach((redraw) => redraw()));
     }
     const group = ['list', 'spots', 'products', 'categories'].includes(field.type);
     (field.more ? more : wrap).append(el('div', { class: `shr-field shr-field--${field.type}`, 'data-key': key },
