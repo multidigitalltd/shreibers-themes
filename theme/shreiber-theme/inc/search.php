@@ -44,11 +44,12 @@ function shreiber_search_forms( string $word ): array {
  *
  * @param string $phrase Search phrase.
  * @param int    $limit  Most results to return.
+ * @param bool   $admin  For the admin: any part of a SKU or a barcode, and products that customers do not find.
  * @return int[]
  */
-function shreiber_search_ids( string $phrase, int $limit = 500 ): array {
+function shreiber_search_ids( string $phrase, int $limit = 500, bool $admin = false ): array {
 	global $wpdb;
-	$phrase = trim( mb_substr( preg_replace( '/\s+/u', ' ', $phrase ), 0, 80 ) );
+	$phrase = trim( mb_substr( preg_replace( '/\s+/u', ' ', $phrase ), 0, $admin ? 150 : 80 ) );
 	if ( mb_strlen( $phrase ) < 2 ) {
 		return array();
 	}
@@ -58,19 +59,24 @@ function shreiber_search_ids( string $phrase, int $limit = 500 ): array {
 	foreach ( array( '&quot;', '"', "'", '׳', '״', '’' ) as $quote ) {
 		$title = $wpdb->prepare( "REPLACE( {$title}, %s, '' )", $quote ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Built here from fixed text.
 	}
+	// Some SKUs hold spaces that cannot be typed.
+	$code  = $wpdb->prepare( "REPLACE( CONCAT_WS( ' ', l.sku, l.global_unique_id ), %s, ' ' )", "\u{00a0}" );
 	$names = array();
-	foreach ( array_slice( explode( ' ', $phrase ), 0, 6 ) as $word ) {
-		$likes = array();
+	$codes = array();
+	foreach ( array_slice( explode( ' ', $phrase ), 0, $admin ? 12 : 6 ) as $word ) {
+		$likes   = array();
+		$codes[] = $code . $wpdb->prepare( ' LIKE %s', '%' . $wpdb->esc_like( $word ) . '%' );
 		foreach ( shreiber_search_forms( preg_replace( '/[\'"׳״’`]/u', '', $word ) ) as $form ) {
 			$likes[] = $title . $wpdb->prepare( ' LIKE %s', '%' . $wpdb->esc_like( $form ) . '%' );
 		}
 		$names[] = '(' . implode( ' OR ', $likes ) . ')';
 	}
 	$name   = implode( ' AND ', $names );
-	$sku    = $wpdb->esc_like( $phrase ) . '%';
+	$codes  = $admin ? implode( ' AND ', $codes ) : $wpdb->prepare( 'l.sku LIKE %s', $wpdb->esc_like( $phrase ) . '%' );
+	$own    = str_replace( 'l.', 's.', $codes );
 	$start  = $wpdb->esc_like( $phrase ) . '%';
 	$hidden = array_filter( array_intersect_key( wc_get_product_visibility_term_ids(), array_flip( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ? array( 'exclude-from-search', 'outofstock' ) : array( 'exclude-from-search' ) ) ) );
-	$not_in = $hidden ? 'AND NOT EXISTS ( SELECT 1 FROM ' . $wpdb->term_relationships . ' r WHERE r.object_id = p.ID AND r.term_taxonomy_id IN (' . implode( ',', array_map( 'absint', $hidden ) ) . ') )' : '';
+	$not_in = $hidden && ! $admin ? 'AND NOT EXISTS ( SELECT 1 FROM ' . $wpdb->term_relationships . ' r WHERE r.object_id = p.ID AND r.term_taxonomy_id IN (' . implode( ',', array_map( 'absint', $hidden ) ) . ') )' : '';
 
 	// phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery -- Every part is prepared above; pages are cached by LiteSpeed.
 	return array_map(
@@ -78,7 +84,7 @@ function shreiber_search_ids( string $phrase, int $limit = 500 ): array {
 		$wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT p.ID,
-					( s.sku LIKE %s OR m.ID IS NOT NULL ) AS by_sku,
+					( ( {$own} ) OR m.ID IS NOT NULL ) AS by_sku,
 					s.stock_status <> 'outofstock' AS in_stock,
 					p.post_title LIKE %s AS by_start
 				FROM {$wpdb->posts} p
@@ -87,16 +93,13 @@ function shreiber_search_ids( string $phrase, int $limit = 500 ): array {
 					SELECT DISTINCT v.post_parent AS ID
 					FROM {$wpdb->prefix}wc_product_meta_lookup l
 					INNER JOIN {$wpdb->posts} v ON v.ID = l.product_id AND v.post_type = 'product_variation'
-					WHERE l.sku LIKE %s
+					WHERE {$codes}
 				) m ON m.ID = p.ID
 				WHERE p.post_type = 'product' AND p.post_status = 'publish'
-					AND ( ( {$name} ) OR s.sku LIKE %s OR m.ID IS NOT NULL ) {$not_in}
+					AND ( ( {$name} ) OR ( {$own} ) OR m.ID IS NOT NULL ) {$not_in}
 				ORDER BY by_sku DESC, in_stock DESC, by_start DESC, p.post_date DESC, p.ID DESC
 				LIMIT %d",
-				$sku,
 				$start,
-				$sku,
-				$sku,
 				$limit
 			)
 		)

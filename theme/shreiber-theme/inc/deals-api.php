@@ -43,6 +43,20 @@ add_action( 'rest_api_init', 'shreiber_deal_routes' );
 /**
  * Name of a product or a variation, for the screen.
  *
+ * Many products share a name, so the screen shows the SKU beside it.
+ *
+ * @param WC_Product $product Product.
+ */
+function shreiber_pick_title( WC_Product $product ): string {
+	$name = shreiber_pick_name( $product );
+	$sku  = trim( str_replace( "\u{00a0}", ' ', (string) $product->get_sku() ) );
+	/* translators: %s: SKU. */
+	return '' === $sku || $sku === $name ? $name : $name . ' · ' . sprintf( __( 'מק"ט %s', 'shreiber-theme' ), $sku );
+}
+
+/**
+ * Name of a product or a variation, as it is.
+ *
  * @param WC_Product $product Product.
  */
 function shreiber_pick_name( WC_Product $product ): string {
@@ -58,11 +72,11 @@ function shreiber_pick_name( WC_Product $product ): string {
  * deal can cover one size only.
  *
  * @param WP_REST_Request $request Request.
- * @return array<int, array{id: int, title: string}>
+ * @return array<int, array{id: int, title: string, image: string, part: bool}>
  */
 function shreiber_pick_products( WP_REST_Request $request ): array {
 	$found = array();
-	foreach ( shreiber_search_ids( $request['q'], 12 ) as $id ) {
+	foreach ( shreiber_search_ids( $request['q'], 20, true ) as $id ) {
 		$product = wc_get_product( $id );
 		if ( ! $product ) {
 			continue;
@@ -70,14 +84,18 @@ function shreiber_pick_products( WP_REST_Request $request ): array {
 		$children = $product->is_type( 'variable' ) ? $product->get_children() : array();
 		$found[]  = array(
 			'id'    => $id,
-			'title' => shreiber_pick_name( $product ) . ( $children ? ' – ' . __( 'כל האפשרויות', 'shreiber-theme' ) : '' ),
+			'title' => shreiber_pick_title( $product ) . ( $children ? ' – ' . __( 'כל האפשרויות', 'shreiber-theme' ) : '' ),
+			'image' => (string) wp_get_attachment_image_url( (int) $product->get_image_id(), 'woocommerce_gallery_thumbnail' ),
+			'part'  => false,
 		);
 		foreach ( $children as $child ) {
 			$variation = wc_get_product( $child );
 			if ( $variation ) {
 				$found[] = array(
 					'id'    => $child,
-					'title' => shreiber_pick_name( $variation ),
+					'title' => shreiber_pick_title( $variation ),
+					'image' => '',
+					'part'  => true,
 				);
 			}
 		}

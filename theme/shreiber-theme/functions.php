@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHREIBER_VERSION', '1.0.6' );
+define( 'SHREIBER_VERSION', '1.0.7' );
 define( 'SHREIBER_DIR', get_template_directory() );
 define( 'SHREIBER_URI', get_template_directory_uri() );
 
@@ -31,7 +31,7 @@ require SHREIBER_DIR . '/inc/webp.php';
 require SHREIBER_DIR . '/inc/speed.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
-	foreach ( array( 'woocommerce', 'category-texts', 'search', 'swatches', 'size-charts', 'catalog', 'product', 'flashy', 'deals', 'deals-engine', 'deals-cart', 'deals-shop', 'deals-api', 'labels', 'checkout', 'checkout-fields', 'checkout-design', 'side-cart', 'pickup', 'pickup-email', 'club-renewal', 'closure' ) as $shreiber_file ) {
+	foreach ( array( 'woocommerce', 'category-texts', 'search', 'swatches', 'size-charts', 'catalog', 'product', 'flashy', 'deals', 'deals-engine', 'deals-cart', 'deals-shop', 'deals-api', 'labels', 'deals-agent', 'checkout', 'checkout-fields', 'checkout-design', 'side-cart', 'pickup', 'pickup-email', 'club-renewal', 'closure' ) as $shreiber_file ) {
 		require SHREIBER_DIR . "/inc/{$shreiber_file}.php";
 	}
 	if ( is_admin() ) {

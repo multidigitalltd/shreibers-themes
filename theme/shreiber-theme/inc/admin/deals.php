@@ -27,6 +27,13 @@ function shreiber_save_deals(): void {
 	$data   = isset( $_POST['data'] ) ? json_decode( wp_unslash( $_POST['data'] ), true ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 	$status = 'error';
 	if ( is_array( $data ) && is_array( $data['deals'] ?? null ) && is_array( $data['labels'] ?? null ) ) {
+		// What an agent added while the screen was open is not on it, and is kept.
+		$known = array_filter( (array) ( $data['known'] ?? array() ), 'is_string' );
+		$added = static fn( array $items ) => array_filter( $items, static fn( $item ) => ! in_array( $item['id'], $known, true ) );
+		if ( $known ) {
+			$data['deals']  = array_merge( $data['deals'], $added( shreiber_deals() ) );
+			$data['labels'] = array_merge( $data['labels'], $added( shreiber_label_rules() ) );
+		}
 		update_option( SHREIBER_DEALS, shreiber_clean_deals( $data['deals'] ) );
 		update_option( SHREIBER_LABELS, shreiber_clean_labels( $data['labels'] ) );
 		update_option( SHREIBER_DEAL_SETTINGS, shreiber_clean_fields( (array) ( $data['settings'] ?? array() ), shreiber_deal_setting_fields() ) );
@@ -64,7 +71,7 @@ function shreiber_deals_assets(): void {
 		}
 		foreach ( array_merge( $item['products'] ?? array(), $item['not_products'] ?? array(), $item['reward_products'] ?? array() ) as $id ) {
 			$product      = isset( $names[ $id ] ) ? null : wc_get_product( $id );
-			$names[ $id ] = $names[ $id ] ?? ( $product ? shreiber_pick_name( $product ) : __( 'מוצר שנמחק', 'shreiber-theme' ) );
+			$names[ $id ] = $names[ $id ] ?? ( $product ? shreiber_pick_title( $product ) : __( 'מוצר שנמחק', 'shreiber-theme' ) );
 		}
 	}
 	$data = array(

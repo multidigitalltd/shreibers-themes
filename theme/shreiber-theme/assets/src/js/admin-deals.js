@@ -3,7 +3,7 @@ import { data, el, button, blank, fieldset, rows, start } from './_admin.js';
 
 const { __ } = window.wp.i18n;
 const D = 'shreiber-theme';
-const state = { deals: data.deals, labels: data.labels, settings: data.settings };
+const state = { deals: data.deals, labels: data.labels, settings: data.settings, known: ['screen', ...data.deals, ...data.labels].map((item) => item.id || item) };
 
 /** The server describes the deal as it is typed, so the sentence is the one customers get. */
 function checked(item, refresh) {
