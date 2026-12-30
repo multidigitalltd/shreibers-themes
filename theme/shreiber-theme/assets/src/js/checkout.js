@@ -20,6 +20,14 @@ if (document.querySelector('.woocommerce-cart-form')) {
       }
     }, 600);
   });
+  // All the offers share one form, so only the one that is being added has to have a choice.
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[name="shreiber_choice"]');
+    if (!button) return;
+    document.querySelectorAll('.offer__product select').forEach((select) => {
+      select.required = button.parentElement.contains(select);
+    });
+  }, true);
   // WooCommerce draws the table again after every update.
   withJQuery(($) => $(document.body).on('updated_wc_div', steppers));
 }

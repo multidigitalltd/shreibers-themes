@@ -40,6 +40,7 @@ $shreiber_link = shreiber_deal_url( $args['deal'] );
 					<?php if ( ! isset( $shreiber_options[ $shreiber_id ] ) ) : ?>
 						<?php /* translators: %s: product name. */ ?>
 						<select form="shreiber-choice" name="choice[<?php echo absint( $shreiber_id ); ?>]" aria-label="<?php echo esc_attr( sprintf( __( 'אפשרויות של %s', 'shreiber-theme' ), $shreiber_name ) ); ?>">
+							<option value=""><?php echo esc_html( shreiber_choice_prompt( $shreiber_product ) ); ?></option>
 							<?php foreach ( $shreiber_options as $shreiber_value => $shreiber_label ) : ?>
 								<option value="<?php echo absint( $shreiber_value ); ?>"><?php echo esc_html( $shreiber_label ); ?></option>
 							<?php endforeach; ?>

@@ -335,6 +335,17 @@ function shreiber_choice_options( array $deal, WC_Product $product ): array {
 }
 
 /**
+ * What the customer is asked to choose: the size, the color, or an option when there are several.
+ *
+ * @param WC_Product $product Variable product.
+ */
+function shreiber_choice_prompt( WC_Product $product ): string {
+	$names = array_keys( $product->get_variation_attributes() );
+	/* translators: %s: attribute, such as size. */
+	return 1 === count( $names ) ? sprintf( __( 'בחרו %s', 'shreiber-theme' ), wc_attribute_label( $names[0], $product ) ) : __( 'בחרו אפשרות', 'shreiber-theme' );
+}
+
+/**
  * What the cart is missing for a deal, in words. Empty when there is nothing to say.
  *
  * @param array<string, mixed> $result Result of a deal.
@@ -403,6 +414,11 @@ function shreiber_add_choice(): void {
 	$chosen  = absint( $_POST['shreiber_choice'] );
 	$option  = isset( $_POST['choice'][ $chosen ] ) ? absint( $_POST['choice'][ $chosen ] ) : $chosen;
 	$product = wc_get_product( $option );
+	$asked   = $option ? null : wc_get_product( $chosen );
+	if ( $asked && $asked->is_type( 'variable' ) ) {
+		/* translators: 1: what to choose, 2: product name. */
+		wc_add_notice( sprintf( __( '%1$s לפני ההוספה לסל: %2$s', 'shreiber-theme' ), shreiber_choice_prompt( $asked ), $asked->get_name() ), 'error' );
+	}
 	if ( $product && 'publish' === $product->get_status() && $product->is_type( array( 'simple', 'variation' ) ) ) {
 		$parent = $product->get_parent_id();
 		$added  = WC()->cart->add_to_cart( $parent ? $parent : $option, 1, $parent ? $option : 0, $parent ? $product->get_variation_attributes() : array() );
